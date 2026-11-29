@@ -145,11 +145,14 @@ footer .foot-bottom { flex-wrap:wrap; }
   .process-steps p:last-child { align-self:start; }
   .work-grid { gap:10px; }
 }
+@media(max-width:420px) {
+  .mast-inner { width:calc(100% - 16px); }
+  .masthead .brand { font-size:clamp(1.12rem,calc(5.6vw - .1rem),1.33rem); gap:.18rem; }
+  .contact-hit { padding-inline:1px; }
+  .contact-hit>span { padding-inline:.4rem; gap:.15rem; }
+}
 @media(max-width:390px) {
   .inner:has([data-list="all"]) .inner-head h1 { font-size:clamp(2rem,9.8vw,2.4rem); }
-  .mast-inner { width:calc(100% - 20px); }
-  .masthead .brand { font-size:1.33rem; gap:.24rem; }
-  .contact-hit>span { padding-inline:.55rem; gap:.15rem; }
 }
 @media(max-width:358px) {
   .mast-inner { width:calc(100% - 12px); }

@@ -9,18 +9,19 @@
     <link rel="icon" type="image/png" href="assets/dixxodrom.png" />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/typography.js"></script>
     <script defer src="assets/site.js"></script>
     <script defer src="assets/cursor.js"></script>
   </head>
   <body data-page="racing">
-    <a class="skip" href="#main">К содержанию</a>
+    <a class="skip" href="#main">К содержанию</a>
     <header class="head">
       <div class="wrap head-in">
         <a class="brand" href="index.html" aria-label="DiXXodrom, на главную"
           ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
         /></a>
         <nav class="desktop-nav" aria-label="Основные разделы">
-          <a href="rides.html">Заезды и цены</a><a href="school.html">Школа</a
+          <a href="rides.html">Заезды и цены</a><a href="school.html">Школа</a
           ><a href="racing.html" aria-current="page">Соревнования</a><a href="events.html">Аренда трассы</a>
         </nav>
         <a class="magnet" href="contacts.html#rental"
@@ -41,7 +42,7 @@
               stroke-width="1.9"
               stroke-linejoin="round"
             /></svg
-          ><span>+7 (499) 785-95-46</span></a
+          ><span>+7 <span class="type-tail">(499) 785-95-46</span></span></a
         >
         <button
           type="button"
@@ -54,7 +55,7 @@
         </button>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню" hidden>
-        <a href="rides.html">Заезды и цены</a><a href="school.html">Школа</a
+        <a href="rides.html">Заезды и цены</a><a href="school.html">Школа</a
         ><a href="racing.html" aria-current="page">Соревнования</a><a href="events.html">Аренда трассы</a
         ><a href="rules.html">Правила посещения</a><a href="contacts.html#entrance">Как добраться</a
         ><a href="index.html#picker">Подобрать заезд</a>
@@ -64,17 +65,7 @@
       <div class="inner-top">
         <div class="page-lead">
           <div class="inner-copy">
-            <div class="inner-title">
-              <h1>Соревнования</h1>
-              <div class="eyebrow">
-                <svg class="flag" aria-hidden="true" viewBox="0 0 28 18">
-                  <path
-                    fill="currentColor"
-                    d="M0 0h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4zM6 6h6v6H6zm12 0h6v6h-6zM0 12h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4z"
-                  /></svg
-                >Соревнования
-              </div>
-            </div>
+            <div class="inner-title"><h1>Соревнования</h1></div>
           </div>
           <figure class="page-photo motion-scene">
             <img
@@ -90,16 +81,16 @@
       <article class="article bands">
         <section class="editorial-band">
           <div class="wrap band-in">
-            <h2>Детские межклубные соревнования</h2>
+            <h2>Детские <span class="type-tail">межклубные соревнования</span></h2>
             <div class="band-content">
               <p>
-                Сезон 2026/27 проходит на картодромах Москвы и области. Команды стартовали на «Диксодроме» 8
-                ноября, финал здесь же запланирован на 25 апреля.
+                Сезон 2026/27 проходит на картодромах Москвы и области. Команды стартовали на «Диксодроме»
+                8 ноября, финал здесь же запланирован на 25 апреля.
               </p>
               <ul class="linkrows">
                 <li>
                   <a class="row-link" href="dms-29.html"
-                    >Классы и регламент 29-х ДМС<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                    >Классы и регламент 29‑х ДМС<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                   ></a>
                 </li>
@@ -113,47 +104,47 @@
             <div class="band-content">
               <ol class="calendar">
                 <li>
-                  <span>1 этап</span><time datetime="2026-11-08">08.11.2026</time><b>«Диксодром», Москва</b>
+                  <span>1 этап</span><time datetime="2026-11-08">08.11.2026</time><b>«Диксодром», Москва</b>
                 </li>
                 <li>
-                  <span>2 этап</span><time datetime="2026-11-22">22.11.2026</time><b>KRC-Люблино, Москва</b>
+                  <span>2 этап</span><time datetime="2026-11-22">22.11.2026</time><b>KRC-Люблино, Москва</b>
                 </li>
                 <li>
-                  <span>3 этап</span><time datetime="2026-12-06">06.12.2026</time
+                  <span>3 этап</span><time datetime="2026-12-06">06.12.2026</time
                   ><b>ГБУ «Талисман», Зеленоград</b>
                 </li>
                 <li>
-                  <span>4 этап</span><time datetime="2026-12-20">20.12.2026</time
+                  <span>4 этап</span><time datetime="2026-12-20">20.12.2026</time
                   ><b>«Солярис», посёлок Нагорное</b>
                 </li>
                 <li>
-                  <span>5 этап</span><time datetime="2027-01-17">17.01.2027</time><b>«О-Карт», Одинцово</b>
+                  <span>5 этап</span><time datetime="2027-01-17">17.01.2027</time><b>«О-Карт», Одинцово</b>
                 </li>
                 <li>
-                  <span>6 этап</span><time datetime="2027-01-31">31.01.2027</time
+                  <span>6 этап</span><time datetime="2027-01-31">31.01.2027</time
                   ><b>ГБУ «Талисман», Зеленоград</b>
                 </li>
                 <li>
-                  <span>7 этап</span><time datetime="2027-02-14">14.02.2027</time
+                  <span>7 этап</span><time datetime="2027-02-14">14.02.2027</time
                   ><b>«Диксодром-джокер», Москва</b>
                 </li>
                 <li>
-                  <span>8 этап</span><time datetime="2027-02-28">28.02.2027</time
+                  <span>8 этап</span><time datetime="2027-02-28">28.02.2027</time
                   ><b>«Солярис», посёлок Нагорное</b>
                 </li>
                 <li>
-                  <span>9 этап</span><time datetime="2027-03-14">14.03.2027</time
+                  <span>9 этап</span><time datetime="2027-03-14">14.03.2027</time
                   ><b>ГБУ «Талисман», Зеленоград</b>
                 </li>
                 <li>
-                  <span>10 этап</span><time datetime="2027-03-28">28.03.2027</time
+                  <span>10 этап</span><time datetime="2027-03-28">28.03.2027</time
                   ><b>Dozari Karting, ТЦ «Шоколад»</b>
                 </li>
                 <li>
-                  <span>11 этап</span><time datetime="2027-04-11">11.04.2027</time><b>KRC-Люблино, Москва</b>
+                  <span>11 этап</span><time datetime="2027-04-11">11.04.2027</time><b>KRC-Люблино, Москва</b>
                 </li>
                 <li>
-                  <span>12 этап</span><time datetime="2027-04-25">25.04.2027</time><b>«Диксодром», Москва</b>
+                  <span>12 этап</span><time datetime="2027-04-25">25.04.2027</time><b>«Диксодром», Москва</b>
                 </li>
               </ol>
             </div>
@@ -161,20 +152,20 @@
         </section>
         <section class="editorial-band">
           <div class="wrap band-in">
-            <h2>Результаты второго этапа</h2>
+            <h2>Результаты <span class="type-tail">второго этапа</span></h2>
             <div class="band-content">
               <p>
-                22 ноября, второй этап. В младшей группе победил DiXXodrom с 134 очками, второе место у
-                «Тимкарта» с 92.
+                22 ноября, второй этап. В младшей группе победил DiXXodrom с 134 очками, второе место
+                у «Тимкарта» с 92.
               </p>
               <p>
-                В старшей группе KRC-Люблино набрал 146 очков и занял первое место. DiXXodrom стал вторым со
-                144 очками.
+                В старшей группе KRC-Люблино набрал 146 очков и занял первое место. DiXXodrom стал вторым
+                со 144 очками.
               </p>
               <ul class="linkrows">
                 <li>
                   <a class="row-link" href="dms-29-results.html"
-                    >Протоколы и зачёты<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                    >Протоколы и зачёты<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                   ></a>
                 </li>
@@ -193,10 +184,10 @@
             <h2>Другие серии</h2>
             <div class="band-content">
               <p>
-                Летняя серия 2026 года. После квалификации пилоты проводят две гонки, сначала в обратном,
-                затем в прямом направлении трассы.
+                Летняя серия 2026 года. После квалификации пилоты проводят две гонки, сначала в обратном,
+                затем в прямом <span class="type-tail">направлении трассы.</span>
               </p>
-              <p>Серия для взрослых пилотов прошла с января по март 2026 года.</p>
+              <p>Серия для взрослых пилотов прошла с января по март 2026 года.</p>
               <ul class="linkrows">
                 <li>
                   <a class="row-link" href="reverse.html"
@@ -206,7 +197,8 @@
                 </li>
                 <li>
                   <a class="row-link" href="adult-league.html"
-                    >Взрослая лига 3.0<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                    ><span class="link-copy">Взрослая <span class="type-tail">лига 3.0</span></span
+                    ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                   ></a>
                 </li>
@@ -233,13 +225,13 @@
               <ul class="linkrows">
                 <li>
                   <a class="row-link" href="https://vk.com/docs-57128740"
-                    >Регламенты в VK<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                    >Регламенты в VK<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                   ></a>
                 </li>
                 <li>
                   <a class="row-link" href="https://vk.com/app6819359_-57128740?ref=group_menu"
-                    >Календарь клуба в VK<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                    >Календарь клуба в VK<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                   ></a>
                 </li>
@@ -251,7 +243,7 @@
                 </li>
                 <li>
                   <a class="row-link" href="https://vk.com/albums-57128740"
-                    >Фотогалерея в VK<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                    >Фотогалерея в VK<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                   ></a>
                 </li>
@@ -267,12 +259,12 @@
           <a href="index.html" class="brand"
             ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
           /></a>
-          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
+          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
         </div>
         <div>
           <h2>Заезды</h2>
           <a class="" href="index.html#picker">Подобрать заезд</a
-          ><a class="" href="rides.html#prices">Цены на прокат</a
+          ><a class="" href="rides.html#prices">Цены на прокат</a
           ><a class="" href="rules.html">Правила посещения</a
           ><a class="" href="contacts.html#entrance">Как добраться</a>
         </div>
@@ -284,7 +276,8 @@
         </div>
         <div>
           <h2>Прокат</h2>
-          <a class="foot-tel" href="tel:+74997859546">+7 (499) 785-95-46</a
+          <a class="foot-tel" href="tel:+74997859546"
+            ><span class="link-copy">+7 <span class="type-tail">(499) 785-95-46</span></span></a
           ><a class="" href="contacts.html">Все контакты</a
           ><a class="" href="https://t.me/dixxxodrom">Telegram клуба</a>
         </div>

@@ -4,7 +4,7 @@
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const make = (tag, content, className) => {
     const el = document.createElement(tag);
-    if (content !== undefined) el.textContent = content;
+    if (content !== undefined) el.textContent = formatClubText(content);
     if (className) el.className = className;
     return el;
   };

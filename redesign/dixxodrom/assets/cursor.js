@@ -2,6 +2,7 @@
   'use strict';
   const capable = matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
   if (!window.PointerEvent) return;
+  const minimalMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   const cursor = document.createElement('div');
   cursor.className = 'race-pointer';
@@ -14,6 +15,10 @@
   let x = 0,
     y = 0,
     heading = 0,
+    course = 0,
+    anchorX = 0,
+    anchorY = 0,
+    lastPaint = 0,
     steer = 0,
     pressed = false,
     pressX = 0,
@@ -22,23 +27,47 @@
     frame = 0,
     target = null;
   const clamp = (n, limit) => Math.min(limit, Math.max(-limit, n));
+  const shortestTurn = (goal, current) => ((((goal - current + 540) % 360) + 360) % 360) - 180;
+  const directionBuffer = 9;
+  function updateCourse(nextX, nextY) {
+    if (!target) {
+      anchorX = nextX;
+      anchorY = nextY;
+      return;
+    }
+    const dx = nextX - anchorX,
+      dy = nextY - anchorY;
+    const travel = Math.hypot(dx, dy);
+    if (travel <= directionBuffer) return;
+    const bearing = (Math.atan2(dy, dx) * 180) / Math.PI;
+    if (Math.abs(shortestTurn(bearing, course)) >= 5) course = bearing;
+    anchorX = nextX - (dx * directionBuffer) / travel;
+    anchorY = nextY - (dy * directionBuffer) / travel;
+  }
   function hide() {
     root.classList.remove('racing-pointer');
     cursor.hidden = true;
     pressed = selecting = false;
     target = null;
+    lastPaint = 0;
     cancelAnimationFrame(frame);
     frame = 0;
   }
-  function paint() {
+  function paint(now) {
     frame = 0;
     if (!target) return;
     const choice = target.closest(chooses) || selecting;
+    const dt = lastPaint ? Math.min((now - lastPaint) / 1000, 1 / 30) : 1 / 60;
+    lastPaint = now;
+    const turn = shortestTurn(course, heading);
+    if (minimalMotion.matches || Math.abs(turn) < 0.45) heading = course;
+    else heading += clamp(turn * (1 - Math.exp(-dt / 0.065)), 790 * dt);
     cursor.dataset.shape = choice ? 'wheel' : 'car';
     cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
     cursor.style.setProperty('--angle', (choice ? steer : heading).toFixed(1) + 'deg');
     cursor.hidden = false;
     root.classList.add('racing-pointer');
+    if (!choice && Math.abs(shortestTurn(course, heading)) > 0.45) frame = requestAnimationFrame(paint);
   }
   function pointer(event) {
     if (
@@ -53,9 +82,9 @@
     const dx = event.clientX - x,
       dy = event.clientY - y;
     if (target && Math.hypot(dx, dy) > 0.45) {
-      heading = (Math.atan2(dy, dx) * 180) / Math.PI;
       steer = Math.abs(dx) > 0.2 ? clamp(steer * 0.76 + clamp(dx, 18) * 3.7, 68) : steer * 0.86;
     }
+    updateCourse(event.clientX, event.clientY);
     x = event.clientX;
     y = event.clientY;
     target = event.target;

@@ -1,191 +1,397 @@
 {
   "27586": {
     "image": "https://www.aqua-shop.ru/images/goods/A3r03.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_a3r03_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_a3r03_L",
+    "width": 1000,
+    "height": 617
   },
   "9551": {
-    "image": "https://www.aqua-shop.ru/images/goods/A3w20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3w20_M"
+    "image": "assets/media/pangio-kuhlii.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3w20_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A3w20.jpg",
+    "width": 450,
+    "height": 304,
+    "crop": [
+      0,
+      73,
+      450,
+      377
+    ]
   },
   "8886": {
-    "image": "https://www.aqua-shop.ru/images/goods/A8n75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8n75_M"
+    "image": "assets/media/retail/price-a8n75.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8n75_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A8n75.jpg",
+    "width": 1000,
+    "height": 723,
+    "crop": [
+      0,
+      137,
+      1000,
+      860
+    ]
   },
   "56220": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s15.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4s15_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4s15_M",
+    "width": 1000,
+    "height": 1015
   },
   "14711": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s36.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s36_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s36_S",
+    "width": 1011,
+    "height": 872
   },
   "10289": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s35.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s35_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s35_M",
+    "width": 1000,
+    "height": 583
   },
   "10407": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s50_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s50_L",
+    "width": 576,
+    "height": 446
   },
   "11794": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s32.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s32_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s32_M",
+    "width": 500,
+    "height": 500
   },
   "9588": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s30_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s30_L",
+    "width": 850,
+    "height": 581
   },
   "9592": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s31.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s31_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4s31_L",
+    "width": 1000,
+    "height": 780
   },
   "50670": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s12.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4s12_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4s12_L",
+    "width": 1000,
+    "height": 1163
   },
   "56667": {
     "image": "https://www.aqua-shop.ru/images/goods/A4s14.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4s14_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4s14_S",
+    "width": 1024,
+    "height": 768
   },
   "10312": {
     "image": "https://www.aqua-shop.ru/images/goods/A8f45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8f45_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8f45_M",
+    "width": 1000,
+    "height": 1000
   },
   "46613": {
     "image": "https://www.aqua-shop.ru/images/goods/A8f55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8f55_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8f55_M",
+    "width": 1000,
+    "height": 1000
   },
   "11848": {
     "image": "https://www.aqua-shop.ru/images/goods/A5k30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5k30_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5k30_M",
+    "width": 500,
+    "height": 500
   },
   "47448": {
     "image": "https://www.aqua-shop.ru/images/goods/A5f15.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5f15_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5f15_M",
+    "width": 1000,
+    "height": 605
   },
   "15472": {
     "image": "https://www.aqua-shop.ru/images/goods/A5f16.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5f16_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5f16_M",
+    "width": 700,
+    "height": 676
   },
   "9395": {
-    "image": "https://www.aqua-shop.ru/images/goods/A0v40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_A0v40_S"
+    "image": "assets/media/retail/price-a0v40.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_A0v40_S",
+    "original": "https://www.aqua-shop.ru/images/goods/A0v40.jpg",
+    "width": 1000,
+    "height": 759,
+    "crop": [
+      0,
+      120,
+      1000,
+      879
+    ]
   },
   "10778": {
-    "image": "https://www.aqua-shop.ru/images/goods/A8i35.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8i35_S"
+    "image": "assets/media/retail/price-a8i35.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8i35_S",
+    "original": "https://www.aqua-shop.ru/images/goods/A8i35.jpg",
+    "width": 811,
+    "height": 548,
+    "crop": [
+      0,
+      128,
+      811,
+      676
+    ]
   },
   "15574": {
     "image": "https://www.aqua-shop.ru/images/goods/A7j96.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j96_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j96_XL",
+    "width": 1000,
+    "height": 753
   },
   "54882": {
     "image": "https://www.aqua-shop.ru/images/goods/A7j97.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7j97_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7j97_M",
+    "width": 1000,
+    "height": 707
   },
   "53171": {
     "image": "https://www.aqua-shop.ru/images/goods/A7j16.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7j16_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7j16_L",
+    "width": 1000,
+    "height": 599
   },
   "10298": {
     "image": "https://www.aqua-shop.ru/images/goods/A7j24.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j24_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j24_XL",
+    "width": 960,
+    "height": 540
   },
   "8930": {
-    "image": "https://www.aqua-shop.ru/images/goods/A7j92.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j92_M"
+    "image": "assets/media/retail/price-a7j92.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j92_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A7j92.jpg",
+    "width": 500,
+    "height": 368,
+    "crop": [
+      0,
+      64,
+      500,
+      432
+    ]
   },
   "11905": {
-    "image": "https://www.aqua-shop.ru/images/goods/A7j46.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j46_L"
+    "image": "assets/media/retail/price-a7j46.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j46_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A7j46.jpg",
+    "width": 500,
+    "height": 334,
+    "crop": [
+      0,
+      82,
+      500,
+      416
+    ]
   },
   "45934": {
     "image": "https://www.aqua-shop.ru/images/goods/A7j86.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7j86_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7j86_XL",
+    "width": 1000,
+    "height": 765
   },
   "9637": {
-    "image": "https://www.aqua-shop.ru/images/goods/A7j60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j60_L"
+    "image": "assets/media/retail/price-a7j60.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7j60_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A7j60.jpg",
+    "width": 700,
+    "height": 466,
+    "crop": [
+      0,
+      117,
+      700,
+      583
+    ]
   },
   "56698": {
     "image": "https://www.aqua-shop.ru/images/goods/A7j85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a7j85_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a7j85_XL",
+    "width": 1280,
+    "height": 960
   },
   "10716": {
     "image": "https://www.aqua-shop.ru/images/goods/A5b11.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5b11_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5b11_L",
+    "width": 1000,
+    "height": 844
   },
   "9493": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2b05.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2b05_S"
+    "image": "assets/media/retail/price-a2b05.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2b05_S",
+    "original": "https://www.aqua-shop.ru/images/goods/A2b05.jpg",
+    "width": 700,
+    "height": 471,
+    "crop": [
+      0,
+      113,
+      700,
+      584
+    ]
   },
   "9518": {
     "image": "https://www.aqua-shop.ru/images/goods/A2l61.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l61_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l61_L",
+    "width": 1000,
+    "height": 897
   },
   "9521": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2l65.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l65_L"
+    "image": "assets/media/retail/price-a2l85.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l65_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A2l65.jpg",
+    "width": 700,
+    "height": 465,
+    "crop": [
+      0,
+      117,
+      700,
+      582
+    ]
   },
   "11672": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2m30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2m30_M"
+    "image": "assets/media/retail/price-a2m30.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2m30_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2m30.jpg",
+    "width": 500,
+    "height": 304,
+    "crop": [
+      0,
+      96,
+      500,
+      400
+    ]
   },
   "11620": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2j60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2j60_M"
+    "image": "assets/media/retail/price-a2j60.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2j60_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2j60.jpg",
+    "width": 500,
+    "height": 315,
+    "crop": [
+      0,
+      93,
+      500,
+      408
+    ]
   },
   "9499": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2j50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2j50_L"
+    "image": "assets/media/retail/price-a2j50.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2j50_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A2j50.jpg",
+    "width": 700,
+    "height": 465,
+    "crop": [
+      0,
+      118,
+      700,
+      583
+    ]
   },
   "9508": {
     "image": "https://www.aqua-shop.ru/images/goods/A2k85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2k85_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2k85_L",
+    "width": 500,
+    "height": 500
   },
   "8943": {
     "image": "https://www.aqua-shop.ru/images/goods/A2d95.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2d95_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2d95_M",
+    "width": 500,
+    "height": 500
   },
   "9515": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2l50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l50_M"
+    "image": "assets/media/retail/price-a2l50.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l50_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2l50.jpg",
+    "width": 600,
+    "height": 423,
+    "crop": [
+      0,
+      88,
+      600,
+      511
+    ]
   },
   "8950": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2l52.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l52_M"
+    "image": "assets/media/retail/price-a2l52.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l52_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2l52.jpg",
+    "width": 500,
+    "height": 455,
+    "crop": [
+      0,
+      45,
+      500,
+      500
+    ]
   },
   "49505": {
     "image": "https://www.aqua-shop.ru/images/goods/A2l57.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2l57_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2l57_M",
+    "width": 1088,
+    "height": 960
   },
   "55235": {
     "image": "https://www.aqua-shop.ru/images/goods/A2l67.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2l67_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2l67_M",
+    "width": 1000,
+    "height": 1003
   },
   "49474": {
     "image": "https://www.aqua-shop.ru/images/goods/A2l60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2l60_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2l60_M",
+    "width": 600,
+    "height": 600
   },
   "9505": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2k80.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2k80_M"
+    "image": "assets/media/retail/price-a2k80.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2k80_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2k80.jpg",
+    "width": 700,
+    "height": 465,
+    "crop": [
+      0,
+      118,
+      700,
+      583
+    ]
   },
   "9511": {
     "image": "https://www.aqua-shop.ru/images/goods/A2l22.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l22_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l22_M",
+    "width": 500,
+    "height": 500
   },
   "8936": {
     "image": "https://www.aqua-shop.ru/images/goods/A2l20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l20_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2l20_L",
+    "width": 500,
+    "height": 500
   },
   "11682": {
     "image": "https://www.aqua-shop.ru/images/goods/A3y80.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3y80_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3y80_M",
+    "width": 500,
+    "height": 500
   },
   "9557": {
-    "image": "https://www.aqua-shop.ru/images/goods/A3y60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3y60_M"
+    "image": "assets/media/retail/price-a3y60.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3y60_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A3y60.jpg",
+    "width": 440,
+    "height": 226,
+    "crop": [
+      0,
+      107,
+      440,
+      333
+    ]
   },
   "8957": {
     "image": "https://www.aqua-shop.ru/images/goods/A3r25.jpg",
@@ -193,131 +399,244 @@
   },
   "9554": {
     "image": "https://www.aqua-shop.ru/images/goods/A3r60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3r60_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3r60_M",
+    "width": 1200,
+    "height": 1017
   },
   "8963": {
     "image": "https://www.aqua-shop.ru/images/goods/A6x05.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6x05_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6x05_M",
+    "width": 1000,
+    "height": 970
   },
   "12292": {
     "image": "https://www.aqua-shop.ru/images/goods/A9d25.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9d25_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9d25_M",
+    "width": 1952,
+    "height": 1442
   },
   "27742": {
-    "image": "https://www.aqua-shop.ru/images/goods/A9c75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9c75_M"
+    "image": "assets/media/retail/price-a9c75.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9c75_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A9c75.jpg",
+    "width": 640,
+    "height": 480,
+    "crop": [
+      0,
+      80,
+      640,
+      560
+    ]
   },
   "50514": {
     "image": "https://www.aqua-shop.ru/images/goods/A9d71.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9d71_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9d71_M",
+    "width": 600,
+    "height": 548
   },
   "56377": {
     "image": "https://www.aqua-shop.ru/images/goods/A8y30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8y30_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8y30_S",
+    "width": 1000,
+    "height": 1000
   },
   "12562": {
     "image": "https://www.aqua-shop.ru/images/goods/A2r20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2r20_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2r20_M",
+    "width": 1000,
+    "height": 867
   },
   "11813": {
     "image": "https://www.aqua-shop.ru/images/goods/A3k30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3k30_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3k30_M",
+    "width": 1000,
+    "height": 1063
   },
   "54134": {
     "image": "https://www.aqua-shop.ru/images/goods/A8g72.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8g72_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8g72_M",
+    "width": 1000,
+    "height": 704
   },
   "12417": {
     "image": "https://www.aqua-shop.ru/images/goods/A4t61.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4t61_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4t61_M",
+    "width": 1000,
+    "height": 863
   },
   "35559": {
     "image": "https://www.aqua-shop.ru/images/goods/A4t68.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4t68_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4t68_M",
+    "width": 1000,
+    "height": 932
   },
   "52423": {
     "image": "https://www.aqua-shop.ru/images/goods/A4t69.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4t69_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4t69_M",
+    "width": 1000,
+    "height": 709
   },
   "53760": {
     "image": "https://www.aqua-shop.ru/images/goods/A4t67.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4t67_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4t67_M",
+    "width": 1000,
+    "height": 683
   },
   "14698": {
-    "image": "https://www.aqua-shop.ru/images/goods/A4t60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4t60_M"
+    "image": "assets/media/retail/price-a4t60.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4t60_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A4t60.jpg",
+    "width": 736,
+    "height": 359,
+    "crop": [
+      0,
+      177,
+      736,
+      536
+    ]
   },
   "8976": {
     "image": "https://www.aqua-shop.ru/images/goods/A3i14.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3i14_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3i14_L",
+    "width": 1000,
+    "height": 740
   },
   "9617": {
     "image": "https://www.aqua-shop.ru/images/goods/A6b65.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6b65_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6b65_M",
+    "width": 1000,
+    "height": 855
   },
   "9639": {
-    "image": "https://www.aqua-shop.ru/images/goods/A7i70.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7i70_M"
+    "image": "assets/media/retail/price-a7i70.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7i70_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A7i70.jpg",
+    "width": 700,
+    "height": 465,
+    "crop": [
+      0,
+      117,
+      700,
+      582
+    ]
   },
   "56520": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p49.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p49_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p49_L",
+    "width": 1000,
+    "height": 687
   },
   "55481": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p64.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p64_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p64_M",
+    "width": 1000,
+    "height": 1009
   },
   "49558": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p95.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p95_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p95_L",
+    "width": 1000,
+    "height": 723
   },
   "49537": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p85_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p85_M",
+    "width": 800,
+    "height": 800
   },
   "49539": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p08.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p08_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5p08_L",
+    "width": 1000,
+    "height": 896
   },
   "12286": {
     "image": "https://www.aqua-shop.ru/images/goods/A5o80.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5o80_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5o80_M",
+    "width": 994,
+    "height": 994
   },
   "49577": {
     "image": "https://www.aqua-shop.ru/images/goods/A5o85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5o85_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5o85_M",
+    "width": 1000,
+    "height": 1000
   },
   "49582": {
     "image": "https://www.aqua-shop.ru/images/goods/A5o83.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5o83_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5o83_M",
+    "width": 1000,
+    "height": 804
   },
   "49548": {
     "image": "https://www.aqua-shop.ru/images/goods/A5o88.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5o88_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5o88_M",
+    "width": 1000,
+    "height": 835
   },
   "12433": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5p20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p20_L"
+    "image": "assets/media/retail/price-a5p20.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p20_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A5p20.jpg",
+    "width": 536,
+    "height": 367,
+    "crop": [
+      0,
+      80,
+      536,
+      447
+    ]
   },
   "12435": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p70.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p70_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p70_M",
+    "width": 1024,
+    "height": 768
   },
   "27580": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5p76.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p76_L"
+    "image": "assets/media/retail/price-a5p76.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p76_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A5p76.jpg",
+    "width": 600,
+    "height": 408,
+    "crop": [
+      0,
+      96,
+      600,
+      504
+    ]
   },
   "10809": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5p26.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p26_M"
+    "image": "assets/media/retail/price-a5p26.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p26_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A5p26.jpg",
+    "width": 500,
+    "height": 397,
+    "crop": [
+      0,
+      51,
+      500,
+      448
+    ]
   },
   "12298": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p40_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p40_M",
+    "width": 500,
+    "height": 500
   },
   "10948": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5p63.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p63_L"
+    "image": "assets/media/retail/price-a5p63.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p63_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A5p63.jpg",
+    "width": 485,
+    "height": 435,
+    "crop": [
+      5,
+      33,
+      490,
+      468
+    ]
   },
   "49653": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p06.jpg",
@@ -325,23 +644,40 @@
   },
   "10514": {
     "image": "https://www.aqua-shop.ru/images/goods/A5p07.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p07_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p07_L",
+    "width": 504,
+    "height": 336
   },
   "12446": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5p29.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p29_M"
+    "image": "assets/media/retail/price-a5p29.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5p29_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A5p29.jpg",
+    "width": 400,
+    "height": 256,
+    "crop": [
+      0,
+      72,
+      400,
+      328
+    ]
   },
   "9727": {
     "image": "https://www.aqua-shop.ru/images/goods/A9q50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9q50_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9q50_M",
+    "width": 1000,
+    "height": 824
   },
   "56781": {
     "image": "https://www.aqua-shop.ru/images/goods/A9q51.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9q51_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9q51_M",
+    "width": 1069,
+    "height": 718
   },
   "12287": {
     "image": "https://www.aqua-shop.ru/images/goods/A9o85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9o85_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9o85_M",
+    "width": 500,
+    "height": 500
   },
   "56222": {
     "image": "https://www.aqua-shop.ru/images/goods/A9o61.jpg",
@@ -349,331 +685,577 @@
   },
   "35246": {
     "image": "https://www.aqua-shop.ru/images/goods/A9q18.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9q18_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9q18_M",
+    "width": 1000,
+    "height": 1000
   },
   "12671": {
-    "image": "https://www.aqua-shop.ru/images/goods/A9q20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9q20_M"
+    "image": "assets/media/retail/price-a9q20.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9q20_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A9q20.jpg",
+    "width": 500,
+    "height": 323,
+    "crop": [
+      0,
+      91,
+      500,
+      414
+    ]
   },
   "11562": {
     "image": "https://www.aqua-shop.ru/images/goods/A9s70.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9s70_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9s70_XL",
+    "width": 1000,
+    "height": 857
   },
   "9733": {
     "image": "https://www.aqua-shop.ru/images/goods/A9s10.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9s10_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9s10_L",
+    "width": 1000,
+    "height": 1000
   },
   "8986": {
     "image": "https://www.aqua-shop.ru/images/goods/A2p40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2p40_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2p40_M",
+    "width": 1000,
+    "height": 929
   },
   "9528": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2p55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2p55_M"
+    "image": "assets/media/retail/price-a2p55.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2p55_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2p55.jpg",
+    "width": 700,
+    "height": 528,
+    "crop": [
+      0,
+      88,
+      700,
+      616
+    ]
   },
   "42952": {
     "image": "https://www.aqua-shop.ru/images/goods/A2p36.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p36_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p36_M",
+    "width": 800,
+    "height": 533
   },
   "43259": {
     "image": "https://www.aqua-shop.ru/images/goods/A2p35.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p35_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p35_M",
+    "width": 500,
+    "height": 305
   },
   "48314": {
     "image": "https://www.aqua-shop.ru/images/goods/A2p27.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p27_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p27_M",
+    "width": 1000,
+    "height": 1079
   },
   "48408": {
     "image": "https://www.aqua-shop.ru/images/goods/A2p47.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p47_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p47_M",
+    "width": 1000,
+    "height": 737
   },
   "48402": {
     "image": "https://www.aqua-shop.ru/images/goods/A2p39.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p39_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2p39_M",
+    "width": 1000,
+    "height": 763
   },
   "10159": {
     "image": "https://www.aqua-shop.ru/images/goods/A8w15.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8w15_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8w15_M",
+    "width": 1000,
+    "height": 1087
   },
   "53960": {
     "image": "https://www.aqua-shop.ru/images/goods/A8u67.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8u67_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8u67_M",
+    "width": 960,
+    "height": 953
   },
   "50768": {
     "image": "https://www.aqua-shop.ru/images/goods/A8u52.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8u52_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8u52_M",
+    "width": 1000,
+    "height": 739
   },
   "10785": {
     "image": "https://www.aqua-shop.ru/images/goods/A8v20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8v20_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8v20_M",
+    "width": 1000,
+    "height": 970
   },
   "12582": {
     "image": "https://www.aqua-shop.ru/images/goods/A8v75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8v75_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8v75_M",
+    "width": 1000,
+    "height": 772
   },
   "56378": {
     "image": "https://www.aqua-shop.ru/images/goods/A8v61.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8v61_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8v61_M",
+    "width": 1088,
+    "height": 960
   },
   "11032": {
     "image": "https://www.aqua-shop.ru/images/goods/A3c85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3c85_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3c85_S",
+    "width": 1000,
+    "height": 1052
   },
   "9547": {
     "image": "https://www.aqua-shop.ru/images/goods/A2w15.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2w15_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2w15_M",
+    "width": 1000,
+    "height": 1000
   },
   "35393": {
     "image": "https://www.aqua-shop.ru/images/goods/A2w16.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2w16_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2w16_M",
+    "width": 1000,
+    "height": 1000
   },
   "10095": {
     "image": "https://www.aqua-shop.ru/images/goods/A3f55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3f55_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3f55_S",
+    "width": 500,
+    "height": 500
   },
   "9490": {
     "image": "https://www.aqua-shop.ru/images/goods/A1y17.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1y17_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1y17_M",
+    "width": 1000,
+    "height": 738
   },
   "9038": {
-    "image": "https://www.aqua-shop.ru/images/goods/A3b75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3b75_L"
+    "image": "assets/media/retail/price-a3b75.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3b75_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A3b75.jpg",
+    "width": 500,
+    "height": 431,
+    "crop": [
+      0,
+      32,
+      500,
+      463
+    ]
   },
   "9481": {
-    "image": "https://www.aqua-shop.ru/images/goods/A1w85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1w85_M"
+    "image": "assets/media/retail/price-a1w85.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1w85_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A1w85.jpg",
+    "width": 340,
+    "height": 268,
+    "crop": [
+      0,
+      36,
+      340,
+      304
+    ]
   },
   "53071": {
     "image": "https://www.aqua-shop.ru/images/goods/A7h81.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7h81_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7h81_L",
+    "width": 1000,
+    "height": 866
   },
   "56501": {
     "image": "https://www.aqua-shop.ru/images/goods/A7h44.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7h44_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7h44_XL",
+    "width": 1000,
+    "height": 892
   },
   "56758": {
     "image": "https://www.aqua-shop.ru/images/goods/A4q52.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q52_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q52_M",
+    "width": 1024,
+    "height": 768
   },
   "43592": {
     "image": "https://www.aqua-shop.ru/images/goods/A4q31.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q31_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q31_M",
+    "width": 1000,
+    "height": 802
   },
   "11851": {
     "image": "https://www.aqua-shop.ru/images/goods/A4q43.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4q43_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4q43_M",
+    "width": 1000,
+    "height": 893
   },
   "29691": {
     "image": "https://www.aqua-shop.ru/images/goods/A4r73.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r73_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r73_M",
+    "width": 1000,
+    "height": 1000
   },
   "54474": {
     "image": "https://www.aqua-shop.ru/images/goods/A4q42.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q42_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q42_M",
+    "width": 1000,
+    "height": 750
   },
   "49468": {
     "image": "https://www.aqua-shop.ru/images/goods/A4q44.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q44_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q44_M",
+    "width": 2144,
+    "height": 1442
   },
   "9049": {
-    "image": "https://www.aqua-shop.ru/images/goods/A4r21.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r28_M"
+    "image": "assets/media/retail/price-a4r28.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r28_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A4r21.jpg",
+    "width": 487,
+    "height": 474,
+    "crop": [
+      4,
+      16,
+      491,
+      490
+    ]
   },
   "35583": {
     "image": "https://www.aqua-shop.ru/images/goods/A4r26.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r26_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r26_L",
+    "width": 1000,
+    "height": 1000
   },
   "9584": {
     "image": "https://www.aqua-shop.ru/images/goods/A4r29.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r29_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r29_L",
+    "width": 500,
+    "height": 282
   },
   "9585": {
     "image": "https://www.aqua-shop.ru/images/goods/A4r29.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r29_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r29_M",
+    "width": 500,
+    "height": 282
   },
   "11702": {
-    "image": "https://www.aqua-shop.ru/images/goods/A4r50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r42_M"
+    "image": "assets/media/retail/price-a4r42.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r42_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A4r50.jpg",
+    "width": 460,
+    "height": 459,
+    "crop": [
+      20,
+      24,
+      480,
+      483
+    ]
   },
   "9055": {
     "image": "https://www.aqua-shop.ru/images/goods/A4r65.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r65_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r65_M",
+    "width": 780,
+    "height": 774
   },
   "11768": {
     "image": "https://www.aqua-shop.ru/images/goods/A4q95.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4q95_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4q95_M",
+    "width": 500,
+    "height": 500
   },
   "9532": {
     "image": "https://www.aqua-shop.ru/images/goods/A2q90.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2q90_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2q90_M",
+    "width": 600,
+    "height": 600
   },
   "51276": {
     "image": "https://www.aqua-shop.ru/images/goods/A2q89.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2q89_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2q89_M",
+    "width": 1000,
+    "height": 1015
   },
   "54087": {
     "image": "https://www.aqua-shop.ru/images/goods/A2q86.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2q86_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2q86_M",
+    "width": 1254,
+    "height": 1254
   },
   "9720": {
     "image": "https://www.aqua-shop.ru/images/goods/A9f25.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9f25_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9f25_M",
+    "width": 1000,
+    "height": 770
   },
   "51423": {
     "image": "https://www.aqua-shop.ru/images/goods/ A2s14.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2s14_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2s14_M",
+    "width": 1000,
+    "height": 961
   },
   "51412": {
     "image": "https://www.aqua-shop.ru/images/goods/A2s12.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2s12_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2s12_M",
+    "width": 1000,
+    "height": 861
   },
   "9535": {
     "image": "https://www.aqua-shop.ru/images/goods/A2s05.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2s05_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2s05_M",
+    "width": 700,
+    "height": 465
   },
   "9537": {
     "image": "https://www.aqua-shop.ru/images/goods/A2s10.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2s10_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2s10_M",
+    "width": 1000,
+    "height": 1000
   },
   "50675": {
     "image": "https://www.aqua-shop.ru/images/goods/A7b33.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7b33_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7b33_XL",
+    "width": 1000,
+    "height": 740
   },
   "9647": {
     "image": "https://www.aqua-shop.ru/images/goods/A7b12.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7b12_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7b12_L",
+    "width": 1000,
+    "height": 776
   },
   "56790": {
     "image": "https://www.aqua-shop.ru/images/goods/A7b40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7b40_XXL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7b40_XXL",
+    "width": 1196,
+    "height": 860
   },
   "11637": {
     "image": "https://www.aqua-shop.ru/images/goods/A4y80.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4y80_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4y80_L",
+    "width": 1000,
+    "height": 1007
   },
   "9605": {
     "image": "https://www.aqua-shop.ru/images/goods/A4z40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4z40_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4z40_M",
+    "width": 1000,
+    "height": 974
   },
   "17432": {
     "image": "https://www.aqua-shop.ru/images/goods/A9m51.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9m51_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9m51_M",
+    "width": 1000,
+    "height": 748
   },
   "9621": {
-    "image": "https://www.aqua-shop.ru/images/goods/A6c15.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6c15_M"
+    "image": "assets/media/retail/price-a6c15.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6c15_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A6c15.jpg",
+    "width": 700,
+    "height": 465,
+    "crop": [
+      0,
+      118,
+      700,
+      583
+    ]
   },
   "9073": {
-    "image": "https://www.aqua-shop.ru/images/goods/A6d00.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6d00_M"
+    "image": "assets/media/retail/price-a6d00.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6d00_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A6d00.jpg",
+    "width": 500,
+    "height": 441,
+    "crop": [
+      0,
+      59,
+      500,
+      500
+    ]
   },
   "11670": {
     "image": "https://www.aqua-shop.ru/images/goods/A6c87.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6c87_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6c87_M",
+    "width": 500,
+    "height": 500
   },
   "9088": {
     "image": "https://www.aqua-shop.ru/images/goods/A1c25.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1c25_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1c25_M",
+    "width": 1000,
+    "height": 819
   },
   "9091": {
     "image": "https://www.aqua-shop.ru/images/goods/A1c20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1c20_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1c20_M",
+    "width": 1000,
+    "height": 913
   },
   "12588": {
     "image": "https://www.aqua-shop.ru/images/goods/A5s60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5s60_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5s60_L",
+    "width": 1000,
+    "height": 808
   },
   "46614": {
     "image": "https://www.aqua-shop.ru/images/goods/A5s21.jpg",
     "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5s21_M"
   },
   "22841": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5r50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5r50_L"
+    "image": "assets/media/retail/price-a5r50.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5r50_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A5r50.jpg",
+    "width": 500,
+    "height": 306,
+    "crop": [
+      0,
+      97,
+      500,
+      403
+    ]
   },
   "17427": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5r70.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5r70_L"
+    "image": "assets/media/retail/price-a5r70.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5r70_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A5r70.jpg",
+    "width": 500,
+    "height": 369,
+    "crop": [
+      0,
+      64,
+      500,
+      433
+    ]
   },
   "12259": {
     "image": "https://www.aqua-shop.ru/images/goods/A2t95.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2t95_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2t95_M",
+    "width": 855,
+    "height": 855
   },
   "56402": {
     "image": "https://www.aqua-shop.ru/images/goods/A1c40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1c40_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1c40_S",
+    "width": 1000,
+    "height": 750
   },
   "9113": {
     "image": "https://www.aqua-shop.ru/images/goods/A1c45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1c45_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1c45_S",
+    "width": 1000,
+    "height": 1000
   },
   "25996": {
     "image": "https://www.aqua-shop.ru/images/goods/A5m76.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5m76_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5m76_M",
+    "width": 500,
+    "height": 313
   },
   "49206": {
     "image": "https://www.aqua-shop.ru/images/goods/A5n23.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5n23_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5n23_L",
+    "width": 1000,
+    "height": 757
   },
   "40107": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5n21.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5n21_L"
+    "image": "assets/media/retail/price-a5n21.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5n21_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A5n21.jpg",
+    "width": 489,
+    "height": 334,
+    "crop": [
+      0,
+      80,
+      489,
+      414
+    ]
   },
   "10829": {
     "image": "https://www.aqua-shop.ru/images/goods/A5m20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5m20_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5m20_L",
+    "width": 500,
+    "height": 500
   },
   "56886": {
     "image": "https://www.aqua-shop.ru/images/goods/A5o61.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5o61_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5o61_L",
+    "width": 1216,
+    "height": 832
   },
   "49202": {
     "image": "https://www.aqua-shop.ru/images/goods/A5n31.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5n31_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5n31_XL",
+    "width": 1000,
+    "height": 981
   },
   "53980": {
     "image": "https://www.aqua-shop.ru/images/goods/A5n29.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5n29_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5n29_XL",
+    "width": 1000,
+    "height": 644
   },
   "49191": {
     "image": "https://www.aqua-shop.ru/images/goods/A5n11.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5n11_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5n11_L",
+    "width": 1000,
+    "height": 792
   },
   "27961": {
     "image": "https://www.aqua-shop.ru/images/goods/A5n81.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5n81_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5n81_L",
+    "width": 500,
+    "height": 500
   },
   "12452": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5n75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5n75_L"
+    "image": "assets/media/retail/price-a5n75.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5n75_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A5n75.jpg",
+    "width": 500,
+    "height": 284,
+    "crop": [
+      0,
+      107,
+      500,
+      391
+    ]
   },
   "46115": {
     "image": "https://www.aqua-shop.ru/images/goods/A6y85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_a6y85_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_a6y85_M",
+    "width": 1200,
+    "height": 821
   },
   "9487": {
     "image": "https://www.aqua-shop.ru/images/goods/A1x55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1x55_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1x55_M",
+    "width": 1000,
+    "height": 829
   },
   "39462": {
     "image": "https://www.aqua-shop.ru/images/goods/A1x56.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1x56_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1x56_L",
+    "width": 2000,
+    "height": 2000
   },
   "11548": {
     "image": "https://www.aqua-shop.ru/images/goods/A1x65.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1x65_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1x65_M",
+    "width": 1000,
+    "height": 564
   },
   "9127": {
     "image": "https://www.aqua-shop.ru/images/goods/A1s51.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s51_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s51_M",
+    "width": 792,
+    "height": 792
   },
   "9129": {
     "image": "https://www.aqua-shop.ru/images/goods/A1s50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s50_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s50_M",
+    "width": 1000,
+    "height": 1000
   },
   "9465": {
     "image": "https://www.aqua-shop.ru/images/goods/A1s45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s45_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s45_M",
+    "width": 1000,
+    "height": 1000
   },
   "11635": {
     "image": "https://www.aqua-shop.ru/images/goods/A1s55.jpg",
@@ -681,179 +1263,323 @@
   },
   "9449": {
     "image": "https://www.aqua-shop.ru/images/goods/A1p55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p55_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p55_M",
+    "width": 700,
+    "height": 465
   },
   "9134": {
-    "image": "https://www.aqua-shop.ru/images/goods/A1z30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1z30_M"
+    "image": "assets/media/retail/price-a1z30.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1z30_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A1z30.jpg",
+    "width": 500,
+    "height": 435,
+    "crop": [
+      0,
+      65,
+      500,
+      500
+    ]
   },
   "10453": {
     "image": "https://www.aqua-shop.ru/images/goods/A5e72.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5e72_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5e72_M",
+    "width": 700,
+    "height": 465
   },
   "9139": {
     "image": "https://www.aqua-shop.ru/images/goods/A3d20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3d20_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3d20_M",
+    "width": 1000,
+    "height": 1000
   },
   "9142": {
     "image": "https://www.aqua-shop.ru/images/goods/A3d23.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3d23_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3d23_M",
+    "width": 1000,
+    "height": 922
   },
   "9146": {
-    "image": "https://www.aqua-shop.ru/images/goods/A3d25.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3d25_M"
+    "image": "assets/media/retail/price-a3d25.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3d25_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A3d25.jpg",
+    "width": 490,
+    "height": 418,
+    "crop": [
+      4,
+      41,
+      494,
+      459
+    ]
   },
   "9158": {
     "image": "https://www.aqua-shop.ru/images/goods/A3d45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3d45_XXL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3d45_XXL",
+    "width": 500,
+    "height": 500
   },
   "27560": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5x68.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5x68_L"
+    "image": "assets/media/retail/price-a5x68.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5x68_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A5x68.jpg",
+    "width": 800,
+    "height": 538,
+    "crop": [
+      0,
+      134,
+      800,
+      672
+    ]
   },
   "9459": {
     "image": "https://www.aqua-shop.ru/images/goods/A1p88.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p88_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p88_M",
+    "width": 1000,
+    "height": 733
   },
   "9437": {
-    "image": "https://www.aqua-shop.ru/images/goods/A1p21.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p21_M"
+    "image": "assets/media/retail/price-a1p21.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p21_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A1p21.jpg",
+    "width": 700,
+    "height": 471,
+    "crop": [
+      0,
+      112,
+      700,
+      583
+    ]
   },
   "9456": {
     "image": "https://www.aqua-shop.ru/images/goods/A1p60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p60_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p60_L",
+    "width": 800,
+    "height": 800
   },
   "30773": {
-    "image": "https://www.aqua-shop.ru/images/goods/A4v41.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4v41_M"
+    "image": "assets/media/retail/price-a4v41.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4v41_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A4v41.jpg",
+    "width": 600,
+    "height": 384,
+    "crop": [
+      0,
+      120,
+      600,
+      504
+    ]
   },
   "14694": {
-    "image": "https://www.aqua-shop.ru/images/goods/A1s06.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s06_M"
+    "image": "assets/media/retail/price-a1s06.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s06_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A1s06.jpg",
+    "width": 500,
+    "height": 448,
+    "crop": [
+      0,
+      24,
+      500,
+      472
+    ]
   },
   "46257": {
     "image": "https://www.aqua-shop.ru/images/goods/A4u06.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4u06_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4u06_L",
+    "width": 1000,
+    "height": 1074
   },
   "56029": {
     "image": "https://www.aqua-shop.ru/images/goods/A4u33.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4u33_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4u33_M",
+    "width": 1000,
+    "height": 1022
   },
   "9174": {
     "image": "https://www.aqua-shop.ru/images/goods/A0o10.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_A0o10_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_A0o10_S",
+    "width": 1000,
+    "height": 887
   },
   "9548": {
-    "image": "https://www.aqua-shop.ru/images/goods/A3i90.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3i90_S"
+    "image": "assets/media/retail/price-a3i90.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3i90_S",
+    "original": "https://www.aqua-shop.ru/images/goods/A3i90.jpg",
+    "width": 1000,
+    "height": 750,
+    "crop": [
+      0,
+      125,
+      1000,
+      875
+    ]
   },
   "33657": {
     "image": "https://www.aqua-shop.ru/images/goods/A4u46.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4u46_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4u46_M",
+    "width": 1000,
+    "height": 1000
   },
   "10795": {
     "image": "https://www.aqua-shop.ru/images/goods/A9i22.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9i22_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9i22_L",
+    "width": 1300,
+    "height": 1094
   },
   "53115": {
     "image": "https://www.aqua-shop.ru/images/goods/A9j63.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j63_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j63_L",
+    "width": 1000,
+    "height": 845
   },
   "50509": {
     "image": "https://www.aqua-shop.ru/images/goods/A9j70.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j70_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j70_L",
+    "width": 1000,
+    "height": 1000
   },
   "52852": {
     "image": "https://www.aqua-shop.ru/images/goods/A9j72.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j72_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j72_L",
+    "width": 1000,
+    "height": 773
   },
   "50484": {
     "image": "https://www.aqua-shop.ru/images/goods/A9j71.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j71_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j71_L",
+    "width": 1000,
+    "height": 713
   },
   "14774": {
     "image": "https://www.aqua-shop.ru/images/goods/A9j61.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j61_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j61_XL",
+    "width": 700,
+    "height": 556
   },
   "47469": {
     "image": "https://www.aqua-shop.ru/images/goods/A9i25.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9i25_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9i25_L",
+    "width": 1000,
+    "height": 877
   },
   "39360": {
     "image": "https://www.aqua-shop.ru/images/goods/A5t21.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5t21_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5t21_M",
+    "width": 800,
+    "height": 680
   },
   "56803": {
     "image": "https://www.aqua-shop.ru/images/goods/A7l45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7l45_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7l45_XL",
+    "width": 1024,
+    "height": 768
   },
   "9388": {
     "image": "https://www.aqua-shop.ru/images/goods/A0h30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_A0h30_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_A0h30_M",
+    "width": 1000,
+    "height": 839
   },
   "9192": {
     "image": "https://www.aqua-shop.ru/images/goods/A0h40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_A0h40_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_A0h40_S",
+    "width": 1000,
+    "height": 757
   },
   "51975": {
     "image": "https://www.aqua-shop.ru/images/goods/A0h21.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_a0h21_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/skaty_dvoyakodyushashchiee_pantsirnyue/prod_a0h21_M",
+    "width": 1000,
+    "height": 825
   },
   "9199": {
     "image": "https://www.aqua-shop.ru/images/goods/A8q10.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8q10_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8q10_L",
+    "width": 1000,
+    "height": 627
   },
   "9202": {
     "image": "https://www.aqua-shop.ru/images/goods/A8q15.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8q15_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8q15_M",
+    "width": 776,
+    "height": 667
   },
   "51467": {
     "image": "https://www.aqua-shop.ru/images/goods/A8q61.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8q61_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8q61_S",
+    "width": 1000,
+    "height": 875
   },
   "55957": {
     "image": "https://www.aqua-shop.ru/images/goods/A1s81.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1s81_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1s81_M",
+    "width": 1000,
+    "height": 895
   },
   "56669": {
     "image": "https://www.aqua-shop.ru/images/goods/A1s85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1s85_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1s85_M",
+    "width": 1224,
+    "height": 869
   },
   "56671": {
     "image": "https://www.aqua-shop.ru/images/goods/A1s84.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1s84_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1s84_M",
+    "width": 1000,
+    "height": 882
   },
   "9209": {
-    "image": "https://www.aqua-shop.ru/images/goods/A4u81.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4u81_M"
+    "image": "assets/media/retail/price-a4u81.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4u81_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A4u81.jpg",
+    "width": 500,
+    "height": 382,
+    "crop": [
+      0,
+      58,
+      500,
+      440
+    ]
   },
   "51499": {
     "image": "https://www.aqua-shop.ru/images/goods/A7a06.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a7a06_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a7a06_L",
+    "width": 1000,
+    "height": 875
   },
   "50864": {
     "image": "https://www.aqua-shop.ru/images/goods/A6e23.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_a6e23_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_a6e23_M",
+    "width": 1000,
+    "height": 843
   },
   "9214": {
     "image": "https://www.aqua-shop.ru/images/goods/A6e30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6e30_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6e30_M",
+    "width": 500,
+    "height": 500
   },
   "54904": {
     "image": "https://www.aqua-shop.ru/images/goods/A7c76.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7c76_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7c76_XL",
+    "width": 1000,
+    "height": 877
   },
   "44204": {
     "image": "https://www.aqua-shop.ru/images/goods/A7c15.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7c15_XXL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7c15_XXL",
+    "width": 1000,
+    "height": 865
   },
   "9219": {
     "image": "https://www.aqua-shop.ru/images/goods/A7e25.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7e25_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7e25_S",
+    "width": 500,
+    "height": 500
   },
   "10474": {
     "image": "https://www.aqua-shop.ru/images/goods/A7c55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7c55_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7c55_L",
+    "width": 1000,
+    "height": 829
   },
   "55953": {
     "image": "https://www.aqua-shop.ru/images/goods/A7c71.jpg",
@@ -861,39 +1587,71 @@
   },
   "9226": {
     "image": "https://www.aqua-shop.ru/images/goods/A7c50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7c50_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7c50_S",
+    "width": 1000,
+    "height": 1000
   },
   "15479": {
-    "image": "https://www.aqua-shop.ru/images/goods/A7c60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7c60_XL"
+    "image": "assets/media/retail/price-a7c60.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7c60_XL",
+    "original": "https://www.aqua-shop.ru/images/goods/A7c60.jpg",
+    "width": 700,
+    "height": 465,
+    "crop": [
+      0,
+      117,
+      700,
+      582
+    ]
   },
   "46002": {
     "image": "https://www.aqua-shop.ru/images/goods/A7e31.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7e31_XXL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7e31_XXL",
+    "width": 680,
+    "height": 680
   },
   "12638": {
     "image": "https://www.aqua-shop.ru/images/goods/A7f35.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7f35_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7f35_L",
+    "width": 1000,
+    "height": 638
   },
   "9596": {
     "image": "https://www.aqua-shop.ru/images/goods/A4x30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4x30_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4x30_S",
+    "width": 1000,
+    "height": 782
   },
   "9543": {
     "image": "https://www.aqua-shop.ru/images/goods/A2v85.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2v85_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2v85_L",
+    "width": 1000,
+    "height": 1001
   },
   "48482": {
     "image": "https://www.aqua-shop.ru/images/goods/A2v76.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2v76_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_a2v76_L",
+    "width": 900,
+    "height": 600
   },
   "11937": {
     "image": "https://www.aqua-shop.ru/images/goods/A2v75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2v75_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2v75_M",
+    "width": 1000,
+    "height": 742
   },
   "9238": {
-    "image": "https://www.aqua-shop.ru/images/goods/A3c25.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3c25_M"
+    "image": "assets/media/retail/price-a3c25.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3c25_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A3c25.jpg",
+    "width": 500,
+    "height": 460,
+    "crop": [
+      0,
+      40,
+      500,
+      500
+    ]
   },
   "9435": {
     "image": "https://www.aqua-shop.ru/images/goods/A1o60.jpg",
@@ -901,59 +1659,94 @@
   },
   "20148": {
     "image": "https://www.aqua-shop.ru/images/goods/A3n50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3n50_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3n50_L",
+    "width": 500,
+    "height": 500
   },
   "10742": {
     "image": "https://www.aqua-shop.ru/images/goods/A4j95.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4j95_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4j95_S",
+    "width": 1000,
+    "height": 1000
   },
   "56685": {
     "image": "https://www.aqua-shop.ru/images/goods/A8s57.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8s57_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8s57_M",
+    "width": 1280,
+    "height": 945
   },
   "9715": {
     "image": "https://www.aqua-shop.ru/images/goods/A8s60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8s60_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8s60_M",
+    "width": 1000,
+    "height": 1000
   },
   "51461": {
     "image": "https://www.aqua-shop.ru/images/goods/A8s27.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8s27_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8s27_L",
+    "width": 1000,
+    "height": 833
   },
   "49367": {
     "image": "https://www.aqua-shop.ru/images/goods/A8s81.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8s81_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8s81_S",
+    "width": 1000,
+    "height": 799
   },
   "49362": {
     "image": "https://www.aqua-shop.ru/images/goods/A8t79.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8t79_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8t79_M",
+    "width": 1000,
+    "height": 925
   },
   "22585": {
     "image": "https://www.aqua-shop.ru/images/goods/A8t60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8t60_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8t60_M",
+    "width": 500,
+    "height": 500
   },
   "9257": {
     "image": "https://www.aqua-shop.ru/images/goods/A8t15.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8t15_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8t15_M",
+    "width": 1000,
+    "height": 945
   },
   "9261": {
     "image": "https://www.aqua-shop.ru/images/goods/A8s65.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8s65_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8s65_M",
+    "width": 500,
+    "height": 500
   },
   "9567": {
     "image": "https://www.aqua-shop.ru/images/goods/A4e25.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4e25_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4e25_M",
+    "width": 1000,
+    "height": 777
   },
   "11638": {
     "image": "https://www.aqua-shop.ru/images/goods/A4z75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4z75_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4z75_M",
+    "width": 1000,
+    "height": 1051
   },
   "11651": {
-    "image": "https://www.aqua-shop.ru/images/goods/A3e45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3e45_M"
+    "image": "assets/media/retail/price-a3e45.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3e45_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A3e45.jpg",
+    "width": 484,
+    "height": 500,
+    "crop": [
+      12,
+      0,
+      496,
+      500
+    ]
   },
   "32872": {
     "image": "https://www.aqua-shop.ru/images/goods/A3e13.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3e13_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3e13_M",
+    "width": 500,
+    "height": 411
   },
   "9635": {
     "image": "https://www.aqua-shop.ru/images/goods/A6f15.jpg",
@@ -961,195 +1754,354 @@
   },
   "48298": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n68.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n68_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n68_M",
+    "width": 1000,
+    "height": 759
   },
   "48310": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n77.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n77_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n77_M",
+    "width": 1000,
+    "height": 885
   },
   "46620": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n64.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n64_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n64_M",
+    "width": 1000,
+    "height": 595
   },
   "48319": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n75_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n75_M",
+    "width": 1000,
+    "height": 724
   },
   "48331": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n65.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n65_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n65_M",
+    "width": 800,
+    "height": 689
   },
   "48335": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n67.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n67_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n67_M",
+    "width": 1000,
+    "height": 1000
   },
   "49744": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n81.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n81_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n81_M",
+    "width": 1000,
+    "height": 709
   },
   "48327": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n69.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n69_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n69_M",
+    "width": 1000,
+    "height": 675
   },
   "48371": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n62.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n62_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n62_M",
+    "width": 1000,
+    "height": 794
   },
   "53043": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n82.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n82_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n82_M",
+    "width": 1000,
+    "height": 936
   },
   "48347": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n66.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n66_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n66_M",
+    "width": 1000,
+    "height": 809
   },
   "46617": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n63.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n63_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1n63_M",
+    "width": 800,
+    "height": 723
   },
   "9422": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1n55_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1n55_M",
+    "width": 1000,
+    "height": 1000
   },
   "9281": {
     "image": "https://www.aqua-shop.ru/images/goods/A1p10.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1p10_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1p10_L",
+    "width": 500,
+    "height": 500
   },
   "9279": {
-    "image": "https://www.aqua-shop.ru/images/goods/A1r55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1r55_M"
+    "image": "assets/media/retail/price-a1r55.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1r55_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A1r55.jpg",
+    "width": 500,
+    "height": 423,
+    "crop": [
+      0,
+      33,
+      500,
+      456
+    ]
   },
   "11633": {
-    "image": "https://www.aqua-shop.ru/images/goods/A1o70.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1o70_M"
+    "image": "assets/media/retail/price-a1o70.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1o70_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A1o70.jpg",
+    "width": 500,
+    "height": 369,
+    "crop": [
+      0,
+      65,
+      500,
+      434
+    ]
   },
   "51514": {
     "image": "https://www.aqua-shop.ru/images/goods/A1r16.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1r16_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_a1r16_M",
+    "width": 1000,
+    "height": 878
   },
   "9452": {
-    "image": "https://www.aqua-shop.ru/images/goods/A1p75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p75_M"
+    "image": "assets/media/retail/price-a1p75.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p75_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A1p75.jpg",
+    "width": 500,
+    "height": 415,
+    "crop": [
+      0,
+      45,
+      500,
+      460
+    ]
   },
   "9425": {
     "image": "https://www.aqua-shop.ru/images/goods/A1n90.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1n90_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1n90_M",
+    "width": 1000,
+    "height": 1000
   },
   "9467": {
     "image": "https://www.aqua-shop.ru/images/goods/A1s75.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s75_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1s75_M",
+    "width": 1000,
+    "height": 952
   },
   "9448": {
     "image": "https://www.aqua-shop.ru/images/goods/A1p45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p45_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p45_M",
+    "width": 1965,
+    "height": 1946
   },
   "9432": {
     "image": "https://www.aqua-shop.ru/images/goods/A1o40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1o40_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1o40_M",
+    "width": 1000,
+    "height": 938
   },
   "11922": {
     "image": "https://www.aqua-shop.ru/images/goods/A9x45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9x45_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9x45_M",
+    "width": 681,
+    "height": 681
   },
   "10512": {
     "image": "https://www.aqua-shop.ru/images/goods/A9y40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9y40_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9y40_S",
+    "width": 1000,
+    "height": 686
   },
   "10443": {
     "image": "https://www.aqua-shop.ru/images/goods/A4r93.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r93_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r93_S",
+    "width": 807,
+    "height": 480
   },
   "9460": {
     "image": "https://www.aqua-shop.ru/images/goods/A1r60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1r60_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1r60_M",
+    "width": 1000,
+    "height": 764
   },
   "56636": {
     "image": "https://www.aqua-shop.ru/images/goods/A7n30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7n30_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7n30_S",
+    "width": 1149,
+    "height": 918
   },
   "11623": {
     "image": "https://www.aqua-shop.ru/images/goods/A1m45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1m45_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1m45_M",
+    "width": 1000,
+    "height": 689
   },
   "11956": {
     "image": "https://www.aqua-shop.ru/images/goods/A7h45.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7h45_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7h45_L",
+    "width": 1000,
+    "height": 934
   },
   "9289": {
     "image": "https://www.aqua-shop.ru/images/goods/A7i55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7i55_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7i55_L",
+    "width": 500,
+    "height": 406
   },
   "9293": {
-    "image": "https://www.aqua-shop.ru/images/goods/A7i40.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7i40_S"
+    "image": "assets/media/retail/price-a7i40.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7i40_S",
+    "original": "https://www.aqua-shop.ru/images/goods/A7i40.jpg",
+    "width": 500,
+    "height": 375,
+    "crop": [
+      0,
+      63,
+      500,
+      438
+    ]
   },
   "44210": {
     "image": "https://www.aqua-shop.ru/images/goods/A7u20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7u20_XXL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7u20_XXL",
+    "width": 1000,
+    "height": 904
   },
   "12507": {
     "image": "https://www.aqua-shop.ru/images/goods/A7g50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7g50_S"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_A7g50_S",
+    "width": 1000,
+    "height": 837
   },
   "15460": {
-    "image": "https://www.aqua-shop.ru/images/goods/A2m55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2m55_M"
+    "image": "assets/media/retail/price-a2m55.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2m55_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2m55.jpg",
+    "width": 500,
+    "height": 262,
+    "crop": [
+      0,
+      120,
+      500,
+      382
+    ]
   },
   "9440": {
-    "image": "https://www.aqua-shop.ru/images/goods/A1p30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p30_M"
+    "image": "assets/media/retail/price-a1p30.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1p30_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A1p30.jpg",
+    "width": 1000,
+    "height": 821,
+    "crop": [
+      0,
+      89,
+      1000,
+      910
+    ]
   },
   "9895": {
     "image": "https://www.aqua-shop.ru/images/goods/A7v20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A7v20_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A7v20_M",
+    "width": 1000,
+    "height": 857
   },
   "45477": {
     "image": "https://www.aqua-shop.ru/images/goods/A7a20.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7a20_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ozer_malavi_i_tanganika/prod_a7a20_L",
+    "width": 1000,
+    "height": 785
   },
   "29717": {
     "image": "https://www.aqua-shop.ru/images/goods/A8z26.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8z26_XXL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8z26_XXL",
+    "width": 1000,
+    "height": 1000
   },
   "9706": {
     "image": "https://www.aqua-shop.ru/images/goods/A8y55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8y55_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8y55_L",
+    "width": 1000,
+    "height": 939
   },
   "28144": {
-    "image": "https://www.aqua-shop.ru/images/goods/A8r41.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8r41_XL"
+    "image": "assets/media/retail/price-a8r41.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8r41_XL",
+    "original": "https://www.aqua-shop.ru/images/goods/A8r41.jpg",
+    "width": 316,
+    "height": 216,
+    "crop": [
+      0,
+      48,
+      316,
+      264
+    ]
   },
   "12258": {
     "image": "https://www.aqua-shop.ru/images/goods/A8r60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8r60_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8r60_L",
+    "width": 1000,
+    "height": 1037
   },
   "36061": {
     "image": "https://www.aqua-shop.ru/images/goods/A8r36.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8r36_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8r36_L",
+    "width": 1000,
+    "height": 704
   },
   "47890": {
     "image": "https://www.aqua-shop.ru/images/goods/A8y95.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8y95_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8y95_M",
+    "width": 960,
+    "height": 662
   },
   "11771": {
     "image": "https://www.aqua-shop.ru/images/goods/A8x60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8x60_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8x60_L",
+    "width": 500,
+    "height": 500
   },
   "25990": {
-    "image": "https://www.aqua-shop.ru/images/goods/A8y50.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8y50_L"
+    "image": "assets/media/retail/price-a8y50.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8y50_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A8y50.jpg",
+    "width": 336,
+    "height": 272,
+    "crop": [
+      0,
+      32,
+      336,
+      304
+    ]
   },
   "9313": {
     "image": "https://www.aqua-shop.ru/images/goods/A3e95.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3e95_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3e95_M",
+    "width": 500,
+    "height": 500
   },
   "11612": {
-    "image": "https://www.aqua-shop.ru/images/goods/A5d60.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5d60_M"
+    "image": "assets/media/retail/price-a5d60.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5d60_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A5d60.jpg",
+    "width": 1000,
+    "height": 968,
+    "crop": [
+      0,
+      16,
+      1000,
+      984
+    ]
   },
   "9429": {
     "image": "https://www.aqua-shop.ru/images/goods/A1o30.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1o30_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/haratsinovyue_piranevyue_klinobryuhie/prod_A1o30_M",
+    "width": 700,
+    "height": 465
   },
   "11675": {
     "image": "https://www.aqua-shop.ru/images/goods/A7o22.jpg",
@@ -1157,19 +2109,27 @@
   },
   "27646": {
     "image": "https://www.aqua-shop.ru/images/goods/H7p55.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7p55_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7p55_M",
+    "width": 1000,
+    "height": 1000
   },
   "22231": {
     "image": "https://www.aqua-shop.ru/images/goods/H4b46.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomakantovyue_ryby-angely/prod_H4b46_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomakantovyue_ryby-angely/prod_H4b46_M",
+    "width": 1000,
+    "height": 1000
   },
   "22912": {
     "image": "https://www.aqua-shop.ru/images/goods/H2g90.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/lozhnohromisyu_grammyu_pleziopsyu_apogonyu_stavridyu_barabuli_plataksyu/prod_H2g90_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/lozhnohromisyu_grammyu_pleziopsyu_apogonyu_stavridyu_barabuli_plataksyu/prod_H2g90_M",
+    "width": 1000,
+    "height": 1000
   },
   "19135": {
     "image": "https://www.aqua-shop.ru/images/goods/H3m10.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/shchetinozubyue_ryubyu-babochki/prod_H3m10_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/shchetinozubyue_ryubyu-babochki/prod_H3m10_M",
+    "width": 1000,
+    "height": 764
   },
   "19138": {
     "image": "https://www.aqua-shop.ru/images/goods/H3k70.jpg",
@@ -1177,43 +2137,63 @@
   },
   "19161": {
     "image": "https://www.aqua-shop.ru/images/goods/H3h60.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/shchetinozubyue_ryubyu-babochki/prod_H3h60_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/shchetinozubyue_ryubyu-babochki/prod_H3h60_M",
+    "width": 1000,
+    "height": 1037
   },
   "19076": {
     "image": "https://www.aqua-shop.ru/images/goods/H7v64.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7v64_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7v64_M",
+    "width": 1000,
+    "height": 945
   },
   "19067": {
     "image": "https://www.aqua-shop.ru/images/goods/H7v66.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7v66_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7v66_M",
+    "width": 1000,
+    "height": 667
   },
   "19075": {
     "image": "https://www.aqua-shop.ru/images/goods/H7v60.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7v60_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7v60_M",
+    "width": 1000,
+    "height": 703
   },
   "46624": {
     "image": "https://www.aqua-shop.ru/images/goods/H7s42.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_h7s42_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_h7s42_M",
+    "width": 1000,
+    "height": 849
   },
   "22887": {
     "image": "https://www.aqua-shop.ru/images/goods/H1u40.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/somoobraznyue_beriksoobraznyue_kolyushkoobraznyue_grupery_antiasy/prod_H1u40_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/somoobraznyue_beriksoobraznyue_kolyushkoobraznyue_grupery_antiasy/prod_H1u40_M",
+    "width": 1000,
+    "height": 1000
   },
   "18914": {
     "image": "https://www.aqua-shop.ru/images/goods/H6u35.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6u35_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6u35_M",
+    "width": 1000,
+    "height": 1000
   },
   "23077": {
     "image": "https://www.aqua-shop.ru/images/goods/H5g50.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5g50_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5g50_M",
+    "width": 500,
+    "height": 500
   },
   "19173": {
     "image": "https://www.aqua-shop.ru/images/goods/H5g10.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5g10_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5g10_M",
+    "width": 1000,
+    "height": 1000
   },
   "19147": {
     "image": "https://www.aqua-shop.ru/images/goods/H5g30.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5g30_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5g30_M",
+    "width": 1000,
+    "height": 1000
   },
   "27078": {
     "image": "https://www.aqua-shop.ru/images/goods/H9r08.jpg",
@@ -1225,127 +2205,196 @@
   },
   "19096": {
     "image": "https://www.aqua-shop.ru/images/goods/H8c70.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c70_S"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c70_S",
+    "width": 1000,
+    "height": 1000
   },
   "19101": {
-    "image": "https://www.aqua-shop.ru/images/goods/H8c40.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c40_M"
+    "image": "assets/media/zebrasoma.webp",
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c40_M",
+    "original": "https://www.aqua-shop.ru/images/goods/H8c40.jpg",
+    "width": 1000,
+    "height": 858,
+    "crop": [
+      0,
+      71,
+      1000,
+      929
+    ]
   },
   "19109": {
     "image": "https://www.aqua-shop.ru/images/goods/H8c65.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c65_S"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c65_S",
+    "width": 1000,
+    "height": 1000
   },
   "23309": {
     "image": "https://www.aqua-shop.ru/images/goods/H9t49.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9t49_L"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9t49_L",
+    "width": 1000,
+    "height": 1000
   },
   "23241": {
     "image": "https://www.aqua-shop.ru/images/goods/H8e50.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8e50_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8e50_M",
+    "width": 1000,
+    "height": 754
   },
   "23038": {
     "image": "https://www.aqua-shop.ru/images/goods/H5b30.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5b30_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5b30_M",
+    "width": 1000,
+    "height": 1000
   },
   "32800": {
     "image": "https://www.aqua-shop.ru/images/goods/H5a17.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5a17_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5a17_M",
+    "width": 700,
+    "height": 669
   },
   "19049": {
     "image": "https://www.aqua-shop.ru/images/goods/H5a10.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5a10_L"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5a10_L",
+    "width": 1000,
+    "height": 1000
   },
   "19053": {
     "image": "https://www.aqua-shop.ru/images/goods/H5c20.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5c20_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5c20_M",
+    "width": 500,
+    "height": 500
   },
   "19056": {
     "image": "https://www.aqua-shop.ru/images/goods/H5a40.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5a40_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5a40_M",
+    "width": 1000,
+    "height": 1000
   },
   "18932": {
     "image": "https://www.aqua-shop.ru/images/goods/H9a38.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9a38_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9a38_M",
+    "width": 1000,
+    "height": 597
   },
   "23115": {
     "image": "https://www.aqua-shop.ru/images/goods/H6a43.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6a43_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6a43_M",
+    "width": 1000,
+    "height": 1000
   },
   "23101": {
     "image": "https://www.aqua-shop.ru/images/goods/H6a30.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6a30_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6a30_M",
+    "width": 500,
+    "height": 500
   },
   "18945": {
     "image": "https://www.aqua-shop.ru/images/goods/H9s65.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9s65_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9s65_M",
+    "width": 500,
+    "height": 500
   },
   "19158": {
     "image": "https://www.aqua-shop.ru/images/goods/H8f85.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8f85_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8f85_M",
+    "width": 1000,
+    "height": 1000
   },
   "19156": {
     "image": "https://www.aqua-shop.ru/images/goods/H8f35.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8f35_XL"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8f35_XL",
+    "width": 1000,
+    "height": 1000
   },
   "23208": {
     "image": "https://www.aqua-shop.ru/images/goods/H7n57.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7n57_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7n57_M",
+    "width": 1000,
+    "height": 790
   },
   "19069": {
     "image": "https://www.aqua-shop.ru/images/goods/H7n65.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7n65_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7n65_M",
+    "width": 1000,
+    "height": 1000
   },
   "23209": {
     "image": "https://www.aqua-shop.ru/images/goods/H7n60.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7n60_S"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7n60_S",
+    "width": 1000,
+    "height": 1000
   },
   "27420": {
     "image": "https://www.aqua-shop.ru/images/goods/H0a25.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hryashchevyue_ugreobraznyue_ievrigalinnyue/prod_H0a25_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hryashchevyue_ugreobraznyue_ievrigalinnyue/prod_H0a25_M",
+    "width": 1000,
+    "height": 1000
   },
   "19072": {
     "image": "https://www.aqua-shop.ru/images/goods/H7z12.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7z12_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7z12_M",
+    "width": 1000,
+    "height": 817
   },
   "19071": {
     "image": "https://www.aqua-shop.ru/images/goods/H7z10.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7z10_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7z10_M",
+    "width": 1000,
+    "height": 1000
   },
   "23079": {
     "image": "https://www.aqua-shop.ru/images/goods/H5r45.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5r45_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5r45_M",
+    "width": 1000,
+    "height": 1000
   },
   "18918": {
     "image": "https://www.aqua-shop.ru/images/goods/H6i70.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6i70_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6i70_M",
+    "width": 1000,
+    "height": 1000
   },
   "18960": {
     "image": "https://www.aqua-shop.ru/images/goods/H9u63.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9u63_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9u63_M",
+    "width": 1000,
+    "height": 973
   },
   "23168": {
     "image": "https://www.aqua-shop.ru/images/goods/H7g80.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7g80_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7g80_M",
+    "width": 1000,
+    "height": 1000
   },
   "19063": {
     "image": "https://www.aqua-shop.ru/images/goods/H7e75.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7e75_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7e75_M",
+    "width": 450,
+    "height": 450
   },
   "25991": {
     "image": "https://www.aqua-shop.ru/images/goods/H7e73.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7e73_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7e73_M",
+    "width": 460,
+    "height": 324
   },
   "27425": {
     "image": "https://www.aqua-shop.ru/images/goods/H7e80.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7e80_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/sobachkovyue_mandarinki_bychkovyue/prod_H7e80_M",
+    "width": 1000,
+    "height": 694
   },
   "18950": {
     "image": "https://www.aqua-shop.ru/images/goods/H9q72.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9q72_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/skorpenoobraznyue_kambaloobraznyue_skalozuboobraznyue_udilshchikoobraznyue/prod_H9q72_M",
+    "width": 1000,
+    "height": 1000
   },
   "18920": {
     "image": "https://www.aqua-shop.ru/images/goods/H6q60.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6q60_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6q60_M",
+    "width": 1000,
+    "height": 1000
   },
   "35869": {
     "image": "https://www.aqua-shop.ru/images/goods/H6n95.jpg",
@@ -1353,43 +2402,63 @@
   },
   "22214": {
     "image": "https://www.aqua-shop.ru/images/goods/H6n55.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6n55_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6n55_M",
+    "width": 1000,
+    "height": 1000
   },
   "18923": {
     "image": "https://www.aqua-shop.ru/images/goods/H6n50.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6n50_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/kudreperyue_prilipalovyue_gubanovyue_popugaevyue/prod_H6n50_M",
+    "width": 1000,
+    "height": 1000
   },
   "19112": {
     "image": "https://www.aqua-shop.ru/images/goods/H8c30.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c30_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c30_M",
+    "width": 1000,
+    "height": 1000
   },
   "23252": {
     "image": "https://www.aqua-shop.ru/images/goods/H8b50.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8b50_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8b50_M",
+    "width": 1000,
+    "height": 1000
   },
   "28605": {
     "image": "https://www.aqua-shop.ru/images/goods/H8c13.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c13_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/hirurgovidnyue/prod_H8c13_M",
+    "width": 1000,
+    "height": 1000
   },
   "22213": {
     "image": "https://www.aqua-shop.ru/images/goods/H5i55.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5i55_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5i55_M",
+    "width": 1000,
+    "height": 1000
   },
   "19151": {
     "image": "https://www.aqua-shop.ru/images/goods/H5i80.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5i80_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5i80_M",
+    "width": 1000,
+    "height": 1000
   },
   "23081": {
     "image": "https://www.aqua-shop.ru/images/goods/H5i33.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5i33_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5i33_M",
+    "width": 1000,
+    "height": 1000
   },
   "19153": {
     "image": "https://www.aqua-shop.ru/images/goods/H5e70.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5e70_L"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5e70_L",
+    "width": 1000,
+    "height": 1000
   },
   "19171": {
     "image": "https://www.aqua-shop.ru/images/goods/H4f65.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomakantovyue_ryby-angely/prod_H4f65_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomakantovyue_ryby-angely/prod_H4f65_M",
+    "width": 1000,
+    "height": 1000
   },
   "27445": {
     "image": "https://www.aqua-shop.ru/images/goods/H4g64.jpg",
@@ -1397,19 +2466,34 @@
   },
   "19142": {
     "image": "https://www.aqua-shop.ru/images/goods/H4f30.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomakantovyue_ryby-angely/prod_H4f30_L"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomakantovyue_ryby-angely/prod_H4f30_L",
+    "width": 1000,
+    "height": 827
   },
   "19145": {
     "image": "https://www.aqua-shop.ru/images/goods/H4f45.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomakantovyue_ryby-angely/prod_H4f45_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomakantovyue_ryby-angely/prod_H4f45_M",
+    "width": 1000,
+    "height": 1000
   },
   "A3i12": {
-    "image": "https://www.aqua-shop.ru/images/goods/A3i12.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_a3i12_L"
+    "image": "assets/media/retail/price-a3i12.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_a3i12_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A3i12.jpg",
+    "width": 500,
+    "height": 368,
+    "crop": [
+      0,
+      64,
+      500,
+      432
+    ]
   },
   "A4q16": {
     "image": "https://www.aqua-shop.ru/images/goods/A4q16.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q16_M"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4q16_M",
+    "width": 1000,
+    "height": 1017
   },
   "A9c30": {
     "image": "https://www.aqua-shop.ru/images/goods/A9c30.jpg",
@@ -1417,15 +2501,21 @@
   },
   "A9j64": {
     "image": "https://www.aqua-shop.ru/images/goods/A9j64.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j64_L"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j64_L",
+    "width": 1000,
+    "height": 835
   },
   "A8y55": {
     "image": "https://www.aqua-shop.ru/images/goods/A8y55.jpg",
-    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8y55_XL"
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_A8y55_XL",
+    "width": 1000,
+    "height": 939
   },
   "H5a21": {
     "image": "https://www.aqua-shop.ru/images/goods/H5a21.jpg",
-    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5a21_M"
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5a21_M",
+    "width": 500,
+    "height": 500
   },
   "A6d20": {
     "name": "Меланотения вишневая",
@@ -1440,6 +2530,159 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "processing": "Уменьшение и преобразование в WebP; полный кадр.",
-    "alt": "Меланотения в профиль на светлом фоне, с продольными полосами на боку и жёлтым хвостовым плавником."
+    "alt": "Меланотения в профиль на светлом фоне, с продольными полосами на боку и жёлтым хвостовым плавником.",
+    "width": 1080,
+    "height": 810
+  },
+  "47404": {
+    "image": "https://www.aqua-shop.ru/images/goods/A4s03.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_a4s03_M",
+    "width": 1000,
+    "height": 587
+  },
+  "15514": {
+    "image": "assets/media/retail/price-a3k05.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_a3k05_L",
+    "original": "https://www.aqua-shop.ru/images/goods/A3k05.jpg",
+    "width": 491,
+    "height": 436,
+    "crop": [
+      4,
+      40,
+      495,
+      476
+    ]
+  },
+  "12375": {
+    "image": "assets/media/retail/price-a2p10.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2p10_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2p10.jpg",
+    "width": 500,
+    "height": 334,
+    "crop": [
+      0,
+      82,
+      500,
+      416
+    ]
+  },
+  "9022": {
+    "image": "assets/media/retail/price-a6b95.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6b95_XL",
+    "original": "https://www.aqua-shop.ru/images/goods/A6b95.jpg",
+    "width": 500,
+    "height": 468,
+    "crop": [
+      0,
+      32,
+      500,
+      500
+    ]
+  },
+  "31082": {
+    "image": "assets/media/retail/price-a4r56.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4r56_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A4r56.jpg",
+    "width": 450,
+    "height": 304,
+    "crop": [
+      0,
+      72,
+      450,
+      376
+    ]
+  },
+  "11049": {
+    "image": "https://www.aqua-shop.ru/images/goods/A6o15.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6o15_M",
+    "width": 1000,
+    "height": 784
+  },
+  "19850": {
+    "image": "https://www.aqua-shop.ru/images/goods/A5s80.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5s80_L",
+    "width": 1000,
+    "height": 752
+  },
+  "11683": {
+    "image": "assets/media/retail/price-a2t85.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/barbusy_danio_labeo/prod_A2t85_M",
+    "original": "https://www.aqua-shop.ru/images/goods/A2t85.jpg",
+    "width": 500,
+    "height": 344,
+    "crop": [
+      0,
+      78,
+      500,
+      422
+    ]
+  },
+  "10463": {
+    "image": "https://www.aqua-shop.ru/images/goods/A6r30.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/aterinoobraznyue_bryuzgunovyue_argusovyue/prod_A6r30_M",
+    "width": 1000,
+    "height": 891
+  },
+  "18171": {
+    "image": "https://www.aqua-shop.ru/images/goods/A9j41.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_A9j41_L",
+    "width": 314,
+    "height": 314
+  },
+  "52709": {
+    "image": "https://www.aqua-shop.ru/images/goods/A9j84.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/labirintovyue_zmeegolovyue_hobotnoryulyue/prod_a9j84_L",
+    "width": 1000,
+    "height": 811
+  },
+  "15465": {
+    "image": "assets/media/retail/price-a5t15.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_a5t15_S",
+    "original": "https://www.aqua-shop.ru/images/goods/A5t15.jpg",
+    "width": 500,
+    "height": 375,
+    "crop": [
+      0,
+      64,
+      500,
+      439
+    ]
+  },
+  "12457": {
+    "image": "assets/media/retail/price-a5t40.webp",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/karpozubyue_zhivorodyashchie/prod_A5t40_S",
+    "original": "https://www.aqua-shop.ru/images/goods/A5t40.jpg",
+    "width": 500,
+    "height": 320,
+    "crop": [
+      0,
+      88,
+      500,
+      408
+    ]
+  },
+  "9231": {
+    "image": "https://www.aqua-shop.ru/images/goods/A3c10.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/zolotyue_ryubki_karpy_vyunovyue/prod_A3c10_S",
+    "width": 1000,
+    "height": 797
+  },
+  "49397": {
+    "image": "https://www.aqua-shop.ru/images/goods/A8t93.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/tsihlidy_ameriki_azii_i_rek_afriki/prod_a8t93_M",
+    "width": 1000,
+    "height": 851
+  },
+  "12587": {
+    "image": "https://www.aqua-shop.ru/images/goods/A4g65.jpg",
+    "source": "https://www.aqua-shop.ru/live/presnye_rybki/somoobraznyue/prod_A4g65_M",
+    "width": 500,
+    "height": 500
+  },
+  "27009": {
+    "image": "https://www.aqua-shop.ru/images/goods/H5c10.jpg",
+    "source": "https://www.aqua-shop.ru/live/morskie_ryby/pomatsentrovyue_amfiprionovyue/prod_H5c10_M",
+    "width": 1200,
+    "height": 995
   }
 }

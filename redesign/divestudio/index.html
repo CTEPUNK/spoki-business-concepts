@@ -28,6 +28,11 @@
           ><a href="prices.html">Цены</a><a href="visit.html">Первый визит</a>
         </nav>
         <div class="head-actions">
+          <a class="head-phone" href="tel:+79264944673" aria-label="Позвонить в студию, +7 926 494-46-73">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6.6 3.2 2.9 4.1c.4.6.3 1.4-.3 1.9L7.7 10.5a13.5 13.5 0 0 0 5.8 5.8l1.4-1.5c.5-.6 1.3-.7 1.9-.3l4 2.9c.6.4.8 1.2.5 1.8-.8 1.7-2.4 2.7-4.4 2.4C10.1 20.5 3.5 14 2.4 7.2c-.3-2 .8-3.6 2.4-4.5.7-.3 1.4-.1 1.8.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+            </svg><span>+7 926 494-46-73</span>
+          </a>
           <a href="contacts.html#request" class="magnet"
             ><span
               >Контакты
@@ -89,25 +94,23 @@
       <div class="wrap hero-wrap">
         <section class="hero dark-surface" data-water aria-labelledby="hero-title">
           <div class="hero-main">
-            <div class="hero-image">
-              <img
-                src="assets/hero-dive.webp"
-                alt="Тренировка по дайвингу в бассейне студии"
-                decoding="async"
-                fetchpriority="high"
-              /><svg
-                class="surface-drawing"
-                viewBox="0 0 700 100"
-                preserveAspectRatio="none"
-                fill="none"
-                aria-hidden="true"
-              >
-                <g stroke="currentColor" stroke-width="1.1">
-                  <path d="M-90 54Q30 32 125 53T327 50T535 44T760 39" />
-                  <path d="M-90 61Q25 38 122 58T328 55T536 48T760 42" />
-                  <path d="M-90 67Q28 44 126 63T331 59T535 52T760 45" />
+            <div class="hero-image" role="img" aria-label="Дайверская маска и лёгочный автомат в свете под водой">
+              <svg class="water-light" viewBox="0 0 800 510" preserveAspectRatio="none" aria-hidden="true" fill="none">
+                <defs>
+                  <pattern id="tile" width="57" height="44" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .07 -.85 .52 0 0)">
+                    <path d="M0 0h57v44" stroke="#a5dddd" opacity=".55" stroke-width="1.4"/>
+                  </pattern>
+                  <linearGradient id="bottom" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+                  <mask id="floor"><rect y="200" width="800" height="310" fill="url(#bottom)"/></mask>
+                </defs>
+                <path d="M0 0h800v510H0z" fill="url(#tile)" mask="url(#floor)"/>
+                <g class="caustics" stroke="#a4e3d8" stroke-linecap="round">
+                  <path d="M8 42q54-30 112-16t111-2q53-18 114-6t127-1q82-19 159-5t181-8M81 51q42-15 85-9m52-13q63-18 113-5m129-5q77-20 134-11m67 10q53 3 119-10" opacity=".46" stroke-width="2"/>
+                  <path d="M0 472q66-31 128-11t126-3q61-19 128-4t140-9q74-23 130-2t165-11m-782 49q58-21 103-7m120-7q65-15 113-5m154-5q54-17 103-5m42-7q67 8 139-15" opacity=".5"/>
                 </g>
+                <g class="air" stroke="#c9f1e8" stroke-width="1.25" opacity=".65"><circle cx="615" cy="82" r="7"/><circle cx="603" cy="58" r="3"/><circle cx="622" cy="44" r="2"/><circle cx="166" cy="345" r="5"/><circle cx="157" cy="328" r="2.5"/><circle cx="699" cy="261" r="3"/></g>
               </svg>
+              <img class="equipment" src="assets/dive-equipment.svg" alt="" width="780" height="535" fetchpriority="high"/>
             </div>
             <div class="hero-copy">
               <div class="kicker">
@@ -165,17 +168,7 @@
                 ></a>
               </div>
             </div>
-            <div class="hero-photo-label">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                />
-                <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6" />
-              </svg>
-              ФОК «Торпедо»
-            </div>
+            <div class="hero-photo-label">Маска и регулятор</div>
           </div>
           <div class="hero-details">
             <div>
@@ -282,6 +275,37 @@
             <h3>Детский дайвинг</h3>
             <p>От первого погружения до серии подводных аквамиссий.</p></a
           >
+        </div>
+      </section>
+      <section class="wrap section dive-sequence" data-descent aria-labelledby="sequence-title">
+        <div class="section-head"><h2 id="sequence-title">Как проходит погружение</h2></div>
+        <div class="sequence-grid">
+          <figure class="sequence-photo"><img src="assets/hero-dive.webp" alt="Два дайвера в полном снаряжении на занятии в бассейне" width="900" height="500" loading="lazy" decoding="async"/></figure>
+          <div class="sequence-instructions">
+            <svg class="pool-profile" viewBox="0 0 500 112" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="pool-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e4f2e6"/><stop offset="1" stop-color="#a6d6ca"/></linearGradient>
+                <g id="swimmer" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m-23 6 9-1 10-6 13 1 8 5-2 4-12-3-9 5-18 0Z" fill="#237a77"/>
+                  <path d="m-20 7-12 2-8 6 14-3 8-1" stroke="#113f48" stroke-width="3"/>
+                  <rect x="-13" y="-6" width="21" height="7" rx="3.5" fill="#6e9c8f" stroke="#245954" stroke-width="1.5"/>
+                  <circle cx="13" cy="-2" r="5.4" fill="#114851"/><path d="m14-4 6 1-2 3-4-1" fill="#bcdb99"/>
+                </g>
+              </defs>
+              <path d="M1 35h72v15h14v11h16v12h19l288 27h89V35Z" fill="url(#pool-fill)"/>
+              <path d="M1 35h72v15h14v11h16v12h19l288 27h89" stroke="#77a49a" stroke-width="2"/>
+              <path d="M76 34q14-3 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" stroke="#579e96" stroke-width="1.6"/>
+              <path class="swim-route" d="M48 23C82 23 87 54 133 57S280 64 321 69 408 74 454 72" stroke="#659d92" stroke-dasharray="2 5"/>
+              <g class="swim-pair" transform="translate(155 57)">
+                <use href="#swimmer"/><use href="#swimmer" transform="translate(25 9) scale(.72)" opacity=".7"/>
+              </g>
+            </svg>
+          <ol class="descent-list">
+            <li><h3>У бортика</h3><p>Инструктор знакомит со снаряжением и объясняет, как пройдёт занятие.</p></li>
+            <li><h3>На мелкой воде</h3><p>Здесь вы впервые пробуете дышать через регулятор и осваиваетесь в маске.</p></li>
+            <li><h3>Под водой</h3><p>Вы плывёте по бассейну вместе с инструктором. В воде вы проведёте около часа.</p></li>
+          </ol>
+          </div>
         </div>
       </section>
       <section class="wrap section pool-story" data-water>

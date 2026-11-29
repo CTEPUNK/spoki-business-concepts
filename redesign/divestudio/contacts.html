@@ -28,6 +28,11 @@
           ><a href="prices.html">Цены</a><a href="visit.html">Первый визит</a>
         </nav>
         <div class="head-actions">
+          <a class="head-phone" href="tel:+79264944673" aria-label="Позвонить в студию, +7 926 494-46-73">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6.6 3.2 2.9 4.1c.4.6.3 1.4-.3 1.9L7.7 10.5a13.5 13.5 0 0 0 5.8 5.8l1.4-1.5c.5-.6 1.3-.7 1.9-.3l4 2.9c.6.4.8 1.2.5 1.8-.8 1.7-2.4 2.7-4.4 2.4C10.1 20.5 3.5 14 2.4 7.2c-.3-2 .8-3.6 2.4-4.5.7-.3 1.4-.1 1.8.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+            </svg><span>+7 926 494-46-73</span>
+          </a>
           <a href="contacts.html#request" class="magnet"
             ><span
               >Контакты
@@ -108,14 +113,14 @@
       <section class="wrap contact-wrap" id="request">
         <div class="contact-card" data-water>
           <div class="contact-lead">
-            <h2>Согласовать<br /><em>время</em></h2>
+            <h2>Согласовать <em>время</em></h2>
             <p>
               Подготовьте текст для инструктора. Сообщение вы отправите сами в выбранном канале. Место и дату
               подтвердит студия в ответ.
             </p>
             <div class="contact-person">
               <img
-                src="assets/natalia.webp"
+                src="assets/natalia.webp" data-full="assets/photos/natalia-full.webp"
                 alt="Наталья Семенкова"
                 decoding="async"
                 width="56"
@@ -232,8 +237,8 @@
                 ><input id="date" name="date" type="date"
               /></label>
               <label id="joint-row" class="check-line" hidden
-                ><input type="checkbox" name="together" id="together" />Оплачиваем и проходим программу
-                одновременно</label
+                ><input type="checkbox" name="together" id="together" /><span class="check-label">Оплачиваем и проходим программу
+                одновременно</span></label
               >
               <div class="quote" aria-live="polite">
                 <span id="quote-label">За одного гостя</span><strong id="quote-value">6 000 ₽</strong>
@@ -255,10 +260,10 @@
             <div class="output" id="request-result" hidden>
               <h3 tabindex="-1">Черновик сообщения</h3>
               <p class="hint">
-                Отправьте текст инструктору, чтобы получить подтверждение. Если приложение откроет пустой чат,
-                вставьте скопированный текст.
+                Можно поправить текст перед переходом в чат. Если приложение откроет пустой диалог, вставьте скопированный текст.
               </p>
-              <div class="draft" id="draft-text"></div>
+              <label class="draft-label" for="draft-text">Сообщение инструктору</label>
+              <textarea class="draft" id="draft-text" rows="7" spellcheck="true"></textarea>
               <div class="action-row">
                 <a
                   class="btn dark to-telegram"
@@ -378,6 +383,23 @@
             ></a>
           </div>
         </div>
+        <!--studio-photo-set map-->
+        <details class="photo-series">
+          <summary>В бассейне ФОК</summary>
+          <div class="documentary-grid">
+            <figure class="documentary-photo">
+              <img
+                src="assets/pool-underwater.webp"
+                width="1440"
+                height="1080"
+                alt="Два дайвера плывут над разметкой дна бассейна."
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+          </div>
+        </details>
+        <!--/studio-photo-set-->
       </section>
       <section class="wrap section" id="channels">
         <div class="section-head"><h2>Связаться со студией</h2></div>
@@ -391,12 +413,7 @@
           </div>
           <div>
             <dt>Для вопросов</dt>
-            <dd>
-              <a href="https://t.me/nat_semenkova">Личный Telegram Натальи</a> ·
-              <a href="https://wa.me/79264944673">WhatsApp</a> ·
-              <a href="https://vk.me/divestudio">Сообщения ВКонтакте</a> ·
-              <a href="mailto:info@divestudio.ru">info@divestudio.ru</a>
-            </dd>
+            <dd><span class="channels-links"><a href="https://t.me/nat_semenkova">Личный Telegram Натальи</a> <a href="https://wa.me/79264944673">WhatsApp</a> <a href="https://vk.me/divestudio">Сообщения ВКонтакте</a> <a href="mailto:info@divestudio.ru">info@divestudio.ru</a></span></dd>
           </div>
           <div>
             <dt>Новости и общение</dt>

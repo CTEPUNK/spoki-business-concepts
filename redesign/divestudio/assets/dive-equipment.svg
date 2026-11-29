@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="535" viewBox="0 0 780 535" fill="none">
+  <defs>
+    <linearGradient id="strap" x1="354" y1="60" x2="392" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22505b"/><stop offset=".44" stop-color="#577d83"/><stop offset=".55" stop-color="#1d4953"/><stop offset="1" stop-color="#0b303b"/>
+    </linearGradient>
+    <linearGradient id="silicone" x1="340" y1="139" x2="375" y2="347" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65959a"/><stop offset=".16" stop-color="#24565e"/><stop offset=".65" stop-color="#113a46"/><stop offset=".86" stop-color="#092b37"/><stop offset="1" stop-color="#45777c"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="235" y1="158" x2="466" y2="328" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e2eed0"/><stop offset=".23" stop-color="#b2d9bf"/><stop offset=".46" stop-color="#72b3aa"/><stop offset=".73" stop-color="#bfdfc4"/><stop offset="1" stop-color="#73a8a2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#96d4d2"/><stop offset=".22" stop-color="#6babb4"/><stop offset=".52" stop-color="#377c8d"/><stop offset=".8" stop-color="#215265"/><stop offset="1" stop-color="#102f42"/>
+    </linearGradient>
+    <linearGradient id="hose" x1="620" y1="256" x2="537" y2="467" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d3db83"/><stop offset=".45" stop-color="#9baf60"/><stop offset="1" stop-color="#52693e"/>
+    </linearGradient>
+    <radialGradient id="purge" cx=".35" cy=".2" r=".86"><stop stop-color="#d8e6a0"/><stop offset=".65" stop-color="#b4cc80"/><stop offset="1" stop-color="#79965b"/></radialGradient>
+    <path id="left" d="M188 196q7-27 52-29l82 3q20 1 24 22l4 55q1 12-12 20l-45 23q-44 18-77 0-24-14-30-51-4-24 2-43Z"/>
+    <path id="right" d="M388 181q7-16 26-18l71-9q36-4 47 15 12 20 6 62-6 39-37 53-29 12-59-3l-48-24q-13-7-13-22Z"/>
+    <clipPath id="lenses"><use href="#left"/><use href="#right"/></clipPath>
+  </defs>
+  <!-- The silicone strap passes behind the two independent panes. -->
+  <g transform="rotate(-8 357 216)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M138 230C112 194 130 141 175 104c45-37 91-59 168-65 83-6 151 16 200 72 19 22 37 59 42 96l-33 16c-5-53-30-96-67-119-43-27-86-36-141-32-65 5-118 29-152 67-22 24-33 51-30 83Z" fill="url(#strap)" stroke="#173c46" stroke-width="4"/>
+    <path d="M138 192c11-64 90-132 199-141 102-9 179 32 216 105M321 68c96-18 159 17 191 51" stroke="#a5c2b9" stroke-opacity=".53" stroke-width="3"/>
+    <path d="M151 212q8-48 38-79m370 25q13 23 18 47" stroke="#142f3a" stroke-width="7"/>
+    <path d="M143 193q17-46 78-51l93-1q32 0 48 11 18-12 47-15l71-8q57-5 76 27 15 24 10 83-7 66-48 89-22 13-56 6l-57-20-31 18q-13 8-33 0l-23-12q-67 34-111 13-48-23-61-88-8-33-3-52Z" fill="url(#silicone)" stroke="#122f38" stroke-width="5"/>
+    <path d="m325 263 23-37q9-15 18-14 12 0 21 17l26 51 8 19q2 12-9 20l-36 18q-9 5-19 0l-29-12q-16-7-13-24Z" fill="url(#silicone)" stroke="#214651" stroke-width="4"/>
+    <path d="M333 313q10-1 17 6m28 3q13-12 24-13m-41-79-15 52" stroke="#84a49f" stroke-opacity=".62" stroke-width="4"/>
+    <path d="M155 203q5-43 64-51l103-1q27 0 41 15 11-16 38-19l82-10q60-6 73 33 10 32 0 76-11 48-45 60-39 13-79-6l-48-26q-11-7-18-25-5 18-17 26l-53 29q-55 25-94 5-47-23-51-87Z" fill="url(#rim)" stroke="#254950" stroke-width="4"/>
+    <use href="#left" fill="url(#glass)" stroke="#143640" stroke-width="8"/><use href="#right" fill="url(#glass)" stroke="#143640" stroke-width="8"/>
+    <g clip-path="url(#lenses)">
+      <path d="m123 257 143-128 31 1-148 143Zm181 28 159-162 33-4-160 166Z" fill="#e4fff4" opacity=".18"/>
+      <path d="m132 256 131-114m41 140 145-147m-45 161 143-150" stroke="#e7fff8" stroke-opacity=".27" stroke-width="3"/>
+      <path d="M131 241q66-38 108-12t92 8q62-31 118-7 59 26 113 2m-398 31q41-32 91-20t92 7q54-26 103-10t108 7" stroke="#9adbd7" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M142 277q64-15 108-3t76 8q61-18 117-3t119-6" stroke="#92bdc0" stroke-opacity=".45" stroke-width="1.5"/>
+    </g>
+    <path d="M187 197q4-25 43-29l86 3m75 14q5-20 23-21l72-9q27-2 39 7" stroke="#f4f8dc" stroke-opacity=".92" stroke-width="3"/>
+    <path d="M145 204l23-4 3 51-23 1q-11-1-13-13l-2-22q0-11 12-13Zm407-29 22-3q12 0 14 12l2 23q1 9-9 12l-26 6Z" fill="#375c5e" stroke="#173640" stroke-width="5"/>
+    <path d="m146 216 9-1m-8 10 9-1m-8 11 9-1m411-46 10-2m-9 10 10-2m-9 10 10-2" stroke="#aecabe" stroke-width="3"/>
+    <g fill="#19434a"><circle cx="177" cy="190" r="3"/><circle cx="539" cy="164" r="3"/><circle cx="184" cy="281" r="2.4"/><circle cx="533" cy="263" r="2.4"/></g>
+  </g>
+  <!-- Low-pressure hose, coupling and second stage. -->
+  <path d="M493 421c61 39 146 26 164-40 15-55-28-109-11-165 13-43 49-71 98-100" stroke="#143d45" stroke-width="21"/>
+  <path d="M493 419c62 38 146 25 162-39 14-55-29-109-11-165 13-42 50-72 99-101" stroke="url(#hose)" stroke-width="15"/>
+  <path d="M499 418c62 33 134 18 148-42 12-50-28-109-11-164 15-48 50-73 97-103" stroke="#e1e7a0" stroke-opacity=".7" stroke-width="2.4"/>
+  <g transform="translate(738 117) rotate(-32)" stroke="#2b494a" stroke-linejoin="round">
+    <path d="M-7-9H5l4 3h8V6H9L5 9H-7Z" fill="#98b3a8" stroke-width="2"/>
+    <path d="M-4-6V6m4-12V6m10-11v10m4-10v10" stroke-width="1.5"/>
+  </g>
+  <g transform="rotate(13 447 407)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m475 393 50-3 8 23-52 12Z" fill="#477579" stroke="#193c43" stroke-width="5"/>
+    <path d="m506 392 7 23m3-24 7 22m3-23 6 19" stroke="#d0d3a0" stroke-width="4"/>
+    <path d="M423 372q-12-9-18-20l-4-12-13 3-7-14q24-14 38 0l4 13 17 16Z" fill="#254952" stroke="#153a43" stroke-width="4"/>
+    <path d="m393 332 8-3 7 6" stroke="#66878a" stroke-width="3"/>
+    <path d="M380 411c0-31 24-57 58-59 34-2 66 23 66 53q2 37-32 56l-2 11-46 8-15-11-30-3-19-13 9-13 20 1q-9-15-9-30Z" fill="url(#silicone)" stroke="#15343d" stroke-width="5"/>
+    <ellipse cx="442" cy="406" rx="49" ry="44" fill="#688581" stroke="#112f39" stroke-width="4"/>
+    <ellipse cx="443" cy="404" rx="41" ry="36" fill="url(#purge)" stroke="#405a54" stroke-width="3"/>
+    <path d="M420 386q19-15 41-4m-38 8q18-11 34-5" stroke="#eff3bf" stroke-opacity=".8" stroke-width="2.5"/>
+    <path d="M420 418q11 11 23 13m5-3q13-3 20-13" stroke="#748b61" stroke-width="3"/>
+    <circle cx="444" cy="404" r="9" fill="#354f48"/><path d="m440 405 4-5 4 5" stroke="#c6dc95" stroke-width="2"/>
+    <path d="m410 459 55-8m-48 15 47-8" stroke="#729491" stroke-width="3"/>
+  </g>
+</svg>

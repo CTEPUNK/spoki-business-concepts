@@ -31,7 +31,12 @@
   window.Nik = { $, esc, arrow, link, path, get, money };
   const menu = $('#site-menu'),
     toggle = $('.menu-toggle');
-  toggle.addEventListener('click', () => menu.showModal());
+  toggle.setAttribute('aria-controls', menu.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    menu.showModal();
+    toggle.setAttribute('aria-expanded', 'true');
+  });
   $('.close-dialog', menu).addEventListener('click', () => menu.close());
   menu.addEventListener('click', (e) => {
     if (e.target === menu && e.clientX < menu.getBoundingClientRect().left) menu.close();
@@ -52,6 +57,7 @@
     }
   });
   menu.addEventListener('close', () => {
+    toggle.setAttribute('aria-expanded', 'false');
     if (!navigatingFromMenu) toggle.focus({ preventScroll: true });
     navigatingFromMenu = false;
   });
@@ -76,32 +82,91 @@
     motion.addEventListener('change', reset);
   }
   tracking($('.contact-hit'), '--mx', '--my', 6);
-  tracking($('.plate-link'), '--dx', '--dy', 11);
-  const lines = [
-    ...document.querySelectorAll('.section-head .kicker i,.study .kicker i,.split-call .kicker i'),
-  ];
-  let frame = 0;
-  function scrollLines() {
-    frame = 0;
-    for (const line of lines) {
-      const progress = Math.max(
-        0,
-        Math.min(1, (innerHeight - line.getBoundingClientRect().top) / innerHeight),
-      );
-      line.style.transform = motion.matches ? '' : 'scaleX(' + (0.5 + progress * 0.8) + ')';
-      line.style.transformOrigin = 'left';
-    }
+  let selectingWithMouse = false;
+  const editableText = (el) => el instanceof HTMLTextAreaElement ||
+    (el instanceof HTMLInputElement && /^(text|search|url|tel|email|password)$/.test(el.type));
+  function endSelection() {
+    selectingWithMouse = false;
+    document.documentElement.classList.remove('selecting-text');
   }
-  if (lines.length) {
-    addEventListener(
-      'scroll',
-      () => {
-        if (!frame) frame = requestAnimationFrame(scrollLines);
-      },
-      { passive: true },
-    );
-    motion.addEventListener('change', scrollLines);
-    scrollLines();
+  document.addEventListener('pointerdown', (event) => {
+    endSelection();
+    selectingWithMouse = event.pointerType === 'mouse' && event.button === 0;
+  }, true);
+  function showSelectionCursor() {
+    if (!selectingWithMouse) return;
+    const field = document.activeElement;
+    const selected = editableText(field)
+      ? field.selectionEnd > field.selectionStart
+      : !document.getSelection()?.isCollapsed;
+    document.documentElement.classList.toggle('selecting-text', selected);
+  }
+  document.addEventListener('selectionchange', showSelectionCursor);
+  document.addEventListener('select', showSelectionCursor, true);
+  document.addEventListener('pointermove', (event) => {
+    if (selectingWithMouse && !(event.buttons & 1)) endSelection();
+    else if (selectingWithMouse) showSelectionCursor();
+  });
+  for (const eventName of ['pointerup', 'pointercancel', 'dragend'])
+    window.addEventListener(eventName, endSelection, true);
+  window.addEventListener('blur', endSelection);
+  document.addEventListener('visibilitychange', endSelection);
+
+  const plate = $('.plate-link');
+  if (plate) {
+    const binding = $('.binding', plate);
+    const label = $('#book-phase');
+    const clamp = (value) => Math.max(0, Math.min(1, value));
+    const ease = (value) => value * value * (3 - 2 * value);
+    let frame = 0;
+    let visible = false;
+    function paintBinding() {
+      frame = 0;
+      const rect = plate.getBoundingClientRect();
+      const top = rect.top + scrollY;
+      const start = Math.max(0, top - innerHeight);
+      const finish = Math.max(start + 82, top + rect.height * 0.02 - $('.mast').offsetHeight);
+      const progress = motion.matches ? 1 : clamp((scrollY - start) / (finish - start));
+      const cover = ease(clamp(progress / 0.51));
+      const leaf = ease(clamp((progress - 0.54) / 0.46));
+      binding.style.setProperty('--cover-turn', (-177.5 * cover).toFixed(2) + 'deg');
+      binding.style.setProperty('--leaf-turn', (-178 * leaf).toFixed(2) + 'deg');
+      binding.style.setProperty('--centre', (-25 * (1 - cover)).toFixed(2) + '%');
+      binding.style.setProperty('--exposed', (50 * (1 - Math.max(0, -Math.cos(cover * Math.PI)))).toFixed(2) + '%');
+      binding.style.setProperty('--cover-layer', cover < 0.99 ? '4' : '2');
+      binding.style.setProperty('--lining', (1 - ease(clamp((leaf - 0.66) / 0.3))).toFixed(3));
+      binding.style.setProperty('--leaf-opacity', (1 - ease(clamp((leaf - 0.86) / 0.14))).toFixed(3));
+      const phase = progress < 0.29 ? 'Переплёт' : progress < 0.78 ? 'Титульный лист' : 'Гравюра';
+      if (label.textContent !== phase) label.textContent = phase;
+    }
+    function schedule() {
+      if (visible && !frame) frame = requestAnimationFrame(paintBinding);
+    }
+    function trackBook(event) {
+      if (event.pointerType === 'touch' || motion.matches) return;
+      const rect = plate.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      plate.style.setProperty('--tilt-x', (-y * 14).toFixed(2) + 'deg');
+      plate.style.setProperty('--tilt-y', (x * 20).toFixed(2) + 'deg');
+    }
+    function levelBook() {
+      plate.style.removeProperty('--tilt-x');
+      plate.style.removeProperty('--tilt-y');
+    }
+    plate.addEventListener('pointermove', trackBook);
+    plate.addEventListener('pointerleave', levelBook);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) schedule();
+      else { cancelAnimationFrame(frame); frame = 0; }
+    });
+    observer.observe(plate);
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    addEventListener('pageshow', schedule);
+    motion.addEventListener('change', () => { levelBook(); paintBinding(); });
+    paintBinding();
   }
   if ($('#study')) {
     const notes = [
@@ -118,6 +183,7 @@
         'У верхнего края листа виден развод от воды. Дом отдельно отмечает его в описании сохранности.',
       ],
     ];
+    const question = $('#study-question');
     const seen = new Set(),
       buttons = [...document.querySelectorAll('[data-mark]')];
     const count = $('#mark-count'),
@@ -131,6 +197,11 @@
     buttons.forEach((button, i) =>
       button.addEventListener('click', () => {
         seen.add(i);
+        question.hidden = false;
+        question.href = path('contacts.html', {
+          topic: 'buy',
+          subject: 'Аукцион № 317, лот 1 — Коронация Людовика XV. ' + notes[i][0],
+        }) + '#letter';
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
         annotation.innerHTML = '<strong>' + notes[i][0] + '</strong><p>' + notes[i][1] + '</p>';
         progress();
@@ -138,6 +209,8 @@
     );
     reset.addEventListener('click', () => {
       seen.clear();
+      question.hidden = true;
+      question.removeAttribute('href');
       buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
       annotation.innerHTML = '<strong>С чего начать?</strong><p>Выберите метку на фотографии.</p>';
       progress();

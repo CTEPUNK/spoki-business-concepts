@@ -63,7 +63,8 @@
     path('catalog.html', { a: scope, q, page: p > 1 ? p : '' });
   const bidURL = (r) =>
     r.bid
-      ? 'https://ru.bidspirit.com/ui/lotPage/vnikitskom/source/catalog/auction/82767/lot/' +
+      ? 'https://ru.bidspirit.com/ui/lotPage/vnikitskom/source/catalog/auction/' +
+        (r.a === 317 ? '84122' : '82767') + '/lot/' +
         encodeURIComponent(r.bid) +
         '/view?lang=ru'
       : '';
@@ -134,12 +135,12 @@
       ['all', 'Оба каталога'],
     ];
     control.innerHTML =
-      '<form role="search" class="catalog-search"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Поиск по автору, названию или номеру лота" placeholder="Автор, название или номер лота"><button type="submit">Найти</button></label></form><nav class="tabs" aria-label="Выбор каталога"></nav><p class="source-note" id="catalog-context"></p>';
+      '<form role="search" class="catalog-search"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Поиск по автору, названию или номеру лота" placeholder="Автор, название, № лота"><button type="submit">Найти</button></label></form><nav class="tabs" aria-label="Выбор каталога"></nav><p class="source-note" id="catalog-context"></p>';
     const field = $('input', control);
     field.value = query.get('q') || '';
     $('#catalog-context').textContent =
       scope === '317'
-        ? '17 декабря 2026 · 18:00 мск · Каталог опубликован домом'
+        ? '17 декабря 2026 · 18:00 мск · Каталог дома и Bidspirit'
         : scope === '316'
           ? '19 ноября 2026 · Торги завершены'
           : 'Предстоящие торги № 317 и результаты № 316';
@@ -162,8 +163,8 @@
             esc(catalogURL(s, term)) +
             '"' +
             (scope === s ? ' aria-current="page"' : '') +
-            '>' +
-            t +
+            ' aria-label="' + t + '">' +
+            (s === '317' ? '<span class="tab-prefix">Аукцион </span>№ 317' : t) +
             '</a>',
         )
         .join('');
@@ -238,21 +239,38 @@
     let index = 0,
       expanded = false;
     const label = (i) => labels[i] || title + ' · фото ' + (i + 1);
-    strip.innerHTML = photos
-      .map(
-        (src, i) =>
-          '<button type="button" data-photo="' +
-          i +
-          '" aria-label="Фото ' +
-          (i + 1) +
-          '. ' +
-          esc(label(i)) +
-          '"><img src="' +
-          esc(src) +
-          '" loading="lazy" alt=""></button>',
-      )
-      .join('');
-    const buttons = [...strip.querySelectorAll('button')];
+    const batchSize = 8;
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'gallery-more';
+    strip.after(more);
+    const buttons = [];
+    function extend(limit) {
+      while (buttons.length < Math.min(limit, photos.length)) {
+        const i = buttons.length;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.photo = String(i);
+        button.setAttribute('aria-label', 'Фото ' + (i + 1) + '. ' + label(i));
+        button.setAttribute('aria-pressed', String(i === index));
+        const image = document.createElement('img');
+        image.loading = 'lazy';
+        image.alt = '';
+        image.src = photos[i];
+        button.append(image);
+        strip.append(button);
+        buttons.push(button);
+      }
+      const remaining = photos.length - buttons.length;
+      more.hidden = remaining === 0;
+      more.textContent = 'Ещё фотографии (' + remaining + ')';
+    }
+    more.addEventListener('click', () => {
+      const first = buttons.length;
+      extend(first + batchSize);
+      buttons[first].focus();
+    });
+    extend(batchSize);
     function setZoom(v) {
       expanded = v;
       holder.classList.toggle('enlarged', v);
@@ -262,6 +280,12 @@
     }
     function choose(i) {
       index = (i + photos.length) % photos.length;
+      if (index >= buttons.length) extend(index + 1);
+      const active = buttons[index];
+      const thumb = active.getBoundingClientRect();
+      const bounds = strip.getBoundingClientRect();
+      if (thumb.right > bounds.right || thumb.left < bounds.left)
+        strip.scrollLeft += thumb.left - bounds.left;
       mainImg.src = photos[index];
       mainImg.alt = label(index);
       large.src = photos[index];
@@ -271,17 +295,13 @@
       buttons.forEach((b, num) => b.setAttribute('aria-pressed', String(num === index)));
       setZoom(false);
     }
-    root.addEventListener(
-      'error',
-      (e) => {
-        if (e.target.tagName === 'IMG' && e.target.getAttribute('src') !== fallback)
-          e.target.src = fallback;
-      },
-      true,
-    );
-    large.addEventListener('error', () => {
-      if (large.getAttribute('src') !== fallback) large.src = fallback;
-    });
+    root.addEventListener('error', ({ target: image }) => {
+      if (!(image instanceof HTMLImageElement)) return;
+      const thumbnail = image.closest('[data-photo]');
+      const number = thumbnail ? Number(thumbnail.dataset.photo) : index;
+      if (number === 0 && image.getAttribute('src') !== fallback) image.src = fallback;
+      else image.alt = 'Фото ' + (number + 1) + ' временно недоступно';
+    }, true);
     strip.addEventListener('click', (e) => {
       const b = e.target.closest('[data-photo]');
       if (b) choose(+b.dataset.photo);
@@ -346,7 +366,7 @@
     document.title = heading + ' · Лот ' + r.n + ' · В Никитском';
     const bid = bidURL(r),
       old = auc === '316',
-      source = link(d.url, 'Карточка дома', old ? 'text-link' : 'btn');
+      source = link(d.url, 'Карточка дома', 'text-link');
     const prepare =
       path('contacts.html', {
         topic: 'buy',
@@ -360,7 +380,7 @@
       amounts.push(['Оценка · Bidspirit', est + ' ₽']);
     }
     if (r.sale != null) amounts.push(['Цена продажи · дом', money(r.sale)]);
-    if (old && r.n === '62') amounts.push(['Комиссия аукционного дома · Bidspirit', '23%']);
+    if (!old || r.n === '62') amounts.push(['Комиссия аукционного дома · Bidspirit', '23%']);
     const status = old
       ? r.status || (r.sale != null ? 'Лот продан' : 'Цена продажи не опубликована домом')
       : '17 декабря 2026 · 18:00 мск';
@@ -372,7 +392,7 @@
               'Результаты № 316 на Bidspirit',
               'btn',
             )) + source
-      : source + link(prepare, 'Уточнить участие');
+      : link(bid, 'Лот на Bidspirit', 'btn') + source + link(prepare, 'Уточнить участие');
     root.innerHTML =
       '<a class="back" href="' +
       esc(back) +
@@ -396,8 +416,7 @@
       '</div>' +
       (old
         ? ''
-        : '<p class="source-note">Дом открыл каталог. Отдельная страница этих торгов на Bidspirit пока не опубликована.</p>' +
-          link('auction.html?a=317', 'Как участвовать в № 317')) +
+        : link('auction.html?a=317', 'Как участвовать в № 317')) +
       '</section></div><section class="lot-notes"><h2>Об экземпляре</h2>' +
       (curated.short ? '<p class="biblio">' + esc(r.title) + '</p>' : '') +
       (curated.binding && curated.condition

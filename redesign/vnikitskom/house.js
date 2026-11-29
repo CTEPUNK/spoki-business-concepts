@@ -2,8 +2,7 @@
   'use strict';
   const { $, esc, link, path, get, money } = window.Nik,
     q = new URLSearchParams(location.search);
-  const official = 'https://vnikitskom.ru/',
-    bidHouse = 'https://ru.bidspirit.com/ui/houses/vnikitskom,false?lang=ru';
+  const official = 'https://vnikitskom.ru/';
   const bidCatalog = (k) =>
     'https://ru.bidspirit.com/ui/catalog/auction/vnikitskom/' + encodeURIComponent(k) + '?lang=ru';
   const readable = (s) =>
@@ -102,8 +101,7 @@
         '<p>Дом опубликовал 474 лота. Заочные ставки через дом принимают до 17:00 мск 17 декабря.</p><div class="actions">' +
         link('catalog.html?a=317', 'Открыть каталог', 'btn') +
         link(domPage, 'Каталог на сайте дома') +
-        '</div><div class="note-panel"><p>Отдельный каталог этих торгов на Bidspirit пока не опубликован. В профиле дома можно следить за появлением № 317.</p>' +
-        link(bidHouse, 'Профиль дома на Bidspirit') +
+        link(bidCatalog(84122), 'Каталог № 317 на Bidspirit') +
         '</div>' +
         link('guide.html#online', 'Условия участия');
     else if (n === '318')

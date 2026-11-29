@@ -9,18 +9,19 @@
     <link rel="icon" type="image/png" href="assets/dixxodrom.png" />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/typography.js"></script>
     <script defer src="assets/site.js"></script>
     <script defer src="assets/cursor.js"></script>
   </head>
   <body data-page="school-faq">
-    <a class="skip" href="#main">К содержанию</a>
+    <a class="skip" href="#main">К содержанию</a>
     <header class="head">
       <div class="wrap head-in">
         <a class="brand" href="index.html" aria-label="DiXXodrom, на главную"
           ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
         /></a>
         <nav class="desktop-nav" aria-label="Основные разделы">
-          <a href="rides.html">Заезды и цены</a><a href="school.html" class="in-section">Школа</a
+          <a href="rides.html">Заезды и цены</a><a href="school.html" class="in-section">Школа</a
           ><a href="racing.html">Соревнования</a><a href="events.html">Аренда трассы</a>
         </nav>
         <a class="magnet" href="contacts.html#rental"
@@ -41,7 +42,7 @@
               stroke-width="1.9"
               stroke-linejoin="round"
             /></svg
-          ><span>+7 (499) 785-95-46</span></a
+          ><span>+7 <span class="type-tail">(499) 785-95-46</span></span></a
         >
         <button
           type="button"
@@ -54,7 +55,7 @@
         </button>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню" hidden>
-        <a href="rides.html">Заезды и цены</a><a href="school.html" class="in-section">Школа</a
+        <a href="rides.html">Заезды и цены</a><a href="school.html" class="in-section">Школа</a
         ><a href="racing.html">Соревнования</a><a href="events.html">Аренда трассы</a
         ><a href="rules.html">Правила посещения</a><a href="contacts.html#entrance">Как добраться</a
         ><a href="index.html#picker">Подобрать заезд</a>
@@ -64,21 +65,10 @@
       <div class="inner-top">
         <div class="page-lead">
           <div class="inner-copy">
-            <nav class="crumbs" aria-label="Родительские разделы">
-              <a class="" href="school.html">Школа</a>
-            </nav>
-            <div class="inner-title">
-              <h1>Вопросы о школе</h1>
-              <div class="eyebrow">
-                <svg class="flag" aria-hidden="true" viewBox="0 0 28 18">
-                  <path
-                    fill="currentColor"
-                    d="M0 0h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4zM6 6h6v6H6zm12 0h6v6h-6zM0 12h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4z"
-                  /></svg
-                >Школа
-              </div>
-            </div>
-            <p class="lead">Что взять на первую тренировку и как устроены детские группы.</p>
+            <div class="inner-title"><h1>Вопросы о школе</h1></div>
+            <p class="lead">
+              Что взять на первую тренировку и как устроены <span class="type-tail">детские группы.</span>
+            </p>
           </div>
           <figure class="page-photo motion-scene">
             <img
@@ -91,73 +81,88 @@
           </figure>
         </div>
       </div>
+      <div class="wrap path-navigation">
+        <nav class="crumbs" aria-label="Родительские разделы"><a class="" href="school.html">Школа</a></nav>
+      </div>
       <div class="wrap reading">
         <article class="article">
-          <h2>О первых тренировках</h2>
+          <h2><span class="type-tail">О первых тренировках</span></h2>
           <details class="faq">
-            <summary>С какого возраста принимают?</summary>
+            <summary>С какого <span class="type-tail">возраста принимают?</span></summary>
             <p>
-              Обычно с пяти лет. Если сомневаетесь, готов ли ребёнок, обсудите пробное занятие с тренером.
+              Обычно с пяти лет. Если сомневаетесь, готов ли ребёнок, обсудите пробное занятие с тренером.
             </p>
           </details>
           <details class="faq">
-            <summary>Чему учат на практике?</summary>
+            <summary>Чему учат на практике?</summary>
             <p>
-              Сначала разбирают правила безопасности и сигналы. Затем осваивают траекторию, торможение и
-              совместные заезды.
+              Сначала разбирают правила безопасности и сигналы. Затем осваивают траекторию, торможение
+              <span class="type-tail">и совместные заезды.</span>
             </p>
           </details>
           <details class="faq">
-            <summary>Сколько длится обучение?</summary>
+            <summary>Сколько <span class="type-tail">длится обучение?</span></summary>
             <p>
-              Теорию проходят за учебный цикл. Практическую подготовку можно продолжать несколько сезонов.
+              Теорию проходят за учебный цикл. Практическую подготовку можно продолжать
+              <span class="type-tail">несколько сезонов.</span>
             </p>
           </details>
           <details class="faq">
-            <summary>Что даёт обучение?</summary>
-            <p>Дети учатся управлять картом и выступать в гонках. Курс посвящён спортивному вождению.</p>
-          </details>
-          <details class="faq">
-            <summary>Сколько человек в группе?</summary>
+            <summary>Что <span class="type-tail">даёт обучение?</span></summary>
             <p>
-              Обычно около десяти. Для младших новичков клуб старается собирать группы по пять–восемь детей.
+              Дети учатся управлять картом и выступать в гонках. Курс посвящён
+              <span class="type-tail">спортивному вождению.</span>
             </p>
           </details>
           <details class="faq">
-            <summary>Могут ли заниматься девочки?</summary>
-            <p>Да. Девочки тренируются вместе с группой и участвуют в межклубных соревнованиях.</p>
-          </details>
-          <details class="faq">
-            <summary>В чём приходить?</summary>
+            <summary>Сколько человек в группе?</summary>
             <p>
-              Подойдут длинные рукава, брюки и удобная спортивная обувь на плоской подошве. Вопрос личной
-              экипировки можно обсудить после знакомства со школой.
+              Обычно около десяти. Для младших новичков клуб старается собирать группы
+              <span class="type-tail">по пять–восемь детей.</span>
             </p>
           </details>
           <details class="faq">
-            <summary>Зачем нужна теория?</summary>
-            <p>В классе заранее разбирают упражнения, которым затем посвящают тренировку на трассе.</p>
+            <summary>Могут ли <span class="type-tail">заниматься девочки?</span></summary>
+            <p>
+              Да. Девочки тренируются вместе с группой и участвуют
+              <span class="type-tail">в межклубных соревнованиях.</span>
+            </p>
           </details>
           <details class="faq">
-            <summary>Будет ли техническая подготовка?</summary>
-            <p>В классе изучают устройство карта. Практика посвящена управлению.</p>
+            <summary><span class="type-tail">В чём приходить?</span></summary>
+            <p>
+              Подойдут длинные рукава, брюки и удобная спортивная обувь на плоской подошве. Вопрос личной
+              экипировки можно обсудить после знакомства со школой.
+            </p>
           </details>
           <details class="faq">
-            <summary>Есть ли занятия зимой?</summary>
-            <p>Тренировки проходят круглый год, в том числе на мокром покрытии и снегу.</p>
+            <summary>Зачем <span class="type-tail">нужна теория?</span></summary>
+            <p>В классе заранее разбирают упражнения, которым затем посвящают тренировку на трассе.</p>
+          </details>
+          <details class="faq">
+            <summary>Будет ли <span class="type-tail">техническая подготовка?</span></summary>
+            <p>
+              В классе изучают устройство карта. Практика <span class="type-tail">посвящена управлению.</span>
+            </p>
+          </details>
+          <details class="faq">
+            <summary>Есть ли <span class="type-tail">занятия зимой?</span></summary>
+            <p>Тренировки проходят круглый год, в том числе на мокром покрытии и снегу.</p>
           </details>
           <h2>Спросить тренера</h2>
           <div class="contacts-list">
             <a class="btn primary" href="tel:+74993671888"
-              >+7 (499) 367-18-88<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+              ><span class="link-copy">+7 <span class="type-tail">(499) 367-18-88</span></span
+              ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg></a
             ><a class="text-link" href="tel:+79057157777"
-              >+7 (905) 715-77-77<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+              ><span class="link-copy">+7 <span class="type-tail">(905) 715-77-77</span></span
+              ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
             ></a>
           </div>
           <div class="sources">
-            <p>На сайте клуба</p>
+            <p><span class="type-tail">На сайте клуба</span></p>
             <a class="source-link" href="https://dixxodrom.ru/chastye-voprosy/"
               >Ответы тренера<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
@@ -167,13 +172,13 @@
             <ul class="linkrows">
               <li>
                 <a class="row-link" href="school.html"
-                  >О школе<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  >О школе<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                 ></a>
               </li>
               <li>
                 <a class="row-link" href="school-prices.html"
-                  >Занятия и стоимость<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  >Занятия и стоимость<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                 ></a>
               </li>
@@ -200,12 +205,12 @@
           <a href="index.html" class="brand"
             ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
           /></a>
-          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
+          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
         </div>
         <div>
           <h2>Заезды</h2>
           <a class="" href="index.html#picker">Подобрать заезд</a
-          ><a class="" href="rides.html#prices">Цены на прокат</a
+          ><a class="" href="rides.html#prices">Цены на прокат</a
           ><a class="" href="rules.html">Правила посещения</a
           ><a class="" href="contacts.html#entrance">Как добраться</a>
         </div>
@@ -217,7 +222,8 @@
         </div>
         <div>
           <h2>Прокат</h2>
-          <a class="foot-tel" href="tel:+74997859546">+7 (499) 785-95-46</a
+          <a class="foot-tel" href="tel:+74997859546"
+            ><span class="link-copy">+7 <span class="type-tail">(499) 785-95-46</span></span></a
           ><a class="" href="contacts.html">Все контакты</a
           ><a class="" href="https://t.me/dixxxodrom">Telegram клуба</a>
         </div>

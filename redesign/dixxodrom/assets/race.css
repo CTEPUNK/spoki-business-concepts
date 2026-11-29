@@ -349,3 +349,84 @@
     transform-origin: 0 0;
   }
 }
+
+.race-brief {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: rgba(27, 21, 19, 0.27);
+  pointer-events: none;
+}
+.start-panel {
+  color: #fff1d9;
+  background: #242626f2;
+  border-top: 4px solid #fc6753;
+  box-shadow: 0 4px 20px #331e1940;
+  padding: clamp(11px, 1.8vw, 28px) clamp(14px, 2.8vw, 40px);
+  text-align: center;
+  max-width: min(92%, 430px);
+}
+#race-count {
+  display: block;
+  font: 800 clamp(2.75rem, 6.2vw, 6.4rem) / 0.92 var(--title);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+#race-guide {
+  margin: clamp(6px, 1vw, 14px) 0 0;
+  font-size: clamp(1rem, 1.45vw, 1.36rem);
+  line-height: 1.4;
+  font-weight: 600;
+}
+#race-guide kbd {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d2bfa3;
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  padding: 0 0.35em;
+  margin: 0.1em 0;
+  color: #fff7eb;
+  font: 650 0.92em/1.4 var(--body);
+  white-space: nowrap;
+}
+#race-guide kbd svg {
+  width: 0.98em;
+  height: 0.98em;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.1;
+}
+.race-brief .touch-hint {
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.circuit-game:is([data-phase='grid'], [data-phase='countdown'], [data-phase='racing']) #race-instructions {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.circuit-game[data-phase='racing'] .race-brief {
+  background: transparent;
+}
+@media (max-height: 420px), (max-width: 400px) {
+  .start-panel {
+    padding: 9px 14px;
+  }
+  #race-count {
+    font-size: clamp(2.4rem, 8vw, 3.25rem);
+  }
+  #race-guide {
+    margin-top: 6px;
+    font-size: 1rem;
+  }
+}

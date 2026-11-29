@@ -12,20 +12,21 @@
     <link rel="icon" type="image/png" href="assets/dixxodrom.png" />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/typography.js"></script>
     <script defer src="assets/site.js"></script>
     <script defer src="assets/cursor.js"></script>
     <link rel="stylesheet" href="assets/race.css" />
     <script defer src="assets/race.js"></script>
   </head>
   <body data-page="index">
-    <a class="skip" href="#main">К содержанию</a>
+    <a class="skip" href="#main">К содержанию</a>
     <header class="head">
       <div class="wrap head-in">
         <a class="brand" href="index.html" aria-label="DiXXodrom, на главную"
           ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
         /></a>
         <nav class="desktop-nav" aria-label="Основные разделы">
-          <a href="rides.html">Заезды и цены</a><a href="school.html">Школа</a
+          <a href="rides.html">Заезды и цены</a><a href="school.html">Школа</a
           ><a href="racing.html">Соревнования</a><a href="events.html">Аренда трассы</a>
         </nav>
         <a class="magnet" href="contacts.html#rental"
@@ -46,7 +47,7 @@
               stroke-width="1.9"
               stroke-linejoin="round"
             /></svg
-          ><span>+7 (499) 785-95-46</span></a
+          ><span>+7 <span class="type-tail">(499) 785-95-46</span></span></a
         >
         <button
           type="button"
@@ -59,7 +60,7 @@
         </button>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню" hidden>
-        <a href="rides.html">Заезды и цены</a><a href="school.html">Школа</a
+        <a href="rides.html">Заезды и цены</a><a href="school.html">Школа</a
         ><a href="racing.html">Соревнования</a><a href="events.html">Аренда трассы</a
         ><a href="rules.html">Правила посещения</a><a href="contacts.html#entrance">Как добраться</a
         ><a href="index.html#picker">Подобрать заезд</a>
@@ -70,11 +71,14 @@
         <div class="hero-body">
           <div class="hero-copy">
             <div class="hero-heading">
-              <h1>Картинг <br /><em>в Измайлово</em></h1>
-              <p class="hero-location">Москва · стадион «Ракета»</p>
+              <p class="hero-location">Москва · стадион «Ракета»</p>
+              <h1>Картинг <br /><em>в Измайлово</em></h1>
             </div>
             <div class="hero-intro">
-              <p>Открытая трасса для взрослых и детей. Подберите карт по росту и узнайте цену заезда.</p>
+              <p>
+                Открытая трасса для взрослых и детей. Подберите карт по росту и узнайте
+                <span class="type-tail">цену заезда.</span>
+              </p>
               <span class="hero-kart" aria-hidden="true"
                 ><svg viewBox="0 0 68 46"><use href="assets/racing-marks.svg#kart" /></svg
               ></span>
@@ -110,7 +114,7 @@
               ><span>один заезд</span>
             </div>
             <div>
-              <b>5,5 <i>/</i> 9 <small>л. с.</small></b
+              <b>5,5 <i>/</i> 9 <small>л. с.</small></b
               ><span>мощность картов</span>
             </div>
           </div>
@@ -139,7 +143,7 @@
                 ><label><input type="radio" name="who" value="pair" /><span>Вдвоём</span></label>
               </div>
             </fieldset>
-            <p class="child-help" id="child-help">Ребёнок может попробовать самостоятельный заезд с 5 лет.</p>
+            <p class="child-help" id="child-help">Ребёнок может попробовать самостоятельный заезд с 5 лет.</p>
             <div class="field" id="height-field">
               <label for="height">Рост пилота</label>
               <div class="unit-input">
@@ -158,8 +162,8 @@
             </div>
             <div class="pair-fields" id="pair-fields" hidden>
               <p>
-                Взрослый ведёт карт, ребёнок младше 7 лет едет пассажиром. Клуб указывает для этого тарифа
-                возраст пассажира.
+                Взрослый ведёт карт, ребёнок младше 7 лет едет пассажиром. Клуб указывает для этого тарифа
+                <span class="type-tail">возраст пассажира.</span>
               </p>
               <label for="age">Возраст ребёнка, полных лет</label
               ><input
@@ -183,14 +187,14 @@
               </div>
             </fieldset>
             <details id="promo" class="promo" open>
-              <summary><span>Счастливый час</span><span class="promo-price">1 000 ₽</span></summary>
+              <summary><span>Счастливый час</span><span class="promo-price">1 000 ₽</span></summary>
               <p>
-                По будням с 11:00 до 14:00 заезд стоит 1 000 ₽ для детей на карте 5,5 л. с. в нечётные числа и
-                для студентов на карте 9 л. с. в чётные. По понедельникам прокат открывается в 12:00. Для
-                двухместного карта действует обычный тариф.
+                По будням с 11:00 до 14:00 заезд стоит 1 000 ₽ для детей на карте 5,5 л. с. в нечётные числа
+                и для студентов на карте 9 л. с. в чётные. По понедельникам прокат открывается в 12:00.
+                Для двухместного карта действует <span class="type-tail">обычный тариф.</span>
               </p>
               <label class="check-promo"
-                ><input type="checkbox" id="offer" name="offer" /> Проверить мой заезд по акции</label
+                ><input type="checkbox" id="offer" name="offer" /> Проверить мой заезд по акции</label
               >
               <div id="promo-fields" class="promo-fields" hidden>
                 <div>
@@ -204,14 +208,14 @@
               </div>
             </details>
             <p class="form-note">
-              Подбор рассчитывает цену. Для записи и выбора свободного времени позвоните в прокат.
+              Подбор рассчитывает цену. Для записи и выбора свободного времени позвоните в прокат.
             </p>
             <button type="submit" class="btn dark" id="calculate">
               Рассчитать заезд
               <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" />
               </svg></button
-            ><noscript><p>Посмотрите цены для всех картов и позвоните в прокат.</p></noscript>
+            ><noscript><p>Посмотрите цены для всех картов и позвоните в прокат.</p></noscript>
           </form>
           <div class="ticket-slot">
             <div class="ticket" aria-live="polite" aria-atomic="true">
@@ -224,7 +228,7 @@
                     />
                   </svg>
                   Ваш заезд</span
-                ><span>10 мин</span>
+                ><span>10 мин</span>
               </div>
               <div class="ticket-body" id="ride-result" tabindex="-1">
                 <div class="ticket-placeholder">
@@ -233,8 +237,11 @@
                     <circle cx="32" cy="32" r="6" />
                     <path d="M7 26q25-9 50 0M12 44l14-11m26 11L38 33m-6 6v18" />
                   </svg>
-                  <h3>Какой карт<br />вам подойдёт?</h3>
-                  <p>Выберите пилота, укажите рост или возраст пассажира и день посещения.</p>
+                  <h3>Какой карт <span class="type-tail">вам подойдёт?</span></h3>
+                  <p>
+                    Выберите пилота, укажите рост или возраст пассажира
+                    <span class="type-tail">и день посещения.</span>
+                  </p>
                 </div>
               </div>
               <div class="ticket-foot" aria-hidden="true"><span class="barcode"></span></div>
@@ -252,7 +259,7 @@
                   fill="currentColor"
                   d="M0 0h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4zM6 6h6v6H6zm12 0h6v6h-6zM0 12h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4z"
                 /></svg
-              >Стадион «Ракета»
+              >Стадион «Ракета»
             </div>
           </div>
         </div>
@@ -420,8 +427,25 @@ C1780 1615 1422 1656 1010 1704Z"
                   >
                     <use href="assets/racing-marks.svg#kart" x="-42" y="-29" width="84" height="58" />
                   </g>
-                </g></svg
-              ><button
+                </g>
+              </svg>
+              <div class="race-brief" id="race-brief" hidden aria-hidden="true">
+                <div class="start-panel">
+                  <strong id="race-count">На старт</strong>
+                  <p id="race-guide">
+                    <span class="key-hint"
+                      ><kbd>Пробел</kbd> — газ<br /><kbd
+                        ><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m9 4-6 6 6 6M3 10h14" /></svg
+                      ></kbd>
+                      <kbd
+                        ><svg aria-hidden="true" viewBox="0 0 20 20">
+                          <path d="m11 4 6 6-6 6M17 10H3" /></svg></kbd
+                      > — руль</span
+                    ><span class="touch-hint">Удерживайте газ.<br />Ведите руль влево или вправо.</span>
+                  </p>
+                </div>
+              </div>
+              <button
                 id="race-motion"
                 type="button"
                 hidden
@@ -438,12 +462,12 @@ C1780 1615 1422 1656 1010 1704Z"
             <div class="race-console">
               <div class="race-controls-top">
                 <div>
-                  <p id="race-status" role="status" aria-live="polite">Заезд на трассе</p>
+                  <p id="race-status" role="status" aria-live="polite">Заезд на трассе</p>
                   <p id="race-instructions">
                     <span class="key-hint"
-                      >Пробел — газ, стрелки влево и вправо — руль. Мышью нажмите на педаль, затем
-                      поворачивайте руль.</span
-                    ><span class="touch-hint">Удерживайте газ и поворачивайте руль пальцем.</span>
+                      >Пробел — газ, стрелки — руль. Можно включить газ нажатием на педаль и управлять рулём
+                      мышью.</span
+                    ><span class="touch-hint">Удерживайте педаль газа и ведите руль в сторону поворота.</span>
                   </p>
                 </div>
                 <button type="button" id="race-start" class="btn race-start" hidden>
@@ -466,7 +490,7 @@ C1780 1615 1422 1656 1010 1704Z"
                   <svg aria-hidden="true" viewBox="0 0 64 64">
                     <use href="assets/racing-marks.svg#wheel" />
                   </svg></button
-                ><span class="drive-hint">Ваш карт — красный</span
+                ><span class="drive-hint">Ваш карт — красный</span
                 ><button type="button" id="race-pedal" aria-label="Газ" aria-pressed="false">
                   <svg viewBox="0 0 32 40" aria-hidden="true">
                     <path
@@ -487,15 +511,21 @@ C1780 1615 1422 1656 1010 1704Z"
               <div id="race-result" hidden>
                 <h3 tabindex="-1"></h3>
                 <p class="race-recap"></p>
-                <p>Хотите за руль настоящего карта? Позвоните в DiXXodrom и выберите время заезда.</p>
+                <p>
+                  Хотите за руль настоящего карта? Позвоните в DiXXodrom и выберите
+                  <span class="type-tail">время заезда.</span>
+                </p>
                 <div class="actions">
                   <a class="btn primary" href="contacts.html#rental"
-                    >На настоящую гонку<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                    ><span class="link-copy"><span class="type-tail">На настоящую гонку</span></span
+                    ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg></a
                   ><button type="button" id="race-replay">Ещё заезд</button>
                 </div>
               </div>
-              <noscript><p>Для игры включите JavaScript.</p></noscript>
+              <noscript
+                ><p>Для игры <span class="type-tail">включите JavaScript.</span></p></noscript
+              >
             </div>
           </div>
           <aside class="track-notes" aria-label="О трассе">
@@ -506,25 +536,25 @@ C1780 1615 1422 1656 1010 1704Z"
               </div>
               <div>
                 <dt>Площадь</dt>
-                <dd>7 000 <small>м²</small></dd>
+                <dd>7 000 <small>м²</small></dd>
               </div>
             </dl>
             <h3>Открытая трасса</h3>
             <p>
-              Стартовая прямая идёт вдоль трибун. Финиш находится на внутренней прямой у пит-лейна. Место
-              посадки и павильоны — у входа на стадион.
+              Стартовая прямая идёт вдоль трибун. Финиш находится на внутренней прямой у пит-лейна. Место
+              посадки и павильоны — у входа на стадион.
             </p>
-            <h3>Карты и хронометраж</h3>
+            <h3>Карты и хронометраж</h3>
             <p>
-              В прокате — шасси «Пилот Карт» с двигателями Honda 5,5 и 9 л. с. Система Kartchrono фиксирует
-              время каждого круга.
+              В прокате — шасси «Пилот Карт» с двигателями Honda 5,5 и 9 л. с. Система Kartchrono фиксирует
+              время <span class="type-tail">каждого круга.</span>
             </p>
           </aside>
         </div>
       </section>
       <section class="wrap section">
         <div class="section-head">
-          <h2>В клубе</h2>
+          <h2>В клубе</h2>
           <div class="eyebrow">
             <svg class="flag" aria-hidden="true" viewBox="0 0 28 18">
               <path
@@ -551,7 +581,7 @@ C1780 1615 1422 1656 1010 1704Z"
                 <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" />
               </svg>
             </div>
-            <p>Теория и практика для детей от 5 до 17 лет.</p></a
+            <p>Теория и практика для детей от 5 до 17 лет.</p></a
           ><a href="racing.html" class="feature"
             ><div class="card-img motion-scene">
               <img
@@ -568,7 +598,7 @@ C1780 1615 1422 1656 1010 1704Z"
                 <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" />
               </svg>
             </div>
-            <p>Календарь, результаты и новости гонок.</p></a
+            <p>Календарь, результаты <span class="type-tail">и новости гонок.</span></p></a
           ><a href="events.html" class="feature"
             ><div class="card-img motion-scene">
               <img
@@ -585,14 +615,14 @@ C1780 1615 1422 1656 1010 1704Z"
                 <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" />
               </svg>
             </div>
-            <p>Трасса и павильон для своей команды.</p></a
+            <p>Трасса и павильон <span class="type-tail">для своей команды.</span></p></a
           >
         </div>
       </section>
       <section class="arrival" id="entrance">
         <div class="wrap">
           <div class="section-head">
-            <h2>Вход на стадион</h2>
+            <h2>Вход на стадион</h2>
             <div class="eyebrow">
               <svg class="flag" aria-hidden="true" viewBox="0 0 28 18">
                 <path
@@ -604,26 +634,29 @@ C1780 1615 1422 1656 1010 1704Z"
           </div>
           <div class="gate-layout">
             <div>
-              <h3>Стадион «Ракета»</h3>
-              <p class="gate-address">Москва, Измайловское шоссе, вл. 73, стр. 4</p>
+              <h3>Стадион «Ракета»</h3>
+              <p class="gate-address">Москва, Измайловское шоссе, вл. 73, стр. 4</p>
               <dl class="gate-info">
                 <div>
                   <dt>Пешком</dt>
                   <dd>
-                    От метро «Партизанская» идите вдоль Измайловского шоссе до указателя «Картинг». Войдите в
-                    ворота у парковки.
+                    От метро «Партизанская» идите вдоль Измайловского шоссе до указателя «Картинг». Войдите
+                    в ворота у парковки.
                   </dd>
                 </div>
                 <div>
-                  <dt>На машине</dt>
+                  <dt>На машине</dt>
                   <dd>
-                    Двигайтесь по Измайловскому шоссе в сторону центра. У указателя «Картинг» поверните
-                    направо к воротам стадиона.
+                    Двигайтесь по Измайловскому шоссе в сторону центра. У указателя «Картинг» поверните
+                    направо <span class="type-tail">к воротам стадиона.</span>
                   </dd>
                 </div>
                 <div>
                   <dt>Прокат</dt>
-                  <dd>Понедельник 12:00–22:00<br />Вторник — воскресенье 11:00–22:00</dd>
+                  <dd>
+                    Понедельник 12:00–22:00<br />Вторник —
+                    <span class="type-tail">воскресенье 11:00–22:00</span>
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -644,12 +677,12 @@ C1780 1615 1422 1656 1010 1704Z"
           <a href="index.html" class="brand"
             ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
           /></a>
-          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
+          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
         </div>
         <div>
           <h2>Заезды</h2>
           <a class="" href="index.html#picker">Подобрать заезд</a
-          ><a class="" href="rides.html#prices">Цены на прокат</a
+          ><a class="" href="rides.html#prices">Цены на прокат</a
           ><a class="" href="rules.html">Правила посещения</a
           ><a class="" href="contacts.html#entrance">Как добраться</a>
         </div>
@@ -661,7 +694,8 @@ C1780 1615 1422 1656 1010 1704Z"
         </div>
         <div>
           <h2>Прокат</h2>
-          <a class="foot-tel" href="tel:+74997859546">+7 (499) 785-95-46</a
+          <a class="foot-tel" href="tel:+74997859546"
+            ><span class="link-copy">+7 <span class="type-tail">(499) 785-95-46</span></span></a
           ><a class="" href="contacts.html">Все контакты</a
           ><a class="" href="https://t.me/dixxxodrom">Telegram клуба</a>
         </div>

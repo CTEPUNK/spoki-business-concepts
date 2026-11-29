@@ -12,18 +12,19 @@
     <link rel="icon" type="image/png" href="assets/dixxodrom.png" />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/typography.js"></script>
     <script defer src="assets/site.js"></script>
     <script defer src="assets/cursor.js"></script>
   </head>
   <body data-page="parents">
-    <a class="skip" href="#main">К содержанию</a>
+    <a class="skip" href="#main">К содержанию</a>
     <header class="head">
       <div class="wrap head-in">
         <a class="brand" href="index.html" aria-label="DiXXodrom, на главную"
           ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
         /></a>
         <nav class="desktop-nav" aria-label="Основные разделы">
-          <a href="rides.html">Заезды и цены</a><a href="school.html" class="in-section">Школа</a
+          <a href="rides.html">Заезды и цены</a><a href="school.html" class="in-section">Школа</a
           ><a href="racing.html">Соревнования</a><a href="events.html">Аренда трассы</a>
         </nav>
         <a class="magnet" href="contacts.html#rental"
@@ -44,7 +45,7 @@
               stroke-width="1.9"
               stroke-linejoin="round"
             /></svg
-          ><span>+7 (499) 785-95-46</span></a
+          ><span>+7 <span class="type-tail">(499) 785-95-46</span></span></a
         >
         <button
           type="button"
@@ -57,7 +58,7 @@
         </button>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню" hidden>
-        <a href="rides.html">Заезды и цены</a><a href="school.html" class="in-section">Школа</a
+        <a href="rides.html">Заезды и цены</a><a href="school.html" class="in-section">Школа</a
         ><a href="racing.html">Соревнования</a><a href="events.html">Аренда трассы</a
         ><a href="rules.html">Правила посещения</a><a href="contacts.html#entrance">Как добраться</a
         ><a href="index.html#picker">Подобрать заезд</a>
@@ -67,22 +68,10 @@
       <div class="inner-top">
         <div class="page-lead">
           <div class="inner-copy">
-            <nav class="crumbs" aria-label="Родительские разделы">
-              <a class="" href="school.html">Школа</a>
-            </nav>
-            <div class="inner-title">
-              <h1>Материалы родителям</h1>
-              <div class="eyebrow">
-                <svg class="flag" aria-hidden="true" viewBox="0 0 28 18">
-                  <path
-                    fill="currentColor"
-                    d="M0 0h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4zM6 6h6v6H6zm12 0h6v6h-6zM0 12h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4z"
-                  /></svg
-                >Детский клуб
-              </div>
-            </div>
+            <div class="inner-title"><h1>Материалы родителям</h1></div>
             <p class="lead">
-              Архив детского клуба. Истории воспитанников, советы тренера и публикации прошлых сезонов.
+              Архив детского клуба. Истории воспитанников, советы тренера и публикации
+              <span class="type-tail">прошлых сезонов.</span>
             </p>
           </div>
           <figure class="page-photo motion-scene">
@@ -96,13 +85,16 @@
           </figure>
         </div>
       </div>
+      <div class="wrap path-navigation">
+        <nav class="crumbs" aria-label="Родительские разделы"><a class="" href="school.html">Школа</a></nav>
+      </div>
       <div class="wrap reading">
         <article class="article">
           <h2>Публикации</h2>
           <ul class="linkrows reg-rows">
             <li>
               <a class="row-link" href="parent-gruppy-2023.html"
-                ><time>29.08.2023</time><span>Формирование групп на сентябрь</span
+                ><time>29.08.2023</time><span>Формирование групп на сентябрь</span
                 ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
               ></a>
@@ -116,21 +108,22 @@
             </li>
             <li>
               <a class="row-link" href="parent-karting-eto-ne-igra.html"
-                ><time>21.10.2008</time><span>Картинг — это не игра!</span
+                ><time>21.10.2008</time><span>Картинг — это не игра!</span
                 ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
               ></a>
             </li>
             <li>
               <a class="row-link" href="parent-svobodnoe-vremya.html"
-                ><time>21.08.2008</time><span>Чем занять свободное время ребёнка?</span
+                ><time>21.08.2008</time
+                ><span>Чем занять свободное <span class="type-tail">время ребёнка?</span></span
                 ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
               ></a>
             </li>
             <li>
               <a class="row-link" href="parent-tvorchestvo.html"
-                ><time>15.08.2008</time><span>Творчество наших учеников</span
+                ><time>15.08.2008</time><span>Творчество <span class="type-tail">наших учеников</span></span
                 ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
               ></a>
@@ -144,9 +137,9 @@
             </li>
           </ul>
           <div class="sources">
-            <p>На сайте клуба</p>
+            <p><span class="type-tail">На сайте клуба</span></p>
             <a class="source-link" href="https://dixxodrom.ru/category/detskij-klub/"
-              >Рубрика для родителей<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+              >Рубрика для родителей<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
             ></a>
           </div>
@@ -154,13 +147,13 @@
             <ul class="linkrows">
               <li>
                 <a class="row-link" href="school.html"
-                  >О школе<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  >О школе<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                 ></a>
               </li>
               <li>
                 <a class="row-link" href="school-prices.html"
-                  >Занятия и стоимость<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  >Занятия и стоимость<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                 ></a>
               </li>
@@ -181,12 +174,12 @@
           <a href="index.html" class="brand"
             ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
           /></a>
-          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
+          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
         </div>
         <div>
           <h2>Заезды</h2>
           <a class="" href="index.html#picker">Подобрать заезд</a
-          ><a class="" href="rides.html#prices">Цены на прокат</a
+          ><a class="" href="rides.html#prices">Цены на прокат</a
           ><a class="" href="rules.html">Правила посещения</a
           ><a class="" href="contacts.html#entrance">Как добраться</a>
         </div>
@@ -198,7 +191,8 @@
         </div>
         <div>
           <h2>Прокат</h2>
-          <a class="foot-tel" href="tel:+74997859546">+7 (499) 785-95-46</a
+          <a class="foot-tel" href="tel:+74997859546"
+            ><span class="link-copy">+7 <span class="type-tail">(499) 785-95-46</span></span></a
           ><a class="" href="contacts.html">Все контакты</a
           ><a class="" href="https://t.me/dixxxodrom">Telegram клуба</a>
         </div>

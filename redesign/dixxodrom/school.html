@@ -12,18 +12,19 @@
     <link rel="icon" type="image/png" href="assets/dixxodrom.png" />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/typography.js"></script>
     <script defer src="assets/site.js"></script>
     <script defer src="assets/cursor.js"></script>
   </head>
   <body data-page="school">
-    <a class="skip" href="#main">К содержанию</a>
+    <a class="skip" href="#main">К содержанию</a>
     <header class="head">
       <div class="wrap head-in">
         <a class="brand" href="index.html" aria-label="DiXXodrom, на главную"
           ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
         /></a>
         <nav class="desktop-nav" aria-label="Основные разделы">
-          <a href="rides.html">Заезды и цены</a><a href="school.html" aria-current="page">Школа</a
+          <a href="rides.html">Заезды и цены</a><a href="school.html" aria-current="page">Школа</a
           ><a href="racing.html">Соревнования</a><a href="events.html">Аренда трассы</a>
         </nav>
         <a class="magnet" href="contacts.html#rental"
@@ -44,7 +45,7 @@
               stroke-width="1.9"
               stroke-linejoin="round"
             /></svg
-          ><span>+7 (499) 785-95-46</span></a
+          ><span>+7 <span class="type-tail">(499) 785-95-46</span></span></a
         >
         <button
           type="button"
@@ -57,7 +58,7 @@
         </button>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню" hidden>
-        <a href="rides.html">Заезды и цены</a><a href="school.html" aria-current="page">Школа</a
+        <a href="rides.html">Заезды и цены</a><a href="school.html" aria-current="page">Школа</a
         ><a href="racing.html">Соревнования</a><a href="events.html">Аренда трассы</a
         ><a href="rules.html">Правила посещения</a><a href="contacts.html#entrance">Как добраться</a
         ><a href="index.html#picker">Подобрать заезд</a>
@@ -67,17 +68,7 @@
       <div class="inner-top">
         <div class="page-lead">
           <div class="inner-copy">
-            <div class="inner-title">
-              <h1>Школа картинга</h1>
-              <div class="eyebrow">
-                <svg class="flag" aria-hidden="true" viewBox="0 0 28 18">
-                  <path
-                    fill="currentColor"
-                    d="M0 0h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4zM6 6h6v6H6zm12 0h6v6h-6zM0 12h6v6H0zm12 0h6v6h-6zm12 0h4v6h-4z"
-                  /></svg
-                >Детский клуб
-              </div>
-            </div>
+            <div class="inner-title"><h1>Школа картинга</h1></div>
           </div>
           <figure class="page-photo motion-scene">
             <img
@@ -93,28 +84,28 @@
       <article class="article bands">
         <section class="editorial-band">
           <div class="wrap band-in">
-            <h2>Форматы и цены</h2>
+            <h2>Форматы и цены</h2>
             <div class="band-content">
               <p>
-                Месяц занятий в детской школе. Теория входит в стоимость, тариф зависит от числа практических
-                тренировок.
+                Месяц занятий в детской школе. Теория входит в стоимость, тариф зависит от числа
+                <span class="type-tail">практических тренировок.</span>
               </p>
               <dl class="pricepairs">
                 <div>
-                  <dt>Одна практика в неделю, пн, вт или чт</dt>
-                  <dd>17 000 ₽</dd>
+                  <dt>Одна практика в неделю, пн, вт <span class="type-tail">или чт</span></dt>
+                  <dd>17 000 ₽</dd>
                 </div>
                 <div>
-                  <dt>Одна практика в неделю, по субботам</dt>
-                  <dd>20 000 ₽</dd>
+                  <dt>Одна практика в неделю, по субботам</dt>
+                  <dd>20 000 ₽</dd>
                 </div>
                 <div>
-                  <dt>Две практики в неделю</dt>
-                  <dd>31 000 ₽</dd>
+                  <dt>Две практики в неделю</dt>
+                  <dd>31 000 ₽</dd>
                 </div>
                 <div>
-                  <dt>Три практики в неделю</dt>
-                  <dd>50 000 ₽</dd>
+                  <dt>Три практики в неделю</dt>
+                  <dd>50 000 ₽</dd>
                 </div>
               </dl>
             </div>
@@ -126,12 +117,12 @@
             <div class="band-content">
               <dl class="pricepairs">
                 <div>
-                  <dt>В группе</dt>
-                  <dd>6 500 ₽</dd>
+                  <dt>В группе</dt>
+                  <dd>6 500 ₽</dd>
                 </div>
                 <div>
-                  <dt>Индивидуально, час практики и теория</dt>
-                  <dd>8 000 ₽</dd>
+                  <dt>Индивидуально, час практики и теория</dt>
+                  <dd>8 000 ₽</dd>
                 </div>
               </dl>
             </div>
@@ -139,49 +130,50 @@
         </section>
         <section class="editorial-band">
           <div class="wrap band-in">
-            <h2>О детском клубе</h2>
+            <h2><span class="type-tail">О детском клубе</span></h2>
             <div class="band-content">
               <details class="faq">
-                <summary>Кого принимают в клуб?</summary>
+                <summary>Кого принимают в клуб?</summary>
                 <p>
-                  Детей от 5 до 17 лет. Группу подбирают по возрасту и опыту. У малышей, которые впервые сели
-                  за руль, обычно 5–8 человек, в старших группах — около десяти.
+                  Детей от 5 до 17 лет. Группу подбирают по возрасту и опыту. У малышей, которые впервые сели
+                  за руль, обычно 5–8 человек, в старших группах —
+                  <span class="type-tail">около десяти.</span>
                 </p>
               </details>
               <details class="faq">
-                <summary>Как проходит первая тренировка?</summary>
+                <summary>Как проходит <span class="type-tail">первая тренировка?</span></summary>
                 <p>
-                  Тренер помогает устроиться в карте и знакомит с командами и флагами. Сначала дети учатся
-                  останавливаться и выбирать траекторию, затем ездят вместе.
+                  Тренер помогает устроиться в карте и знакомит с командами и флагами. Сначала дети учатся
+                  останавливаться и выбирать траекторию, затем <span class="type-tail">ездят вместе.</span>
                 </p>
               </details>
               <details class="faq">
-                <summary>Где проходят занятия?</summary>
+                <summary>Где <span class="type-tail">проходят занятия?</span></summary>
                 <p>
-                  Теория — в классе на Измайловском проезде, 6, корп. 3. Практика — на открытой трассе
-                  стадиона «Ракета» в Измайлово.
+                  Теория — в классе на Измайловском проезде, 6, корп. 3. Практика — на открытой трассе
+                  стадиона «Ракета» в Измайлово.
                 </p>
               </details>
               <details class="faq">
-                <summary>Как устроен учебный год?</summary>
+                <summary>Как устроен <span class="type-tail">учебный год?</span></summary>
                 <p>
-                  Основная программа идёт с августа по июнь. В базовой группе каждую неделю проходят теория и
-                  практика. Тренировки на трассе продолжаются круглый год.
+                  Основная программа идёт с августа по июнь. В базовой группе каждую неделю проходят теория
+                  и практика. Тренировки на трассе продолжаются <span class="type-tail">круглый год.</span>
                 </p>
               </details>
               <details class="faq">
-                <summary>Чем живёт клуб помимо тренировок?</summary>
+                <summary>Чем живёт клуб <span class="type-tail">помимо тренировок?</span></summary>
                 <p>
-                  Клуб работает с 2001 года. Дети участвуют в межклубных гонках, всей командой разбирают
-                  ошибки и встречаются на праздниках. Опытные воспитанники помогают новичкам, родители могут
-                  болеть на трибунах.
+                  Клуб работает с 2001 года. Дети участвуют в межклубных гонках, всей командой разбирают
+                  ошибки и встречаются на праздниках. Опытные воспитанники помогают новичкам, родители могут
+                  болеть на трибунах.
                 </p>
               </details>
               <details class="faq">
-                <summary>Что взять с собой?</summary>
+                <summary>Что взять с собой?</summary>
                 <p>
-                  Одежду с длинными рукавами, брюки и закрытую спортивную обувь на плоской подошве. Время
-                  первой тренировки согласуйте со школой.
+                  Одежду с длинными рукавами, брюки и закрытую спортивную обувь на плоской подошве. Время
+                  первой тренировки согласуйте со школой.
                 </p>
               </details>
             </div>
@@ -189,18 +181,20 @@
         </section>
         <section class="editorial-band">
           <div class="wrap band-in">
-            <h2>Запись в школу</h2>
+            <h2>Запись в школу</h2>
             <div class="band-content">
               <p>
-                Узнайте у тренера время своей группы или договоритесь об индивидуальном занятии. Школа также
-                проводит занятия для взрослых.
+                Узнайте у тренера время своей группы или договоритесь об индивидуальном занятии. Школа также
+                проводит занятия для взрослых.
               </p>
               <div class="contacts-list">
                 <a class="btn primary" href="tel:+74993671888"
-                  >+7 (499) 367-18-88<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  ><span class="link-copy">+7 <span class="type-tail">(499) 367-18-88</span></span
+                  ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg></a
                 ><a class="text-link" href="tel:+79057157777"
-                  >+7 (905) 715-77-77<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  ><span class="link-copy">+7 <span class="type-tail">(905) 715-77-77</span></span
+                  ><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                 ></a>
               </div>
@@ -220,7 +214,7 @@
                 </li>
                 <li>
                   <a class="row-link" href="parents.html"
-                    >Статьи для родителей<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
+                    >Статьи для родителей<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" /></svg
                   ></a>
                 </li>
@@ -248,12 +242,12 @@
           <a href="index.html" class="brand"
             ><img src="assets/dixxodrom.png" alt="DiXXodrom — картинг-клуб" width="300" height="96"
           /></a>
-          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
+          <p>Стадион «Ракета»<br />Москва, Измайловское шоссе, 73, стр. 4</p>
         </div>
         <div>
           <h2>Заезды</h2>
           <a class="" href="index.html#picker">Подобрать заезд</a
-          ><a class="" href="rides.html#prices">Цены на прокат</a
+          ><a class="" href="rides.html#prices">Цены на прокат</a
           ><a class="" href="rules.html">Правила посещения</a
           ><a class="" href="contacts.html#entrance">Как добраться</a>
         </div>
@@ -265,7 +259,8 @@
         </div>
         <div>
           <h2>Прокат</h2>
-          <a class="foot-tel" href="tel:+74997859546">+7 (499) 785-95-46</a
+          <a class="foot-tel" href="tel:+74997859546"
+            ><span class="link-copy">+7 <span class="type-tail">(499) 785-95-46</span></span></a
           ><a class="" href="contacts.html">Все контакты</a
           ><a class="" href="https://t.me/dixxxodrom">Telegram клуба</a>
         </div>

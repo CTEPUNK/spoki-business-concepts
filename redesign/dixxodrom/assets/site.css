@@ -355,11 +355,9 @@ a:is(:hover, :focus-visible) .track-arrow {
   color: var(--bright);
 }
 .hero h1 {
-  font-size: clamp(3.5rem, 7.15vw, 7.35rem);
   line-height: 0.91;
   text-transform: uppercase;
   letter-spacing: -0.055em;
-  margin-top: clamp(22px, 2.1vw, 36px);
 }
 .hero h1 em {
   font-style: normal;
@@ -1096,9 +1094,6 @@ a:is(:hover, :focus-visible) .track-arrow {
     padding-left: var(--gutter);
     padding-right: 12px;
   }
-  .hero h1 {
-    font-size: clamp(3.3rem, 7.7vw, 4.4rem);
-  }
   .hero-copy > p {
     font-size: 1rem;
   }
@@ -1132,10 +1127,6 @@ a:is(:hover, :focus-visible) .track-arrow {
   .hero-copy {
     width: 100%;
     padding: 29px var(--gutter) 26px;
-  }
-  .hero h1 {
-    font-size: clamp(3.5rem, 11.5vw, 5.5rem);
-    margin-top: 17px;
   }
   .hero-copy > p {
     margin: 16px 0 19px;
@@ -1334,9 +1325,7 @@ a:is(:hover, :focus-visible) .track-arrow {
     transform: none;
   }
 }
-
 .section-head,
-.inner-title,
 .meet-title {
   display: flex;
   align-items: baseline;
@@ -1352,8 +1341,7 @@ a:is(:hover, :focus-visible) .track-arrow {
   min-width: 0;
   margin: 0;
 }
-.section-head .eyebrow,
-.inner-title .eyebrow {
+.section-head .eyebrow {
   margin: 0;
   justify-content: flex-end;
   text-align: right;
@@ -1387,22 +1375,8 @@ a:is(:hover, :focus-visible) .track-arrow {
 .hero-body {
   max-width: none;
 }
-.hero-heading {
-  position: relative;
-}
 .hero h1 {
   margin: 0;
-}
-.hero-location {
-  position: absolute;
-  right: 0;
-  top: 0.5em;
-  max-width: 124px;
-  text-align: right;
-  color: #e8dfd0;
-  font: 700 0.78rem/1.4 var(--mono);
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
 }
 .hero-copy {
   padding-left: max(var(--gutter), calc((100vw - 1280px) / 2));
@@ -1558,23 +1532,11 @@ a:is(:hover, :focus-visible) .track-arrow {
     max(var(--gutter), calc((100vw - 1280px) / 2));
   min-width: 0;
 }
-.inner-title {
-  flex-wrap: wrap;
-  row-gap: 13px;
-}
 .inner-title h1 {
   flex: 1 1 240px;
   font: 800 clamp(2.75rem, 5vw, 5.1rem) / 0.97 var(--title);
   letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
-}
-.inner-title .eyebrow {
-  color: #f4cfc3;
-  margin-left: auto;
-  font-size: 0.8rem;
-}
-.inner-title .flag {
-  color: #ff7765;
+  overflow-wrap: normal;
 }
 .inner-copy .lead {
   color: #e1dfd6;
@@ -1790,9 +1752,6 @@ body[data-page='racing'] .editorial-band:nth-child(3) ::selection {
   .head-phone svg {
     width: 22px;
   }
-  .inner-title .eyebrow {
-    max-width: 39%;
-  }
 }
 @media (max-width: 880px) {
   .stats > div {
@@ -1841,10 +1800,6 @@ body[data-page='racing'] .editorial-band:nth-child(3) ::selection {
   }
   .hero-copy {
     padding-left: var(--gutter);
-  }
-  .hero-location {
-    font-size: 0.7rem;
-    max-width: 104px;
   }
   .hero-kart {
     margin-left: auto;
@@ -1921,10 +1876,6 @@ body[data-page='racing'] .editorial-band:nth-child(3) ::selection {
   .magnet span {
     padding-inline: 8px;
   }
-  .hero-location {
-    max-width: 86px;
-    font-size: 0.65rem;
-  }
   .hero-kart {
     width: 34px;
     margin-right: 4px;
@@ -1960,15 +1911,6 @@ body[data-page='racing'] .editorial-band:nth-child(3) ::selection {
   inset: 1px 0 0 1px;
   clip-path: polygon(0 0, 100% 45%, 45% 100%);
   background: #232423;
-}
-
-.inner-title {
-  flex-wrap: nowrap;
-}
-@media (max-width: 880px) {
-  .inner-title .eyebrow {
-    max-width: 33%;
-  }
 }
 
 .hero-intro {
@@ -2010,13 +1952,6 @@ body[data-page='racing'] .editorial-band:nth-child(3) ::selection {
   font-weight: 700;
 }
 @media (min-width: 681px) and (max-width: 880px) {
-  .hero h1 {
-    font-size: 6.25vw;
-  }
-  .hero-location {
-    font-size: 0.66rem;
-    max-width: 85px;
-  }
   .hero .actions {
     gap: 12px;
   }
@@ -2036,9 +1971,6 @@ body[data-page='racing'] .editorial-band:nth-child(3) ::selection {
   .hero-kart {
     width: 52px;
     margin: 0 7px 0 0;
-  }
-  .hero h1 {
-    font-size: clamp(2.95rem, 13.4vw, 5.35rem);
   }
   .hero-art::before {
     height: 4px;
@@ -2061,9 +1993,6 @@ body[data-page='racing'] .editorial-band:nth-child(3) ::selection {
   }
   .hero .btn {
     padding-inline: 11px;
-  }
-  .hero h1 {
-    font-size: 13.1vw;
   }
 }
 
@@ -2088,4 +2017,102 @@ body[data-page='racing'] .editorial-band:nth-child(3) ::selection {
   .magnet .arrow {
     width: 14px;
   }
+}
+
+.hero-heading {
+  container-type: inline-size;
+}
+.hero-copy {
+  min-width: 0;
+}
+.hero-heading .hero-location {
+  margin: 0 0 clamp(12px, 1.3vw, 22px);
+  color: #e8dfd0;
+  font: 700 0.875rem/1.35 var(--mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.hero-heading h1 {
+  font-size: clamp(2rem, 15.8cqi, 7.4rem);
+  margin: 0;
+}
+@media (min-width: 681px) {
+  .hero-copy {
+    padding-right: clamp(22px, 2.8vw, 58px);
+  }
+}
+h1,
+h2,
+h3,
+legend,
+summary {
+  text-wrap: balance;
+}
+p,
+li,
+dd,
+dt,
+label,
+figcaption,
+.row-link,
+.text-link {
+  text-wrap: pretty;
+}
+.type-tail {
+  display: inline-block;
+  max-inline-size: 100%;
+  white-space: normal;
+  vertical-align: baseline;
+}
+.article p,
+.band-content li,
+.inner-copy h1,
+.inner-copy .lead {
+  word-break: normal;
+  hyphens: manual;
+}
+
+.link-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+.band-in:not(.band-single) {
+  grid-template-columns: minmax(242px, 0.82fr) minmax(0, 1.7fr);
+}
+.gate-info > div {
+  grid-template-columns: 7em minmax(0, 1fr);
+}
+.gate-info dt,
+.band-in > h2 {
+  overflow-wrap: normal;
+}
+@media (max-width: 680px) {
+  .band-in:not(.band-single),
+  .gate-info > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gate-info > div {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 375px) {
+  body[data-page='events'] .editorial-band:first-child .pricepairs > div,
+  #rental .pricepairs > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+}
+
+.path-navigation {
+  width: min(calc(100% - var(--gutter) * 2), 960px);
+  padding: 15px 0 9px;
+  border-bottom: 1px solid var(--line);
+}
+.path-navigation .crumbs {
+  padding: 0;
+  color: var(--mute);
+}
+.path-navigation + .reading {
+  padding-top: clamp(24px, 3.5vw, 48px);
 }

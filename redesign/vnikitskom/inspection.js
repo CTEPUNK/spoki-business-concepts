@@ -13,14 +13,15 @@
     '.gallery-strip img', '.viewer-photo img', '.archive-feature img', '.archive-banner img',
     '.binding img', '.news-card .card-image img', '.document-photo img',
   ].join(',');
-  const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const inspected = new WeakSet();
   let subject = null;
   let latest = null;
   let frame = 0;
   let detailTimer = 0;
+  let innerDiameter = 0, outerDiameter = 0;
 
   function hide() {
+    if (!subject) return;
     lens.hidden = true;
     subject = null;
     latest = null;
@@ -30,7 +31,7 @@
   }
 
   // The subject and the glass share the same file, including its transparent edges.
-  function show(image, u, v, clientX, clientY, width, height) {
+  function show(image, u, v, clientX, clientY, width, height, pointerType) {
     if (!image.complete || !image.naturalWidth) { hide(); return; }
     if (subject !== image) {
       clearTimeout(detailTimer);
@@ -44,7 +45,7 @@
       if (image.dataset.catalogGroup && !inspected.has(image))
         detailTimer = setTimeout(() => loadOriginal(image), 140);
     }
-    latest = { image, u, v, clientX, clientY, width, height };
+    latest = { image, u, v, clientX, clientY, width, height, pointerType };
     if (!frame) frame = requestAnimationFrame(draw);
   }
 
@@ -59,14 +60,13 @@
       source.src = url;
       await source.decode();
       if (subject !== image || !image.isConnected) { inspected.delete(image); return; }
-      const p = latest;
       image.src = source.src;
       await image.decode();
-      if (subject !== image || !p) return;
+      if (subject !== image || !latest) return;
       const r = image.getBoundingClientRect();
-      const current = latest || p;
+      const current = latest;
       const box = photoPoint(image, current.clientX - r.left, current.clientY - r.top);
-      if (box) show(image, box.u, box.v, current.clientX, current.clientY, box.width, box.height);
+      if (box) show(image, box.u, box.v, current.clientX, current.clientY, box.width, box.height, current.pointerType);
       else hide();
     } catch { /* The displayed preview remains available in the glass. */ }
   }
@@ -74,24 +74,38 @@
   function draw() {
     frame = 0;
     if (!latest) return;
-    const { image, u, v, clientX, clientY, width, height } = latest;
+    const { image, u, v, clientX, clientY, width, height, pointerType } = latest;
     if (!image.isConnected) { hide(); return; }
     lens.hidden = false;
-    const size = lens.clientWidth;
-    const zoom = Math.max(2.8, size / (Math.min(width, height) * 0.7));
-    const w = width * zoom;
-    const h = height * zoom;
+    if (!outerDiameter) {
+      lens.style.maxWidth = '';
+      innerDiameter = lens.clientWidth;
+      outerDiameter = lens.offsetWidth;
+    }
+
+    let diameter = outerDiameter;
+    let position;
+    if (pointerType === 'touch') {
+      const gap = 12, margin = 4;
+      const border = outerDiameter - innerDiameter;
+      diameter = Math.min(outerDiameter, Math.max(border + 1, clientY - gap - margin));
+      const x = Math.max(margin, Math.min(clientX - diameter / 2, innerWidth - diameter - margin));
+      const y = clientY - gap - diameter;
+      position = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    } else {
+      position = 'translate3d(' + clientX + 'px,' + clientY + 'px,0) translate(-50%,-50%)';
+    }
+    const contentDiameter = diameter - (outerDiameter - innerDiameter);
+    lens.style.maxWidth = diameter < outerDiameter ? contentDiameter + 'px' : '';
+    const zoom = Math.max(2.8, contentDiameter / (Math.min(width, height) * 0.7));
+    const w = width * zoom, h = height * zoom;
     const src = image.currentSrc || image.src;
     if (detail.src !== src) detail.src = src;
     detail.style.width = w + 'px';
     detail.style.height = h + 'px';
-    detail.style.transform = 'translate(' + (size / 2 - u * w) + 'px,' + (size / 2 - v * h) + 'px)';
-    const outer = lens.offsetWidth;
-    const gutter = 8;
-    const left = clientX + outer + 22 < innerWidth ? clientX + 18 : clientX - outer - 18;
-    const top = clientY > outer + 32 ? clientY - outer - 12 : clientY + 22;
-    lens.style.left = Math.max(gutter, Math.min(innerWidth - outer - gutter, left)) + 'px';
-    lens.style.top = Math.max(gutter, Math.min(innerHeight - outer - gutter, top)) + 'px';
+    detail.style.transform = 'translate3d(' + (-u * w) + 'px,' + (-v * h) + 'px,0)';
+    lens.toggleAttribute('data-keyboard', pointerType === 'keyboard');
+    lens.style.transform = position;
   }
 
   function photoPoint(image, x, y) {
@@ -111,64 +125,63 @@
     return u >= 0 && u <= 1 && v >= 0 && v <= 1 ? { u, v, width, height } : null;
   }
 
+  const isPhoto = (image) => image instanceof HTMLImageElement && image.matches(surfaces);
   function inspect(event) {
-    if (event.pointerType === 'touch' || event.target.closest?.('.hunt-board')) return;
     const image = event.target;
-    if (!fine.matches || event.buttons ||
-        !(image instanceof HTMLImageElement) || !image.matches(surfaces)) { hide(); return; }
-    const spot = photoPoint(image, event.offsetX, event.offsetY);
-    if (spot) show(image, spot.u, spot.v, event.clientX, event.clientY, spot.width, spot.height);
+    if (event.pointerType === 'touch' || image.closest?.('.hunt-board')) return;
+    if (event.buttons || !isPhoto(image)) { hide(); return; }
+    inspectPhoto(image, event);
+  }
+
+  function inspectPhoto(image, point) {
+    const spot = photoPoint(image, point.offsetX, point.offsetY);
+    if (spot) show(image, spot.u, spot.v, point.clientX, point.clientY, spot.width, spot.height, point.pointerType);
     else hide();
   }
+
   let held = null;
   let suppressClick = null;
   function releaseTouch() {
     if (!held) return;
     clearTimeout(held.timer);
-    held.image.removeEventListener('touchmove', moveTouch);
-    held.image.removeEventListener('touchend', endTouch);
-    held.image.removeEventListener('touchcancel', endTouch);
+    held.image.removeEventListener('touchmove', preventHeldScroll);
     if (held.open) hide();
     held = null;
   }
-  function sampleTouch(touch) {
-    const image = held.image;
-    const r = image.getBoundingClientRect();
-    const spot = photoPoint(image, touch.clientX - r.left, touch.clientY - r.top);
-    if (spot) show(image, spot.u, spot.v, touch.clientX, touch.clientY, spot.width, spot.height);
-    else hide();
+  function preventHeldScroll(event) {
+    if (held?.open && event.cancelable) event.preventDefault();
   }
-  function moveTouch(event) {
-    if (!held) return;
-    if (event.touches.length !== 1) { releaseTouch(); return; }
-    const touch = event.touches[0];
-    if (!held.open) {
-      if (Math.hypot(touch.clientX - held.x, touch.clientY - held.y) > 8) releaseTouch();
-      return;
-    }
-    if (event.cancelable) event.preventDefault();
-    sampleTouch(touch);
+  function touchPoint(event) {
+    const { offsetX, offsetY, clientX, clientY, pointerType } = event;
+    return { offsetX, offsetY, clientX, clientY, pointerType };
   }
-  function endTouch() {
-    if (held?.open) suppressClick = held.image.closest('a,button') || held.image;
-    releaseTouch();
-  }
-  document.addEventListener('touchstart', (event) => {
+  function startTouch(event) {
     releaseTouch();
     suppressClick = null;
     const image = event.target;
-    if (event.touches.length !== 1 || !(image instanceof HTMLImageElement) ||
-        !image.matches(surfaces) || image.closest('.binding')) return;
-    const touch = event.touches[0];
-    held = { image, x: touch.clientX, y: touch.clientY, open: false };
+    if (!event.isPrimary || !isPhoto(image)) return;
+    held = { image, id: event.pointerId, startX: event.clientX, startY: event.clientY,
+      point: touchPoint(event), open: false };
     held.timer = setTimeout(() => {
       held.open = true;
-      sampleTouch(touch);
+      inspectPhoto(held.image, held.point);
     }, 380);
-    image.addEventListener('touchmove', moveTouch, {passive:false});
-    image.addEventListener('touchend', endTouch);
-    image.addEventListener('touchcancel', endTouch);
-  }, {passive:true});
+    image.addEventListener('touchmove', preventHeldScroll, { passive: false });
+  }
+  function moveTouch(event) {
+    if (!held || event.pointerId !== held.id) return;
+    if (!held.open && Math.hypot(event.clientX - held.startX, event.clientY - held.startY) > 8) {
+      releaseTouch();
+      return;
+    }
+    held.point = touchPoint(event);
+    if (held.open) inspectPhoto(held.image, held.point);
+  }
+  function endTouch(event) {
+    if (held?.id !== event.pointerId) return;
+    if (held.open && event.type === 'pointerup') suppressClick = held.image.closest('a,button') || held.image;
+    releaseTouch();
+  }
   document.addEventListener('contextmenu', (event) => {
     if (held && held.image === event.target) event.preventDefault();
   });
@@ -179,19 +192,25 @@
     }
     suppressClick = null;
   }, true);
-  document.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'touch') suppressClick = null;
-  }, true);
-  addEventListener('pagehide', releaseTouch);
-
   document.addEventListener('pointerover', inspect);
-  document.addEventListener('pointermove', inspect, { passive: true });
-  document.addEventListener('pointerout', (e) => { if (e.target === subject) hide(); });
-  document.addEventListener('pointerdown', (e) => { if (!e.target.closest?.('.hunt-board')) hide(); }, true);
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') moveTouch(event);
+    else inspect(event);
+  }, { passive: true });
+  document.addEventListener('pointerout', (event) => {
+    if (event.pointerType !== 'touch' && event.target === subject) hide();
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest?.('.hunt-board')) hide();
+    if (event.pointerType === 'touch') startTouch(event);
+    else suppressClick = null;
+  }, true);
+  document.addEventListener('pointerup', endTouch, true);
+  document.addEventListener('pointercancel', endTouch, true);
   document.addEventListener('scroll', hide, { capture: true, passive: true });
   document.addEventListener('close', hide, true);
   addEventListener('blur', hide);
-  addEventListener('pagehide', hide);
-  addEventListener('resize', hide);
+  addEventListener('pagehide', () => { releaseTouch(); hide(); });
+  addEventListener('resize', () => { outerDiameter = 0; hide(); });
   window.Nik.lens = { show, hide };
 })();

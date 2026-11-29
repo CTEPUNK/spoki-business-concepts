@@ -100,17 +100,16 @@
       renderChoices();
     }
 
-    function inspect(u, v) {
+    function inspect(u, v, r = photo.getBoundingClientRect(), pointerType = 'keyboard') {
       point = { u: range(u), v: range(v) };
-      const r = photo.getBoundingClientRect();
       aim.hidden = false;
       aim.style.left = point.u * 100 + '%';
       aim.style.top = point.v * 100 + '%';
-      lens.show(photo, point.u, point.v, r.left + r.width * point.u, r.top + r.height * point.v, r.width, r.height);
+      lens.show(photo, point.u, point.v, r.left + r.width * point.u, r.top + r.height * point.v, r.width, r.height, pointerType);
     }
     function inspectEvent(e) {
       const r = photo.getBoundingClientRect();
-      inspect((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+      inspect((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r, e.pointerType);
     }
     function finishInspect() { aim.hidden = true; lens.hide(); }
     function choose() {

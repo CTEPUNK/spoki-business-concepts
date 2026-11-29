@@ -136,21 +136,38 @@
       binding.style.setProperty('--cover-layer', cover < 0.99 ? '4' : '2');
       binding.style.setProperty('--lining', (1 - ease(clamp((leaf - 0.66) / 0.3))).toFixed(3));
       binding.style.setProperty('--leaf-opacity', (1 - ease(clamp((leaf - 0.86) / 0.14))).toFixed(3));
+      const face = cover === 0 ? 'cover' : leaf === 1 ? 'spread' : 'turning';
+      if (binding.dataset.face !== face) binding.dataset.face = face;
       const phase = progress < 0.29 ? 'Переплёт' : progress < 0.78 ? 'Титульный лист' : 'Гравюра';
       if (label.textContent !== phase) label.textContent = phase;
     }
     function schedule() {
       if (visible && !frame) frame = requestAnimationFrame(paintBinding);
     }
-    function trackBook(event) {
-      if (event.pointerType === 'touch' || motion.matches) return;
+    let tiltFrame = 0, pointerX = 0, pointerY = 0;
+    function tiltBook() {
+      tiltFrame = 0;
       const rect = plate.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      const x = (pointerX - rect.left) / rect.width - 0.5;
+      const y = (pointerY - rect.top) / rect.height - 0.5;
       plate.style.setProperty('--tilt-x', (-y * 14).toFixed(2) + 'deg');
       plate.style.setProperty('--tilt-y', (x * 20).toFixed(2) + 'deg');
     }
+    function trackBook(event) {
+      if (event.pointerType === 'touch' || motion.matches) return;
+      // Hold the photographed page steady while the magnifier is over it.
+      if (event.target instanceof HTMLImageElement) {
+        cancelAnimationFrame(tiltFrame);
+        tiltFrame = 0;
+        return;
+      }
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!tiltFrame) tiltFrame = requestAnimationFrame(tiltBook);
+    }
     function levelBook() {
+      cancelAnimationFrame(tiltFrame);
+      tiltFrame = 0;
       plate.style.removeProperty('--tilt-x');
       plate.style.removeProperty('--tilt-y');
     }

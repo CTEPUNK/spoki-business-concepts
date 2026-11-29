@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="assets/fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
+    <script src="inspection.js" defer></script>
     <script src="catalog.js" defer></script>
   </head>
   <body data-page="catalog">
@@ -71,29 +72,23 @@
         </div>
         <div>
           <strong>Аукционный дом</strong><a href="about.html">О доме</a><a href="news.html">Новости</a
-          ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Как читать лот</a
+          ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Найдите детали</a
           ><a href="contacts.html">Контакты</a>
         </div>
       </nav>
     </dialog>
     <main id="main" tabindex="-1">
-      <div class="wrap inner">
-        <nav class="crumb" aria-label="Путь по сайту">
-          <a href="./">Главная</a><span>/</span>Каталог лотов
-        </nav>
-        <div class="page-head">
-          <p class="kicker"><i></i>Аукционный указатель</p>
-          <h1>Каталог лотов</h1>
+      <header class="wrap catalog-intro">
+        <nav class="crumb" aria-label="Путь по сайту"><a href="./">Главная</a><span>/</span>Каталог</nav>
+        <div class="catalog-heading">
+          <h1>Каталог <em>лотов</em></h1>
+          <div id="catalog-controls"></div>
         </div>
-        <div id="catalog-controls"></div>
-        <div id="catalog-output" aria-busy="true"><p>Загружаем каталог…</p></div>
-        <noscript
-          ><p>
-            Для поиска и просмотра карточек включите JavaScript или откройте
-            <a href="https://vnikitskom.ru/">сайт аукционного дома</a>.
-          </p></noscript
-        >
-      </div>
+      </header>
+      <section class="catalog-room" aria-label="Галерея лотов">
+        <div id="catalog-output" class="wrap" aria-busy="true"><p>Загружаем каталог…</p></div>
+        <noscript><p class="wrap">Каталог и фотографии также доступны на <a href="https://vnikitskom.ru/auction/?auction=317">сайте дома</a>.</p></noscript>
+      </section>
     </main>
     <footer class="footer">
       <div class="wrap">
@@ -121,7 +116,7 @@
           </div>
           <div>
             <strong>Аукционный дом</strong><a href="about.html">О доме</a><a href="news.html">Новости</a
-            ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Как читать лот</a
+            ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Найдите детали</a
             ><a href="contacts.html">Контакты</a>
           </div>
         </div>

@@ -110,19 +110,13 @@
       ? 'Цена продажи ' + money(r.sale)
       : r.status || (r.estimate != null ? 'Эстимейт ' + money(r.estimate) : '');
     return (
-      '<a class="lot-card" href="' +
-      esc(url) +
-      '"><div class="card-image"><img loading="lazy" src="' +
-      esc(r.image) +
-      '" alt=""></div><div class="card-meta"><span>Лот ' +
-      esc(r.n) +
-      '</span><span>№ ' +
-      r.a +
-      '</span></div><h3>' +
-      esc(short(r)) +
-      '</h3>' +
-      (desc ? '<span class="money-line">' + esc(desc) + '</span>' : '') +
-      '</a>'
+      '<a class="lot-card exhibit" href="' + esc(url) + '">' +
+      '<div class="card-image"><img loading="lazy" decoding="async" src="' + esc(r.image) +
+      '" data-catalog-group="' + esc(r.group) + '" data-auction="' + esc(r.a) +
+      '" data-lot="' + esc(r.n) + '" alt=""></div>' +
+      '<div class="exhibit-label"><div class="card-meta"><span>Лот ' + esc(r.n) +
+      '</span><span>№ ' + r.a + '</span></div><h3>' + esc(short(r)) + '</h3>' +
+      (desc ? '<span class="money-line">' + esc(desc) + '</span>' : '') + '</div></a>'
     );
   }
   async function catalog() {
@@ -164,7 +158,7 @@
             '"' +
             (scope === s ? ' aria-current="page"' : '') +
             ' aria-label="' + t + '">' +
-            (s === '317' ? '<span class="tab-prefix">Аукцион </span>№ 317' : t) +
+            (s === '317' ? '<span class="tab-prefix">Аукцион&nbsp;</span>№ 317' : t) +
             '</a>',
         )
         .join('');

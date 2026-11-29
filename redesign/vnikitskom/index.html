@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="assets/fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
+    <script src="inspection.js" defer></script>
+    <script src="hunt.js" defer></script>
   </head>
   <body data-page="home">
     <a class="skip" href="#main">К содержанию</a>
@@ -70,7 +72,7 @@
         </div>
         <div>
           <strong>Аукционный дом</strong><a href="about.html">О доме</a><a href="news.html">Новости</a
-          ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Как читать лот</a
+          ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Найдите детали</a
           ><a href="contacts.html">Контакты</a>
         </div>
       </nav>
@@ -180,73 +182,38 @@
           >
         </div>
       </section>
-      <section class="study" id="study">
-        <div class="wrap study-grid">
-          <div class="study-lead">
-            <p class="kicker"><i></i>Практикум коллекционера</p>
-            <h2>Как читать <br /><em>лот</em></h2>
-            <p>
-              Рассмотрите три детали «Коронации Людовика XV». Каждая помогает сверить описание с самим
-              экземпляром.
-            </p>
-            <div class="study-count" aria-live="polite">
-              <span id="mark-count">0 из 3 деталей</span><span class="ticks"><i></i><i></i><i></i></span>
+      <section class="hunt" id="study" aria-labelledby="hunt-title">
+        <div class="wrap">
+          <header class="hunt-head">
+            <div>
+              <p class="kicker"><i></i>Практикум коллекционера</p>
+              <h2 id="hunt-title">Найдите <em>детали</em></h2>
+              <p id="hunt-help">Найдите на гравюре три фрагмента из подборки. Наведите лупу и нажмите на совпадение.</p>
             </div>
-          </div>
-          <div>
-            <div class="specimens">
-              <button
-                class="specimen specimen-0"
-                data-mark="0"
-                aria-pressed="false"
-                aria-controls="annotation"
-              >
-                <span class="specimen-image"
-                  ><img src="assets/317-1-0.webp" loading="lazy" alt="Золочёная крышка переплёта" /><i
-                    class="pin"
-                    >1</i
-                  ></span
-                ><span class="specimen-label">Переплёт</span></button
-              ><button
-                class="specimen specimen-1"
-                data-mark="1"
-                aria-pressed="false"
-                aria-controls="annotation"
-              >
-                <span class="specimen-image"
-                  ><img src="assets/317-1-1.webp" loading="lazy" alt="Гравированный титульный лист" /><i
-                    class="pin"
-                    >2</i
-                  ></span
-                ><span class="specimen-label">Титул</span></button
-              ><button
-                class="specimen specimen-2"
-                data-mark="2"
-                aria-pressed="false"
-                aria-controls="annotation"
-              >
-                <span class="specimen-image"
-                  ><img
-                    src="assets/317-1-3.webp"
-                    loading="lazy"
-                    alt="Верхнее поле разворотной гравюры"
-                  /><i class="pin">3</i></span
-                ><span class="specimen-label">След воды</span>
+            <label class="hunt-level">Сложность
+              <select id="hunt-level">
+                <option value="easy">Лёгкая</option><option value="medium">Средняя</option><option value="hard">Высокая</option>
+              </select>
+            </label>
+          </header>
+          <div class="hunt-layout">
+            <figure class="hunt-work">
+              <button type="button" class="hunt-board" aria-label="Найти деталь на гравюре" aria-describedby="hunt-help hunt-keys">
+                <img src="assets/317-1-3.webp" alt="Гравюра с церемонией коронации в Реймсском соборе" width="1102" height="827" loading="lazy" draggable="false" />
+                <span class="hunt-marks" aria-hidden="true"></span><span class="hunt-aim" aria-hidden="true" hidden></span>
               </button>
-            </div>
-            <div class="annotation" id="annotation" aria-live="polite">
-              <strong>С чего начать?</strong>
-              <p>Выберите метку на фотографии.</p>
-            </div>
-            <div class="study-foot">
-              <a class="light-link" id="study-question" hidden>Спросить об экземпляре</a>
-              <button class="light-link" id="study-reset" hidden>Рассмотреть ещё раз</button
-              ><a class="light-link" href="lot.html?a=317&amp;lot=1"
-                >Карточка экземпляра<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
-              ></a>
+              <figcaption><span>Коронация Людовика XV · 1722</span><a href="lot.html?a=317&amp;lot=1">Лот 1, аукцион № 317</a></figcaption>
+            </figure>
+            <div class="hunt-side">
+              <h3>Фрагменты</h3>
+              <div class="hunt-clues" role="group" aria-label="Детали для поиска"></div>
+              <div class="hunt-round"><span id="hunt-round">Раунд 1</span><span id="hunt-count">Найдено 0 из 3</span></div>
+              <p class="hunt-message" role="status" aria-live="polite"></p>
+              <button type="button" class="hunt-next">Другие фрагменты</button>
+              <a class="hunt-question" href="contacts.html?topic=buy&amp;subject=Коронация%20Людовика%20XV%2C%20аукцион%20№%20317%2C%20лот%201#letter">Спросить об экземпляре</a>
             </div>
           </div>
+          <p id="hunt-keys" class="hunt-keys">С клавиатуры двигайте лупу стрелками и нажимайте Enter для выбора.</p>
         </div>
       </section>
       <section class="wrap section split-call">
@@ -298,7 +265,7 @@
           </div>
           <div>
             <strong>Аукционный дом</strong><a href="about.html">О доме</a><a href="news.html">Новости</a
-            ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Как читать лот</a
+            ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Найдите детали</a
             ><a href="contacts.html">Контакты</a>
           </div>
         </div>

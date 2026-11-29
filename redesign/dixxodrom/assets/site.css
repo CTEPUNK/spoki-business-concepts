@@ -1612,8 +1612,9 @@ a:is(:hover, :focus-visible) .track-arrow {
   z-index: 1;
   clip-path: polygon(88% 0, 100% 0, 12% 100%, 0 100%);
 }
-body[data-page='school'] .page-photo > img {
-  object-position: 50% 36%;
+.page-photo > img[src$='/junior.webp'] {
+  object-position: 50% 2%;
+  transform-origin: center 10%;
 }
 .reading {
   width: min(calc(100% - var(--gutter) * 2), 960px);

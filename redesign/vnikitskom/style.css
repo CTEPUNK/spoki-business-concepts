@@ -441,7 +441,6 @@ body:has(dialog[open]) {
   transform-style: preserve-3d;
   transform: rotateX(calc(7deg + var(--tilt-x, 0deg))) rotateY(var(--tilt-y, -8deg))
     rotateZ(-6deg) translateX(var(--centre, -25%));
-  transition: transform 100ms ease-out;
 }
 .binding-base, .engraved-spread {
   position: absolute;
@@ -481,12 +480,12 @@ body:has(dialog[open]) {
 }
 .title-leaf {
   z-index: 3;
-  transform: rotateY(var(--leaf-turn, 0deg));
+  transform: translateZ(1px) rotateY(var(--leaf-turn, 0deg));
   opacity: var(--leaf-opacity, 1);
 }
 .front-cover {
   z-index: var(--cover-layer, 4);
-  transform: rotateY(var(--cover-turn, 0deg));
+  transform: translateZ(2px) rotateY(var(--cover-turn, 0deg));
 }
 .leaf-face, .leaf-back, .cover-face, .cover-lining {
   position: absolute;
@@ -1768,6 +1767,7 @@ input, textarea { caret-color: var(--wine); }
 
 .inspection-lens {
   position: fixed;
+  inset: 0 auto auto 0;
   z-index: 80;
   box-sizing: content-box;
   width: clamp(116px, 12vw, 170px);
@@ -1783,13 +1783,27 @@ input, textarea { caret-color: var(--wine); }
 .inspection-lens img {
   display: block;
   position: absolute;
-  inset: 0 auto auto 0;
+  inset: 50% auto auto 50%;
   max-width: none;
   max-height: none;
   margin: 0;
   transform-origin: 0 0;
 }
+.inspection-lens[data-keyboard]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fff2c8;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #33291e;
+}
 .binding .cover-face img, .binding .leaf-face img, .binding .engraved-spread img { pointer-events: auto; }
+.binding[data-face="cover"] :is(.leaf-face, .engraved-spread) img,
+.binding[data-face="spread"] :is(.cover-face, .leaf-face) img { pointer-events: none; }
 .binding .cover-face::after, .binding .engraved-spread::after { pointer-events: none; }
 @media (any-hover: hover) and (any-pointer: fine) {
   :is(.archive-banner, .gallery-stage, .viewer-photo, .document-photo) img { cursor: var(--loupe); }

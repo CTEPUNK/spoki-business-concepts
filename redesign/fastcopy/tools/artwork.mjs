@@ -29,7 +29,7 @@ const water = Array.from({length:15},(_,i)=>{
 }).join('');
 const ticks = [[19,21],[371,21],[19,319],[371,319]].map(([x,y])=>'<path d="M'+(x-5)+' '+y+'h10 M'+x+' '+(y-5)+'v10"/>').join('');
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 340" width="390" height="340" role="img" aria-label="Авторский графический образец. Синий речной окунь на фоне киноварного солнца">
+export const artwork = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 340" width="390" height="340" role="img" aria-label="Авторский графический образец. Синий речной окунь на фоне киноварного солнца">
 <defs>
   <pattern id="dots" width="3.1" height="3.1" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)"><circle cx="1" cy="1" r=".65" fill="${paper}"/></pattern>
   <pattern id="hatch" width="4.7" height="4.7" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><path d="M0 0v5" stroke="${paper}" stroke-width="1.35"/></pattern>
@@ -38,10 +38,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 340" width
 </defs>
 <path fill="${paper}" d="M0 0h390v340H0z"/>
 <g stroke="${blue}" stroke-width=".9" fill="none">${ticks}</g>
-<circle cx="199" cy="136" r="101" fill="${red}"/><circle cx="199" cy="136" r="101" fill="url(#dots)" opacity=".69"/>
+<g class="red-pass"><circle cx="199" cy="136" r="101" fill="${red}"/><circle cx="199" cy="136" r="101" fill="url(#dots)" opacity=".69"/></g>
 <g fill="none" stroke="${blue}" stroke-width="1.25" opacity=".85">${water}</g>
 <g transform="translate(0 -1) rotate(-12 192 150)">
- <g fill="${red}" transform="translate(2.4 2.8)"><path d="${tail}"/><path d="${dorsal}"/><path d="${body}"/></g>
+ <g class="red-pass"><g fill="${red}" transform="translate(2.4 2.8)"><path d="${tail}"/><path d="${dorsal}"/><path d="${body}"/></g></g>
+ <g class="blue-pass">
  <g fill="${blue}" stroke="${blue}" stroke-width="2" stroke-linejoin="round">
   <path d="${tail}"/><path d="${dorsal}"/>
   <path d="M152 192 Q142 212 117 221 Q132 222 160 215 L183 202Z"/><path d="M199 195 Q192 213 169 231 Q188 230 205 221 L221 204Z"/>
@@ -67,7 +68,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 340" width
  <path d="m219 180 32 -18 m-30 23 31 -20 m-32 24 31 -21" fill="none" stroke="${paper}" stroke-width="1"/>
  <circle cx="303" cy="141" r="9.2" fill="${blue}" stroke="${paper}" stroke-width="2.2"/><circle cx="304" cy="141" r="5.2" fill="${paper}"/><circle cx="305" cy="140" r="3.8" fill="${blue}"/><circle cx="306" cy="138.5" r="1.1" fill="${paper}"/>
 </g>
+</g>
 <g fill="${blue}"><text x="32" y="303" font-family="Georgia,serif" font-weight="bold" font-size="23.5" letter-spacing="-.5">Речной окунь</text><text x="33" y="318" font-family="Georgia,serif" font-size="10.8" font-style="italic">Perca fluviatilis</text><circle cx="335" cy="304" r="6.5"/></g>
 <circle cx="346" cy="304" r="6.5" fill="${red}" style="mix-blend-mode:multiply"/>
 </svg>`;
-writeFileSync(new URL('../assets/proof.svg', import.meta.url),svg);
+writeFileSync(new URL('../assets/proof.svg', import.meta.url),artwork);

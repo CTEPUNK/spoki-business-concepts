@@ -12,6 +12,53 @@
   let syncDraft = () => {};
   let openPicker = null;
 
+  // The last pair moves together if it fits. Spaces stay part of the original text
+  // and the pair can wrap inside its own box at higher zoom or on a narrow card.
+  function composedText(value) {
+    const match = /^(.*?)(\S+)[ \t]+(\S+)([ \t]*)$/su.exec(value);
+    if (!match || !/[\p{L}\p{N}]/u.test(match[2]) || !/[\p{L}\p{N}]/u.test(match[3])) {
+      return document.createTextNode(value);
+    }
+    const line = document.createElement('span');
+    line.className = 'type-text';
+    const pair = document.createElement('span');
+    pair.className = 'type-pair';
+    pair.textContent = value.slice(match[1].length, value.length - match[4].length);
+    line.append(match[1], pair, match[4]);
+    return line;
+  }
+  function setCopy(element,value) {
+    if (element.textContent !== value) element.replaceChildren(composedText(value));
+  }
+  function composeLabels(root) {
+    const selectors = 'h1,h2,h3,p,figcaption,small,strong,legend,label,.label,dd,a,button,summary,.crumb [aria-current],.pick-list [role=option]>span,.foot-end>span,#mini-unit,#quote-unit,#request-product';
+    for (const element of all(selectors,root)) {
+      if (element.closest('svg') || element.classList.contains('header-phone')) continue;
+      const node = [...element.childNodes].reverse().find(n=>n.nodeType===Node.TEXT_NODE && n.data.trim());
+      if (node && /\S\s+\S/.test(node.data.trim())) node.replaceWith(composedText(node.data));
+    }
+  }
+  composeLabels(document);
+
+  let selectingWithMouse = false;
+  const endSelection = () => {
+    selectingWithMouse = false;
+    document.documentElement.classList.remove('selecting-print');
+  };
+  document.addEventListener('pointerdown', e => {
+    endSelection();
+    selectingWithMouse = e.pointerType === 'mouse' && e.button === 0;
+  }, true);
+  document.addEventListener('selectstart', () => {
+    if (selectingWithMouse) document.documentElement.classList.add('selecting-print');
+  });
+  document.addEventListener('selectionchange', () => {
+    if (selectingWithMouse && !document.getSelection()?.isCollapsed) document.documentElement.classList.add('selecting-print');
+  });
+  window.addEventListener('pointerup',endSelection,true);
+  window.addEventListener('pointercancel',endSelection,true);
+  window.addEventListener('blur',endSelection);
+
   const menu = one('#mobile-nav'), toggle = one('.menu-toggle');
   function menuState(open, focus = false) {
     menu.hidden = !open;
@@ -25,10 +72,10 @@
     if (!menu.hidden && !event.target.closest('.mast')) menuState(false);
     if (openPicker && !openPicker.contains(event.target)) closePicker(false);
   });
-  matchMedia('(min-width:801px)').addEventListener('change',e => { if(e.matches) menuState(false); });
+  matchMedia('(min-width:1025px)').addEventListener('change',e => { if(e.matches) menuState(false); });
   document.addEventListener('keydown',event => {
     if (event.key !== 'Escape') return;
-    if (draft.open) return;
+    if (one('dialog[open]')) return;
     if (openPicker) { event.preventDefault(); closePicker(true); }
     else if (!menu.hidden) { event.preventDefault(); menuState(false, true); }
   });
@@ -70,6 +117,55 @@
       one('.copy-status',draft).textContent=copied?'Расчёт скопирован.':'Текст выделен. Выберите «Скопировать» в меню устройства.';
     }
   }));
+
+  const viewer=one('#photo-view');
+  if(viewer){
+    let images=[], index=0;
+    const large=new Image();
+    large.className='large-sample';
+    const prev=one('[data-photo-prev]',viewer), next=one('[data-photo-next]',viewer);
+    function displayImage(at){
+      index=Math.max(0,Math.min(images.length-1,at));
+      const original=images[index];
+      large.alt=original.alt;
+      large.src=original.getAttribute('src');
+      one('.photo-original',viewer).href=original.closest('[data-photo-open]').dataset.original;
+      if(!large.isConnected) one('figure',viewer).prepend(large);
+      setCopy(one('figcaption',viewer),original.alt);
+      one('.photo-count',viewer).textContent=images.length>1?(index+1)+' / '+images.length:'';
+      one('.photo-controls',viewer).hidden=images.length===1;
+      prev.disabled=index===0;next.disabled=index===images.length-1;
+    }
+    for(const gallery of all('.photo-gallery')){
+      const pending=one('template',gallery)?.content;
+      const more=one('.gallery-more',gallery);
+      more?.addEventListener('click',()=>{
+        const group=one('.sample-collection',gallery);
+        for(const figure of [...pending.children].slice(0,4)){composeLabels(figure);group.append(figure);}
+        more.hidden=!pending.children.length;
+      });
+      gallery.addEventListener('click',e=>{
+        const button=e.target.closest('[data-photo-open]');
+        if(!button) return;
+        images=[...all('img',gallery),...(pending?all('img',pending):[])];
+        displayImage(images.indexOf(one('img',button)));
+        viewer.showModal();
+      });
+    }
+    one('[data-photo-close]',viewer).addEventListener('click',()=>viewer.close());
+    prev.addEventListener('click',()=>displayImage(index-1));
+    next.addEventListener('click',()=>displayImage(index+1));
+    viewer.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();displayImage(index+(e.key==='ArrowRight'?1:-1));
+      }
+    });
+    viewer.addEventListener('click',e=>{
+      if(e.target!==viewer) return;
+      const r=viewer.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) viewer.close();
+    });
+  }
 
   function closePicker(focus) {
     if(!openPicker) return;
@@ -129,8 +225,12 @@
   if(form) {
     const r=globalThis.FastcopyRates;
     const data={paper:r.papers,front:r.inks,back:r.inks,cut:r.cuts,fold:r.folds,crease:r.creases};
-    let state=structuredClone(r.defaults);
-    let itemTitle=(params.get('item')||'Листовки').trim().slice(0,120)||'Листовки';
+    const presets=JSON.parse(form.dataset.presets);
+    const preset=Object.hasOwn(presets,params.get('product'))?presets[params.get('product')]:
+      Object.values(presets).find(option=>option.item===params.get('item'));
+    const baseState={...structuredClone(r.defaults),...preset?.parameters};
+    let state=structuredClone(baseState);
+    const itemTitle=preset?.item||(params.get('item')||'Листовки').trim().slice(0,120)||'Листовки';
     if(r.formats.some(x=>x.id===params.get('format')))state.format=params.get('format');
     if(params.has('quantity'))state.quantity=params.get('quantity');
     Object.entries(data).forEach(([key,items])=>{
@@ -147,7 +247,8 @@
     const picks=all('.picker',form);
     function paintPicker(picker){
       const key=picker.dataset.key, value=state[key], multi=Array.isArray(value);
-      one('#val-'+key,picker).textContent=multi?inkLabels(value):getLabel(data[key],value);
+      picker.classList.toggle('multiple-inks',multi && value.length>1);
+      setCopy(one('#val-'+key,picker),multi?inkLabels(value):getLabel(data[key],value));
       const current=one('.pick-dots',picker);
       current.replaceChildren();
       if(multi) value.forEach(id=>{
@@ -161,7 +262,7 @@
     function updateURL(){
       const url=new URL(location.href);
       for(const key of Object.keys(r.defaults)){
-        const val=state[key], d=r.defaults[key];
+        const val=state[key], d=baseState[key];
         if(String(val)===String(d))url.searchParams.delete(key);
         else url.searchParams.set(key,String(val));
       }
@@ -178,23 +279,24 @@
       one('#format-size').textContent=fmt.size;
       picks.forEach(paintPicker);
       all('[data-quantity]').forEach(b=>b.setAttribute('aria-pressed',String(q===Number(b.dataset.quantity))));
-      fieldError.textContent=qtyBad?result.message:'';
+      setCopy(fieldError,qtyBad?result.message:'');
       const total=good?money(result.total):(bad?'Уточните параметры':'Расчёт менеджера');
       const unit=good?two.format(result.unit)+' ₽ за экземпляр':'';
       one('#quote-total').textContent=total;
       one('#quote-total').classList.toggle('long',!good||total.length>12);
-      one('#quote-unit').textContent=unit;
+      setCopy(one('#quote-unit'),unit);
       one('#quote-format').textContent=fmt.label+(q>0&&Number.isSafeInteger(q)?' · '+qLabel+' шт.':'');
       one('#mini-price').textContent=good?total:(bad?'Проверьте тираж':'У менеджера');
-      one('#mini-unit').textContent=unit;
+      one('#mini-price').classList.toggle('long',good && total.length>12);
+      setCopy(one('#mini-unit'),unit);
       const notices=[...new Set([result.message,...(result.warnings||[])].filter(Boolean))];
-      message.textContent=notices.join(' ');message.hidden=!notices.length;
+      setCopy(message,notices.join(' '));message.hidden=!notices.length;
       const cutNote=one('#cut-note'), localWarning=one('#calc-warning');
-      cutNote.textContent=fmt.perSheet>1?'Резка в выбранный формат уже входит в оценку. Дополнительную обработку можно выбрать отдельно.':'Дополнительную резку, фальцовку и биговку можно выбрать отдельно.';
-      localWarning.textContent=qtyBad?'':notices.join(' ');
+      setCopy(cutNote,fmt.perSheet>1?'Резка в выбранный формат уже входит в оценку. Дополнительную обработку можно выбрать отдельно.':'Дополнительную резку, фальцовку и биговку можно выбрать отдельно.');
+      setCopy(localWarning,qtyBad?'':notices.join(' '));
       localWarning.hidden=!localWarning.textContent;
       const context=one('#product-context');
-      if(context){context.textContent='Изделие — '+itemTitle;context.hidden=itemTitle==='Листовки';}
+      if(context){setCopy(context,'Изделие — '+itemTitle);context.hidden=itemTitle==='Листовки';}
       all('[data-prepare]').forEach(b=>{b.disabled=bad;});
       all('[data-copy]').forEach(b=>{b.disabled=bad;});
       all('.copy-status').forEach(p=>p.textContent='');
@@ -225,7 +327,7 @@
         paint();
       });
     });
-    one('#reset-calc').addEventListener('click',()=>{closePicker(false);state=structuredClone(r.defaults);itemTitle='Листовки';one('.finishing').open=false;paint();});
+    one('#reset-calc').addEventListener('click',()=>{closePicker(false);state=structuredClone(baseState);one('.finishing').open=false;paint();});
     all('[data-prepare]').forEach(b=>b.addEventListener('click',presentDraft));
     paint(false);
     function miniVisibility(){
@@ -243,8 +345,8 @@
     const type=one('[name=product]',request);
     if([...type.options].some(x=>x.value===params.get('product')))type.value=params.get('product');
     const label=()=>type.selectedOptions[0]?.textContent||'Изделие';
-    const heading=one('#request-product');if(heading)heading.textContent=label();
-    type.addEventListener('change',()=>{if(heading)heading.textContent=label();});
+    const heading=one('#request-product');if(heading)setCopy(heading,label());
+    type.addEventListener('change',()=>{if(heading)setCopy(heading,label());});
     syncDraft=()=>{
       const values=new FormData(request);
       specification=['Здравствуйте! Прошу рассчитать заказ.','','Изделие или услуга — '+label()+'.',
@@ -258,7 +360,32 @@
   if(search){
     const cards=all('[data-search]'), empty=one('#filter-empty');
     const filter=s=>s.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
-    search.addEventListener('input',()=>{const term=filter(search.value);cards.forEach(c=>c.hidden=!filter(c.dataset.search).includes(term));empty.hidden=cards.some(c=>!c.hidden);});
+    const list=new URL('.',location.href).pathname.split('/').filter(Boolean).at(-1);
+    function applySearch(){
+      const term=filter(search.value);
+      cards.forEach(c=>c.hidden=!filter(c.dataset.search).includes(term));
+      empty.hidden=cards.some(c=>!c.hidden);
+      const url=new URL(location.href);
+      if(search.value) url.searchParams.set('q',search.value); else url.searchParams.delete('q');
+      history.replaceState(null,'',url);
+      for(const link of all('[data-search] a')){
+        const raw=link.getAttribute('href'), next=new URL(raw,location.href);
+        if(term){next.searchParams.set('list',list);next.searchParams.set('q',search.value);}
+        else{next.searchParams.delete('list');next.searchParams.delete('q');}
+        link.setAttribute('href',raw.split(/[?#]/)[0]+next.search+next.hash);
+      }
+    }
+    search.value=params.get('q')||'';
+    applySearch();
+    search.addEventListener('input',applySearch);
+    window.addEventListener('pageshow',()=>{search.value=new URLSearchParams(location.search).get('q')||'';applySearch();});
+  }else if(['catalog','services'].includes(params.get('list')) && params.get('q')){
+    const listing=new URL(document.body.dataset.base+params.get('list')+'/',location.href);
+    for(const link of all('a[href]')){
+      if(link.origin===listing.origin && link.pathname===listing.pathname){
+        link.setAttribute('href',link.getAttribute('href').split('?')[0]+'?'+new URLSearchParams({q:params.get('q')}));
+      }
+    }
   }
 
   const board=one('.registration-board');
@@ -272,7 +399,7 @@
       layer.setAttribute('transform','translate('+x*4+' '+y*4+')');
       panel.classList.toggle('won',won);
       const axes=[x?(x>0?'Вправо ':'Влево ')+Math.abs(x)+' мм':'',y?(y>0?'вниз ':'вверх ')+Math.abs(y)+' мм':''].filter(Boolean);
-      one('#game-feedback').textContent=won?'Метки совпали. Оттиск готов!':'Смещение: '+axes.join(', ')+'.';
+      setCopy(one('#game-feedback'),won?'Метки совпали. Оттиск готов!':'Смещение: '+axes.join(', ')+'.');
       one('#game-reset').lastChild.textContent=won?' Повторить':' Начать заново';
     }
     function move(dir){if(won)return;const [dx,dy]=vectors[dir];x=clamp(x+dx*step);y=clamp(y+dy*step);paintGame();}
@@ -321,10 +448,32 @@
       scene.setAttribute('aria-label',real?'Образец типографии на белой бумаге':'Графический образец двухкрасочной печати');
       one('#proof-caption').textContent=real?'Краски ризографа':'Графическая проба';
     });
-    scene.addEventListener('pointermove',e=>{if(motion.matches||!fine.matches)return;const r=scene.getBoundingClientRect();scene.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2);scene.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2);});
-    scene.addEventListener('pointerleave',()=>{scene.style.removeProperty('--px');scene.style.removeProperty('--py');});
-    let queued=false;
-    const scrollArt=()=>{if(queued||motion.matches)return;queued=true;requestAnimationFrame(()=>{queued=false;const r=scene.getBoundingClientRect();if(r.bottom>=0 && r.top<innerHeight)scene.style.setProperty('--scroll',Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height))));});};
-    window.addEventListener('scroll',scrollArt,{passive:true});scrollArt();
+    const workbench=scene.closest('.workbench');
+    const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+    let point=null,frame=0;
+    function drawProof(){
+      frame=0;
+      if(motion.matches || scene.classList.contains('real')) return;
+      const r=scene.getBoundingClientRect();
+      if(r.bottom<0 || r.top>innerHeight) return;
+      const start=Math.max(0,scrollY+r.top-innerHeight*.85);
+      const progress=clamp((scrollY-start)/clamp(r.height*.9,120,320),0,1);
+      const red=1-clamp(progress/.6,0,1),blue=1-clamp((progress-.26)/.74,0,1);
+      const bounds=workbench.getBoundingClientRect();
+      scene.style.setProperty('--px',point?clamp((point.x-bounds.left)/bounds.width*2-1,-1,1):0);
+      scene.style.setProperty('--py',point?clamp((point.y-r.top)/r.height*2-1,-1,1):0);
+      scene.style.setProperty('--scroll',progress);
+      scene.style.setProperty('--red-shift',(-7*red)+'px');
+      scene.style.setProperty('--red-rise',(-3*red)+'px');
+      scene.style.setProperty('--blue-shift',(5*blue)+'px');
+    }
+    function scheduleProof(){if(!frame && !motion.matches) frame=requestAnimationFrame(drawProof);}
+    workbench.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&fine.matches){point={x:e.clientX,y:e.clientY};scheduleProof();}});
+    workbench.addEventListener('pointerleave',()=>{point=null;scheduleProof();});
+    window.addEventListener('scroll',scheduleProof,{passive:true});
+    window.addEventListener('resize',scheduleProof);
+    motion.addEventListener('change',scheduleProof);
+    switchProof.addEventListener('click',scheduleProof);
+    scheduleProof();
   }
 })();

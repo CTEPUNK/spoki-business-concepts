@@ -10,7 +10,7 @@ function picker(id,title,items,initial,{multi=false,ink=false}={}){
 }
 function game(){
   const target = '<circle cx="138" cy="89" r="48"/><path d="M68 89c19-27 43-36 71-35 23 1 46 14 61 31l25-15-6 21 6 21-26-13c-20 19-42 26-66 23-25-3-46-16-65-33Z"/><circle cx="94" cy="85" r="3"/><path d="M109 75q11 15-3 28m12-27 34 8-29 7 32 6"/>';
-  return `<section id="game" class="game-section"><div class="wrap game-layout"><div class="game-copy"><p class="kicker pale">${icon('register')} Печатная практика</p><h2>Совмести<br>краски</h2><p>Каждую краску печатают отдельно. Передвиньте красный слой так, чтобы его центр совпал с синим.</p></div>
+  return `<section id="game" class="game-section"><div class="wrap game-layout"><div class="game-copy"><p class="kicker pale">${icon('register')} Печатная практика</p><h2>Совмести краски</h2><p>Каждую краску печатают отдельно. Передвиньте красный слой так, чтобы его центр совпал с синим.</p></div>
    <div class="game-panel"><div class="registration-board" tabindex="0" role="group" aria-label="Совмещение красок. Перемещение стрелками" aria-describedby="game-feedback">
    <svg viewBox="0 0 280 176" aria-hidden="true"><defs><pattern id="reg-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0v14" fill="none" stroke="#9898aa" stroke-width=".5"/></pattern></defs>
    <rect width="280" height="176" fill="url(#reg-grid)"/><g fill="none" stroke="#213c88" stroke-width="2.6">${target}<path d="M138 78v22m-11-11h22"/><circle cx="138" cy="89" r="8"/></g>
@@ -19,12 +19,12 @@ function game(){
    <p id="game-feedback" aria-live="polite"></p></div><div class="d-pad" role="group" aria-label="Сдвинуть красный слой">${[['up','Вверх'],['left','Влево'],['lower','Вниз'],['right','Вправо']].map(([id,label])=>`<button type="button" data-move="${id}" aria-label="${label}">${icon(id)}</button>`).join('')}</div></div>
    <button type="button" class="game-reset" id="game-reset">${icon('reset')} Начать заново</button></div></div></section>`;
 }
-export function home(rates,cards){
+export function home(rates,cards,presets){
   const formats = ['A6','A5','A4','A3','euro','card'].map(id=>rates.formats.find(x=>x.id===id));
   return `<div class="wrap workbench" id="calculator"><div class="calc-column">
    <div class="intro"><p class="kicker">${icon('register')} Калькулятор печати</p><h1>Листовки<br>на ризографе<span class="ink-period">.</span></h1>
     <p class="lead">Подберите бумагу и краски, узнайте стоимость тиража и передайте спецификацию в типографию.</p></div>
-   <form id="print-form" class="print-form" novalidate><div class="form-heading"><h2>Параметры тиража</h2><button type="button" id="reset-calc" class="text-button">${icon('reset')} Сбросить</button></div>
+   <form id="print-form" class="print-form" data-presets="${esc(JSON.stringify(presets))}" novalidate><div class="form-heading"><h2>Параметры тиража</h2><button type="button" id="reset-calc" class="text-button">${icon('reset')} Сбросить</button></div>
     <p class="product-context" id="product-context" hidden></p>
     <fieldset class="formats"><legend>Формат <span class="field-note" id="format-size">148,5 × 210 мм</span></legend><div class="format-list">${formats.map(f=>`<label><input type="radio" name="format" value="${f.id}" ${f.id==='A5'?'checked':''}><span>${esc(f.label)}</span></label>`).join('')}</div></fieldset>
     <div class="field"><label for="quantity">Тираж</label><div class="qty-row"><div class="qty-input"><button type="button" data-qty="-1" aria-label="Уменьшить тираж">${icon('minus')}</button><input id="quantity" name="quantity" type="text" inputmode="numeric" autocomplete="off" value="1000" aria-describedby="quantity-error"><span>шт.</span><button type="button" data-qty="1" aria-label="Увеличить тираж">${icon('plus')}</button></div>

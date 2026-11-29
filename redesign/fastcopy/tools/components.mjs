@@ -1,3 +1,4 @@
+import { artwork } from './artwork.mjs';
 export const esc = (value = '') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const glyphs = {
   arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
@@ -10,6 +11,7 @@ const glyphs = {
   sliders:'<path d="M3 6h9m5 0h4M3 12h3m5 0h10M3 18h12m5 0h1"/><circle cx="14" cy="6" r="2.3"/><circle cx="8" cy="12" r="2.3"/><circle cx="17" cy="18" r="2.3"/>',
   sheet:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4"/>',
   mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+  phone:'<path d="M4.1 3.6 7.5 3l2.4 5.3-2.2 2a15.5 15.5 0 0 0 6 6l2-2.2 5.3 2.4-.6 3.3c-.2 1.1-1.1 1.6-2.3 1.5C10 20.4 3.4 13.9 2.7 5.8c-.1-1.2.3-1.9 1.4-2.2Z"/><path d="M15 3.5a7.2 7.2 0 0 1 5.5 5.4m-6-2.2a4.1 4.1 0 0 1 2.9 2.8" stroke="#b43523"/>',
   plus:'<path d="M4 12h16M12 4v16"/>', minus:'<path d="M4 12h16"/>',
   left:'<path d="M20 12H4m6-6-6 6 6 6"/>', up:'<path d="M12 20V4m-6 6 6-6 6 6"/>',
   right:'<path d="M4 12h16m-6-6 6 6-6 6"/>', lower:'<path d="M12 4v16m-6-6 6 6 6-6"/>',
@@ -20,13 +22,13 @@ export const icon=(name,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" f
 export const arrow=()=>icon('arrow','go');
 export const pathTo=(pre,slug)=>slug==='index'?pre:pre+slug+'/';
 export const logo=(pre)=>`<img src="${pre}assets/media/fastcopy-logo.svg" width="136" height="34" alt="Типография Фасткопи">`;
-export function header(pre,active) {
+export function header(pre,active,phone) {
   const items=[['index','Калькулятор'],['catalog','Каталог'],['services','Услуги'],['order','Как заказать']];
   const link=([id,name])=>`<a href="${pathTo(pre,id)}"${id===active?' aria-current="page"':''}>${name}</a>`;
   return `<a class="skip" href="#main">К содержанию</a><header class="mast"><div class="wrap head-inner">
     <a class="wordmark" href="${pre}" aria-label="Фасткопи — главная">${logo(pre)}</a>
     <nav aria-label="Основное меню" class="desktop-nav">${items.map(link).join('')}</nav>
-    <div class="head-actions"><a class="contact-target" href="${pre}contacts/"><span>Контакты ${arrow()}</span></a>
+    <div class="head-actions"><a class="header-phone" href="tel:${phone.replace(/[^+\d]/g,'')}" aria-label="Позвонить в Фасткопи, ${esc(phone)}">${icon('phone')}<span>${esc(phone)}</span></a><a class="contact-target" href="${pre}contacts/"><span>Контакты ${arrow()}</span></a>
     <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-label="Открыть меню" aria-controls="mobile-nav">${icon('menu')}</button></div>
     </div><nav id="mobile-nav" class="mobile-nav" hidden aria-label="Мобильное меню"><div class="wrap">${[...items,['artwork','Требования к макету'],['sitemap','Все разделы']].map(link).join('')}</div></nav></header>`;
 }
@@ -41,7 +43,7 @@ export function crumb(pre,items=[]) {
 export function proof(pre){
   return `<figure class="proof"><div class="proof-stage" data-motion aria-label="Графический образец двухкрасочной печати">
     <div class="stage-grid"></div><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
-    <div class="paper-stack"><div class="under-sheet"></div><div class="sample-sheet"><img src="${pre}assets/proof.svg" width="390" height="340" alt="Синий речной окунь на фоне солнца, составленный из штрихов и точек двух красок"></div></div>
+    <div class="paper-stack"><div class="under-sheet"></div><div class="sample-sheet">${artwork}</div></div>
     <img class="real-proof" hidden src="${pre}assets/media/riso-palette.webp" width="1440" height="1223" alt="Пробный оттиск восьми красок ризографа Фасткопи на белой бумаге">
    </div><figcaption><span class="swatches" aria-hidden="true"><i></i><i></i></span><span id="proof-caption" aria-live="polite">Графическая проба</span><button type="button" id="proof-switch" aria-pressed="false">Оттиск типографии ${icon('reset')}</button></figcaption></figure>`;
 }
@@ -51,10 +53,15 @@ export function dialog(){
    <label for="draft-text">Текст для менеджера</label><textarea id="draft-text" rows="9" readonly></textarea>
    <div class="draft-actions"><a id="mail-draft" class="btn primary">Открыть в почте ${arrow()}</a><button type="button" class="btn light" data-copy>${icon('copy')} Скопировать</button></div><p class="copy-status" role="status"></p></dialog>`;
 }
-export function document({pre,title,description,active,kind='inner',body}){
+function photoDialog(){
+  return `<dialog id="photo-view" aria-label="Просмотр образца"><div class="dialog-head"><span class="photo-count"></span><button type="button" class="icon-button" data-photo-close aria-label="Закрыть просмотр">${icon('close')}</button></div>
+  <figure><figcaption aria-live="polite"></figcaption></figure>
+  <a class="plain-link photo-original" target="_blank" rel="noopener" aria-label="Оригинал у типографии, в новой вкладке">Оригинал у типографии ${arrow()}</a><nav class="photo-controls" aria-label="Листать образцы"><button type="button" class="btn light" data-photo-prev>${icon('left')} Назад</button><button type="button" class="btn light" data-photo-next>Дальше ${icon('right')}</button></nav></dialog>`;
+}
+export function document({pre,title,description,active,kind='inner',body,phone}){
   return `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f2">
 <title>${esc(title)} — Фасткопи</title><meta name="description" content="${esc(description)}"><link rel="icon" type="image/svg+xml" href="${pre}assets/mark.svg"><link rel="stylesheet" href="${pre}assets/site.css">
 ${kind==='home'?`<script defer src="${pre}assets/rates.js"></script>`:''}<script defer src="${pre}assets/site.js"></script></head>
-<body data-page="${kind}" data-base="${pre}">${header(pre,active)}<main id="main">${body}</main>${footer(pre)}${dialog()}</body></html>`;
+<body data-page="${kind}" data-base="${pre}">${header(pre,active,phone)}<main id="main">${body}</main>${footer(pre)}${dialog()}${body.includes('data-photo-open')?photoDialog():''}</body></html>`;
 }

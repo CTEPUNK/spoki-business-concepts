@@ -1,4 +1,3 @@
-import './artwork.mjs';
 import '../assets/rates.js';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -14,25 +13,35 @@ const groups={technology:'Способы печати',product:'Каталог �
 const titles={index:'Калькулятор ризографии',catalog:'Каталог изделий',services:'Услуги',sitemap:'Все разделы',contacts:'Контакты',request:'Запросить расчёт'};
 const getTitle=slug=>bySlug.get(slug)?.title||titles[slug]||slug;
 const allTech=entries.filter(e=>e.group==='technology');
-const pickPhoto=(slug,fallback='riso-palette.webp')=>{
-  const aliases={'three-in-one':'calendars','copied-booklets':'stapling','offset-card-gloss':'business-cards','offset-card-coated':'business-cards','plotter':'cut-stickers','thanks-stickers':'stickers'};
-  let photo=media.photos.find(p=>p.subjects.includes(slug))||media.photos.find(p=>p.subjects.includes(aliases[slug]));
-  if(!photo && slug.startsWith('offset-brochure')) photo=mediaByName.get('stapled-brochures.webp');
-  if(!photo && /flyer/.test(slug))photo=mediaByName.get('offset-leaflets.webp');
-  if(!photo && /calendar/.test(slug))photo=mediaByName.get('pocket-calendars.webp');
-  if(!photo && ['copying','file-print','order','delivery','offers'].includes(slug))photo=mediaByName.get('office.webp');
-  return photo||mediaByName.get(fallback);
-};
+const presets=Object.fromEntries(entries.filter(e=>e.calculator).map(e=>[e.slug,{
+  item:e.slug==='leaflets'?'Листовки':e.title,
+  parameters:e.calculator
+}]));
+const photosFor=slug=>media.photos.filter(p=>p.subjects.includes(slug));
 function photoTag(pre,p,loading='lazy'){
   return `<img src="${pre}assets/media/${esc(p.file)}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="${loading}" decoding="async">`;
 }
-function figure(pre,p){
-  return `<figure class="doc-photo" style="--image-width:${p.width}px">${photoTag(pre,p,'eager')}<figcaption>${esc(p.alt)}</figcaption></figure>`;
+function sample(pre,p,loading='lazy'){
+  const displayWidth=Math.round(Math.min(p.width,550*p.width/p.height));
+  return `<figure class="doc-photo" style="--image-width:${displayWidth}px"><button class="photo-open" type="button" data-photo-open data-original="${esc(p.source)}" aria-label="Увеличить образец. ${esc(p.alt)}">${photoTag(pre,p,loading)}</button><figcaption>${esc(p.alt)}</figcaption></figure>`;
+}
+function figure(pre,photos){
+  const [first,...more]=Array.isArray(photos)?photos:[photos];
+  if(!first) return '';
+  return `<div class="photo-gallery">${sample(pre,first,'eager')}${more.length?`<div class="sample-collection"></div><template>${more.map(p=>sample(pre,p)).join('')}</template><button type="button" class="gallery-more btn light">Ещё образцы</button>`:''}</div>`;
+}
+function articleSamples(pre,entry){
+  const ownPhotos=photosFor(entry.slug);
+  if(ownPhotos.length) return figure(pre,ownPhotos);
+  const relative=(entry.related||[]).map(slug=>bySlug.get(slug)).find(e=>e && photosFor(e.slug).length);
+  if(!relative) return '';
+  return `<section class="related-sample"><h2>По теме</h2><a class="plain-link" href="${pathTo(pre,relative.slug)}">${esc(relative.title)} ${arrow()}</a>${figure(pre,photosFor(relative.slug)[0])}</section>`;
 }
 function action(pre,e){
   if(e.calculator||e.slug==='risography'){
-    const query=new URLSearchParams({format:e.calculator?.format||'A5',item:e.slug==='notices'?'Объявления':'Листовки'});
-    if(e.calculator?.paper)query.set('paper',e.calculator.paper);
+    const product=e.slug==='risography'?'leaflets':e.slug;
+    const preset=presets[product];
+    const query=new URLSearchParams({product,item:preset.item,...preset.parameters});
     return {href:pre+'?'+esc(query.toString())+'#print-form',name:'Рассчитать тираж'};
   }
   return {href:pre+'request/?product='+encodeURIComponent(e.slug),name:'Запросить расчёт'};
@@ -40,7 +49,7 @@ function action(pre,e){
 const btn=(href,title,cls='primary')=>`<a class="btn ${cls}" href="${href}">${esc(title)} ${arrow()}</a>`;
 function productCard(pre,e,photo){
   const a=action(pre,e);
-  return `<article class="product-card" data-search="${esc(e.title+' '+(e.aliases||[]).map(a=>a.label).join(' '))}"><a class="product-image" href="${pathTo(pre,e.slug)}" tabindex="-1" aria-hidden="true">${photoTag(pre,photo||pickPhoto(e.slug))}</a>
+  return `<article class="product-card" data-search="${esc(e.title+' '+(e.aliases||[]).map(a=>a.label).join(' '))}"><a class="product-image" href="${pathTo(pre,e.slug)}" tabindex="-1" aria-hidden="true">${photoTag(pre,photo||photosFor(e.slug)[0])}</a>
    <a class="product-name" href="${pathTo(pre,e.slug)}">${esc(e.title)}</a><p>${esc(e.summary)}</p><a href="${a.href}" class="plain-link">${a.name} ${arrow()}</a></article>`;
 }
 function related(pre,slugs,heading='По теме'){
@@ -53,11 +62,11 @@ function intro(pre,trail,kicker,title,summary=''){
 function output(slug,title,description,body,active,kind='inner'){
   const pre=slug==='index'?'./':'../',folder=slug==='index'?root:path.join(root,slug);
   fs.mkdirSync(folder,{recursive:true});
-  fs.writeFileSync(path.join(folder,'index.html'),document({pre,title,description,active,kind,body}));
+  fs.writeFileSync(path.join(folder,'index.html'),document({pre,title,description,active,kind,body,phone:data.contacts.phones[0]}));
 }
 const pre='../';
 const showcase=['leaflets','brochures','round-stickers'].map(k=>productCard('./',bySlug.get(k))).join('');
-output('index','Листовки на ризографе','Онлайн-расчёт тиража листовок на ризографе в московской типографии «Фасткопи». Бумага, краски, отделка и черновик письма менеджеру.',home(globalThis.FastcopyRates,showcase),'index','home');
+output('index','Листовки на ризографе','Онлайн-расчёт тиража листовок на ризографе в московской типографии «Фасткопи». Бумага, краски, отделка и черновик письма менеджеру.',home(globalThis.FastcopyRates,showcase,presets),'index','home');
 
 for(const e of entries){
   const groupSlug=['technology','product'].includes(e.group)?'catalog':e.group==='service'?'services':'sitemap';
@@ -70,14 +79,14 @@ for(const e of entries){
   const body=intro(pre,trail,groups[e.group],e.title,e.summary)+`<div class="wrap article-layout"><div class="article-body">
    ${e.details.map(x=>`<section><h2>${esc(x.title)}</h2><p>${esc(x.text)}</p></section>`).join('')}
    <div class="page-actions">${actions}${more}</div>${original}</div>
-   <aside>${figure(pre,pickPhoto(e.slug))}${related(pre,[...(e.related||[]),groupSlug])}</aside></div>`;
+   <aside>${articleSamples(pre,e)}${related(pre,[...(e.related||[]),groupSlug],'Смотрите также')}</aside></div>`;
   output(e.slug,e.title,e.summary,body,e.group==='service'?'services':e.slug==='order'?'order':e.group==='product'||e.group==='technology'?'catalog':'');
 }
 const techLinks=`<nav class="tech-links" aria-label="Технологии печати">${allTech.map(e=>`<a href="../${e.slug}/">${esc(e.title)} ${arrow()}</a>`).join('')}</nav>`;
 function searchBox(label){return `<label class="filter-box">${icon('search')}<input id="filter" type="search" aria-label="${esc(label)}" placeholder="${esc(label)}"></label>`;}
 for(const [slug,group,title,sub] of [['catalog','product','Каталог изделий','Выберите изделие, чтобы посмотреть образцы, рассчитать тираж или подготовить запрос менеджеру.'],['services','service','Услуги','Копирование, переплёт и финишная отделка. В каждом разделе можно уточнить параметры своей работы.']]){
   const collection=entries.filter(e=>e.group===group);
-  const pictorial=new Set(slug==='catalog'?['leaflets','brochures','business-cards','cut-stickers','catalogues','magnets']:['lamination','spring-binding','binding']);
+  const pictorial=new Set(slug==='catalog'?['leaflets','brochures','business-cards','round-stickers','catalogues','magnets']:['lamination','spring-binding','binding']);
   const cardEntries=collection.filter(e=>pictorial.has(e.slug));
   const listEntries=collection.filter(e=>!pictorial.has(e.slug));
   let body=intro(pre,[[title]],'Полиграфия',title,sub)+`<div class="wrap listing">${slug==='catalog'?techLinks:''}${searchBox(slug==='catalog'?'Найти изделие':'Найти услугу')}
@@ -92,7 +101,7 @@ const contactBody=intro(pre,[['Контакты']],'Типография в Мо
  <dl class="contact-list"><div><dt>Адрес</dt><dd>${esc(contact.address)}</dd></div><div><dt>Почта</dt><dd><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></dd></div><div><dt>Телефоны</dt><dd>${contact.phones.map(x=>`<a href="tel:${x.replace(/[^\d+]/g,'')}">${esc(x)}</a>`).join('')}</dd></div><div><dt>Часы работы</dt><dd>${contact.hours.map(esc).join('<br>')}</dd></div></dl>
  <div class="page-actions">${btn('../request/','Подготовить запрос')}${btn('../delivery/','Доставка и оплата','light')}</div>
  ${related(pre,['order','catalog','index'])}</div><aside><iframe class="map-frame" title="Фасткопи на Яндекс Картах, Тайнинская улица, 12, корпус 2" src="${esc(contact.mapEmbed)}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
- <a class="map-link" href="${esc(contact.routeUrl)}">${icon('pin')} Построить маршрут ${arrow()}</a><a class="plain-link" href="${esc(contact.mapUrl)}">Карточка на Яндекс Картах ${arrow()}</a>${figure(pre,pickPhoto('contacts'))}</aside></div>`;
+ <a class="map-link" href="${esc(contact.routeUrl)}">${icon('pin')} Построить маршрут ${arrow()}</a><a class="plain-link" href="${esc(contact.mapUrl)}">Карточка на Яндекс Картах ${arrow()}</a>${figure(pre,photosFor('contacts'))}</aside></div>`;
 output('contacts','Контакты',contact.address+' · '+contact.email,contactBody,'contacts');
 
 const optEntries=entries.filter(e=>e.group!=='guide');

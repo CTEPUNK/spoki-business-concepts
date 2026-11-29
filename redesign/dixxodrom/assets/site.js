@@ -31,11 +31,11 @@
   document.addEventListener('focusin', (event) => {
     if (!menu.hidden && !event.target.closest('.head')) setMenu(false);
   });
-  matchMedia('(min-width: 881px)').addEventListener('change', (event) => {
+  matchMedia('(min-width: 1051px)').addEventListener('change', (event) => {
     if (event.matches) setMenu(false);
   });
 
-  const scenes = all('.motion-scene,.magnet');
+  const scenes = all('.motion-scene,.hero-copy,.magnet');
   for (const scene of scenes) {
     scene.addEventListener('pointermove', (event) => {
       if (reduced.matches || !pointer.matches || event.pointerType === 'touch') return;
@@ -55,7 +55,7 @@
       for (const key of ['--px', '--py', '--mx', '--my', '--light']) scene.style.removeProperty(key);
     });
   }
-  const stripes = all('.photo-bar,.finish-check,.track-figure');
+  const stripes = all('.hero-kart');
   let queued = false;
   function paintScroll() {
     queued = false;
@@ -64,8 +64,7 @@
       const box = stripe.getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight) continue;
       const progress = Math.max(0, Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)));
-      stripe.style.setProperty('--travel', (14 * progress).toFixed(1) + 'px');
-      stripe.style.setProperty('--sweep', (0.33 + 0.67 * progress).toFixed(3));
+      stripe.style.setProperty('--travel', (70 * progress).toFixed(1) + 'px');
     }
   }
   function onScroll() {
@@ -122,12 +121,7 @@
         title: 'Уточните вариант в прокате',
         note: 'Разовый заезд за рулём доступен при росте от 110 см. Для ребёнка младше 7 лет можно проверить двухместный карт со взрослым.',
       };
-    if (!pair && measure === 140)
-      return {
-        title: 'При росте 140 см — звонок в прокат',
-        note: 'В одном прайсе клуб допускает к карту 9 л. с. при росте выше 140 см, в другом — от 140 см. Прокат подтвердит подходящий карт и его цену.',
-      };
-    const kart = pair ? prices.pair : measure < 140 ? prices.junior : prices.full;
+    const kart = pair ? prices.pair : measure <= 140 ? prices.junior : prices.full;
     let price = kart[day];
     let note = '';
     if (date) {
@@ -196,10 +190,7 @@
     const dialLabel = make('span', undefined, 'dial-label');
     dialLabel.append(make('span', 'Позвонить в прокат'), make('strong', phoneLabel));
     dial.prepend(dialLabel);
-    links.append(
-      dial,
-      linked('Контакты и маршрут', 'contacts.html?' + params + '#rental', 'text-link'),
-    );
+    links.append(dial, linked('Контакты и маршрут', 'contacts.html?' + params + '#rental', 'text-link'));
     frag.append(links);
     root.replaceChildren(frag);
   }
@@ -264,7 +255,6 @@
     );
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      promo.open = true;
       if (form.reportValidity()) updateResult(true);
     });
     const saved = new URLSearchParams(location.search);
@@ -296,70 +286,5 @@
         linked('Изменить подбор', 'index.html?' + params + '#picker', 'text-link'),
       );
     }
-  }
-
-  const board = one('#game');
-  if (board) {
-    const button = one('#game-button');
-    const read = one('#game-read');
-    const lamps = all('.lamps i', board);
-    const icon = one('.arrow', button);
-    const pending = new Set();
-    let startedAt = 0;
-    function clear() {
-      pending.forEach(clearTimeout);
-      pending.clear();
-    }
-    function later(fn, ms) {
-      const id = setTimeout(() => {
-        pending.delete(id);
-        fn();
-      }, ms);
-      pending.add(id);
-    }
-    function state(name, label, action) {
-      board.dataset.state = name;
-      read.textContent = label;
-      button.replaceChildren(document.createTextNode(action + ' '), icon);
-    }
-    function reset() {
-      clear();
-      lamps.forEach((lamp) => lamp.classList.remove('hot'));
-      state('idle', 'Готовы к старту?', 'Начать заезд');
-    }
-    function arm() {
-      clear();
-      lamps.forEach((lamp) => lamp.classList.remove('hot'));
-      state('wait', 'Ждите сигнала…', 'Газ');
-      lamps[0].classList.add('hot');
-      for (let i = 1; i < lamps.length; i++) later(() => lamps[i].classList.add('hot'), i * 330);
-      later(
-        () => {
-          state('go', 'Старт!', 'Газ');
-          startedAt = performance.now();
-        },
-        1560 + Math.random() * 1650,
-      );
-    }
-    button.addEventListener('keydown', (event) => {
-      if (event.repeat && ['Enter', ' '].includes(event.key)) event.preventDefault();
-    });
-    button.addEventListener('click', () => {
-      const phase = board.dataset.state;
-      if (phase === 'wait') {
-        clear();
-        state('false', 'Фальстарт', 'Новый заезд');
-      } else if (phase === 'go') {
-        const elapsed = Math.max(1, Math.round(performance.now() - startedAt));
-        state('done', elapsed.toLocaleString('ru-RU') + ' мс', 'Новый заезд');
-      } else arm();
-    });
-    board.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') reset();
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && ['wait', 'go'].includes(board.dataset.state)) reset();
-    });
-    addEventListener('pagehide', reset);
   }
 })();

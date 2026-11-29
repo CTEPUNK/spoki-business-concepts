@@ -1,0 +1,351 @@
+.track-section {
+  background: #202323;
+  color: #fcf5e8;
+  padding-top: clamp(44px, 5.2vw, 86px);
+}
+.track-section .section-head .flag {
+  color: #ff6d5d;
+}
+.race-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(290px, 1fr);
+  align-items: stretch;
+}
+.circuit-game {
+  min-width: 0;
+  scroll-margin-top: 6px;
+  background: #292d2d;
+}
+.race-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  background: #b63226;
+  outline-offset: -5px;
+  isolation: isolate;
+}
+.circuit-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+.race-stage:focus:not(:focus-visible) {
+  outline: none;
+}
+.circuit-game[data-phase='grid'] .race-kart:first-child use,
+.circuit-game[data-phase='countdown'] .race-kart:first-child use,
+.circuit-game[data-phase='racing'] .race-kart:first-child use {
+  stroke: #fff;
+}
+.pilot-marker {
+  display: none;
+  fill: #fff2cc;
+  stroke: #202525;
+  stroke-width: 3;
+}
+.circuit-game:is([data-phase='grid'], [data-phase='countdown'], [data-phase='racing']) .pilot-marker {
+  display: block;
+}
+#race-motion {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ebc9ad;
+  border-radius: 50%;
+  background: #552923d9;
+  color: white;
+}
+#race-motion svg {
+  width: 18px;
+  height: 18px;
+}
+#race-motion .play-icon,
+#race-motion[aria-pressed='true'] .pause-icon {
+  display: none;
+}
+#race-motion[aria-pressed='true'] .play-icon {
+  display: block;
+}
+.track-notes {
+  padding: clamp(24px, 3.5vw, 65px) max(var(--gutter), calc((100vw - 1440px) / 2)) 36px clamp(24px, 3vw, 52px);
+  background: #202323;
+  align-self: center;
+}
+.track-numbers {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 12px;
+  margin: 0 0 clamp(23px, 3.1vw, 50px);
+  padding: 0 0 20px;
+  border-bottom: 1px solid #595b55;
+}
+.track-numbers div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 6px;
+}
+.track-numbers dd {
+  margin: 0;
+  white-space: nowrap;
+  font: 800 clamp(2.2rem, 3.9vw, 4.1rem) / 0.95 var(--title);
+  letter-spacing: -0.05em;
+}
+.track-numbers small {
+  font-size: 0.5em;
+}
+.track-numbers dt {
+  font-size: 0.9rem;
+  color: #d4d4c8;
+}
+.track-notes h3 {
+  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  margin: 24px 0 8px;
+}
+.track-notes p {
+  color: #e2ded1;
+  max-width: 51ch;
+  font-size: clamp(1rem, 1.15vw, 1.14rem);
+  line-height: 1.55;
+}
+.race-console {
+  background: #292d2d;
+  color: #fbf6e9;
+  padding: clamp(16px, 2vw, 30px) clamp(18px, 3vw, 48px);
+}
+.race-controls-top,
+.race-live {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#race-status {
+  font: 750 clamp(1.4rem, 2.5vw, 2.15rem) / 1 var(--title);
+  letter-spacing: -0.025em;
+}
+#race-instructions {
+  margin: 7px 0 0;
+  font-size: 0.9rem;
+  color: #e0dfd2;
+  max-width: 48ch;
+}
+.touch-hint {
+  display: none;
+}
+.race-start {
+  background: #fff0d6;
+  color: #272525;
+  white-space: nowrap;
+}
+.race-start:hover {
+  background: white;
+}
+.race-live {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #60635b;
+}
+#race-hud {
+  font: 700 clamp(0.8rem, 1.5vw, 1rem) / 1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #fff0ce;
+}
+.race-retire,
+#race-replay {
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 6px 1px;
+  color: #eee8da;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  font: 600 0.9rem var(--body);
+}
+.drive-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+#steer-wheel,
+#race-pedal {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  min-width: 60px;
+  min-height: 55px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#steer-wheel {
+  width: 70px;
+  height: 70px;
+  padding: 1px;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+#steer-wheel svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 0.08s ease-out;
+}
+#race-pedal {
+  grid-template-columns: auto auto;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 6px;
+  background: #3c4542;
+  color: #fff3db;
+  border: 2px solid #bbc1ae;
+  font-weight: 750;
+}
+#race-pedal svg {
+  height: 34px;
+  width: 27px;
+}
+#race-pedal[aria-pressed='true'] {
+  background: #fb5b48;
+  color: #261c18;
+  border-color: #ffc7a9;
+  transform: translateY(1px);
+}
+.drive-hint {
+  font-size: 0.85rem;
+  color: #e9e3d1;
+  text-align: center;
+}
+#race-result h3 {
+  font-size: clamp(1.9rem, 3.3vw, 3.4rem);
+  margin-bottom: 6px;
+}
+#race-result p {
+  margin: 5px 0;
+  max-width: 58ch;
+}
+#race-result .race-recap {
+  font: 700 0.97rem/1.4 var(--mono);
+  color: #ffb6a5;
+}
+#race-result .actions {
+  margin-top: 14px;
+}
+#race-result .primary {
+  background: #bf2b21;
+  color: white;
+}
+.circuit-game:is([data-phase='grid'], [data-phase='countdown'], [data-phase='racing']) .circuit-svg {
+  max-height: clamp(155px, calc(100svh - var(--hh) - 242px), 680px);
+}
+@media (max-width: 880px) {
+  .race-layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(215px, 1fr);
+  }
+  .track-notes {
+    padding: 22px var(--gutter) 26px 20px;
+  }
+  .race-controls-top {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 680px) {
+  .race-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .track-notes {
+    padding: 30px var(--gutter);
+  }
+  .track-numbers {
+    margin-bottom: 16px;
+    max-width: 400px;
+  }
+  .track-notes h3 {
+    margin: 18px 0 5px;
+  }
+  .race-console {
+    padding: 16px var(--gutter);
+  }
+  .race-controls-top {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  #race-motion {
+    top: 4px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+  }
+  .drive-controls {
+    padding: 3px 5px;
+  }
+  #race-instructions {
+    font-size: 0.875rem;
+  }
+  .track-numbers dd {
+    font-size: 2.75rem;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .key-hint,
+  .mouse-hint {
+    display: none;
+  }
+  .touch-hint {
+    display: inline;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .circuit-game:is([data-phase='grid'], [data-phase='countdown'], [data-phase='racing']) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(180px, 0.8fr);
+    grid-column: 1/-1;
+  }
+  .circuit-game:is([data-phase='grid'], [data-phase='countdown'], [data-phase='racing']) .circuit-svg {
+    height: calc(100svh - var(--hh) - 14px);
+    max-height: 390px;
+  }
+  .circuit-game:is([data-phase='grid'], [data-phase='countdown'], [data-phase='racing']) .race-console {
+    padding: 12px;
+    align-self: center;
+  }
+  .race-live {
+    margin-top: 4px;
+    padding-top: 2px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  #steer-wheel {
+    width: 53px;
+    height: 53px;
+    min-width: 50px;
+    min-height: 50px;
+  }
+}
+
+.circuit-game[data-touch='true'] .key-hint {
+  display: none;
+}
+.circuit-game[data-touch='true'] .touch-hint {
+  display: inline;
+}
+
+@media (max-width: 680px) {
+  .race-kart use {
+    transform: scale(1.45);
+    transform-origin: 0 0;
+  }
+  .pilot-marker {
+    transform: scale(1.44);
+    transform-origin: 0 0;
+  }
+}

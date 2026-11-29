@@ -19,11 +19,41 @@
   function currentStatus(row) {
     if (row.status === "ended") return "ended";
     const start = Date.parse(row.date+"T"+row.time+":00+03:00");
-    if (Date.now() >= start + row.minutes*60000) return "ended";
+    const end=row.minutes ? start + row.minutes*60000 : Date.parse(row.date+"T23:59:59+03:00")+1000;
+    if (Date.now() >= end) return "ended";
     if (Date.now() >= start) return "started";
     return row.status;
   }
   const data = $("#program-data") ? JSON.parse($("#program-data").textContent) : null;
+  const clocks = new Set();
+  const onClock = new EventTarget();
+  function clockRefresh(fn) { onClock.addEventListener("tick", fn); }
+  const moscowStart = (day,time) => Date.parse(day+"T"+time+":00+03:00");
+  for (const row of data?.sessions || []) {
+    const from=moscowStart(row.date,row.time);
+    clocks.add(from); clocks.add(row.minutes?from+row.minutes*60000:moscowStart(row.date,"23:59")+60000);
+  }
+  const tiles=$$("[data-times]");
+  for (const el of tiles) for (const stamp of el.dataset.times.split(" ").filter(Boolean)) clocks.add(Date.parse(stamp+":00+03:00"));
+  const compare=$("[data-compare-dates]");
+  const comparisonDays=compare ? JSON.parse(compare.dataset.compareDates) : [];
+  for (const day of comparisonDays) for (const slot of day.slots) clocks.add(moscowStart(day.date,slot.time));
+  function refreshCatalogues() {
+    for (const el of tiles) {
+      const stamp=el.dataset.times.split(" ").find(t=>Date.parse(t+":00+03:00")>Date.now());
+      const when=stamp ? shortDate(stamp.slice(0,10))+" · "+stamp.slice(11) : el.dataset.duration;
+      el.textContent=[when,el.dataset.age].filter(Boolean).join(" · ");
+    }
+    if (!compare) return;
+    const next=comparisonDays.find(d=>d.slots.every(s=>moscowStart(d.date,s.time)>Date.now()));
+    $("th",compare).textContent=next?shortDate(next.date)+" в кассе":"Расписание";
+    $$("td a",compare).forEach((a,i)=>{
+      a.href=next?next.slots[i].url:relative("programmy/"+(i?"apartment":"tram")+".html");
+      $(".link-label",a).textContent=next?next.slots[i].time+" · "+next.slots[i].price:"Посмотреть даты";
+    });
+  }
+  clockRefresh(refreshCatalogues);
+  refreshCatalogues();
   const knownTypes = ["all","play","tour"];
   const knownBoards = ["index.html","afisha.html"];
   function boardHref(state, anchor="vybor") {
@@ -108,7 +138,7 @@
       e.preventDefault();
       if (!pop.hidden) {closeDates(true);return;}
       toggle.setAttribute("aria-expanded","true");pop.hidden=false;
-      ($('[aria-current="date"]',pop)||$("a",pop)).focus({preventScroll:true});
+      ($('[aria-current="date"][data-date]:not([data-date=""])',pop)||$('[data-date]:not([data-date=""]):not(.past-date)',pop)||$("a",pop)).focus({preventScroll:true});
     });
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){e.preventDefault();closeDates(true);}});
     document.addEventListener("pointerdown",e=>{if(!pop.hidden&&!e.target.closest(".date-control")) closeDates();});
@@ -120,7 +150,7 @@
     function showFeature(row) {
       const p=ids.get(row.programId), status=currentStatus(row);
       const field=n=>$('[data-field="'+n+'"]',feature);
-      field("type").textContent=p.type==="play"?"Спектакль":p.type==="tour"?"Экскурсия":"Литературный салон";
+      field("type").textContent=p.genre;
       field("date").textContent=shortDate(row.date); field("date").dateTime=row.date;
       field("time").textContent=row.time; field("time").dateTime=row.date+"T"+row.time+":00+03:00";
       for (const k of ["title","venue","age","duration"]) field(k).textContent=p[k];
@@ -129,6 +159,7 @@
       field("price").hidden=status!=="sale"&&!row.free;
       const art=field("art"), img=field("image");
       if (img.getAttribute("src")!==p.media) img.setAttribute("src",p.media);
+      $(".hero-photo",art).href=img.src;
       img.alt=p.alt;
       img.width=p.width; img.height=p.height;
       art.classList.toggle("photo",p.role!=="poster");
@@ -154,6 +185,7 @@
         a.href=boardHref({...state,type:a.dataset.filter},"");
       }
       for (const a of $$("[data-date]",pop)) {
+        a.classList.toggle("past-date",a.dataset.date!==""&&Date.now()>=moscowStart(a.dataset.date,"23:59")+60000);
         if (a.dataset.date===state.date) a.setAttribute("aria-current","date"); else a.removeAttribute("aria-current");
         a.href=boardHref({...state,date:a.dataset.date,archive:false},"");
       }
@@ -162,12 +194,9 @@
         if (state.date) return row.date===state.date;
         return (currentStatus(row)==="ended")===state.archive;
       });
-      const future=matching.filter(r=>currentStatus(r)==="sale");
+      const future=matching.filter(r=>currentStatus(r)==="sale"||currentStatus(r)==="free");
       featured=future[0]||matching[0];
       const seasonEnded=!state.date&&!state.archive&&sessions.every(r=>currentStatus(r)==="ended");
-      if(!featured&&seasonEnded){
-        featured=sessions.filter(r=>state.type==="all"||ids.get(r.programId).type===state.type).at(-1);
-      }
       if (featured) showFeature(featured); else feature.hidden=true;
       empty.hidden=matching.length>0;
       $("h2",empty).textContent=seasonEnded?"Новые даты у организатора":"Сеансов в подборке нет";
@@ -195,45 +224,68 @@
     const start=()=>{state=readQuery();visibleLimit=view==="home"?6:Infinity;refresh();};
     window.addEventListener("popstate",start);
     window.addEventListener("pageshow",start);
-    document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
+    clockRefresh(refresh);
     start();
   }
   if (view==="program" && data) {
     const {sessions,program}=data;
-    const q=new URLSearchParams(location.search);
     let current;
+    const controls=$$(".detail-slot");
+    const past=document.createElement("details"), pastTitle=document.createElement("summary");
+    past.className="past-shows"; past.append(pastTitle);
+    $(".detail-list")?.after(past);
+    function updateSlots() {
+      let n=0;
+      controls.forEach((el,i)=>{
+        const row=sessions[i], status=currentStatus(row), action=$(".slot-action",el);
+        if(status!=="sale" && action) {action.textContent=label[status];action.removeAttribute("href");}
+        if(status==="ended") {n++;if(el.parentElement!==past)past.append(el);}
+      });
+      past.hidden=n===0; pastTitle.textContent="Прошедшие сеансы ("+n+")";
+    }
     function activate(row, push) {
       current=row;
       const ctx=boardFromParams();
       store.write("session",{id:program.id,date:row.date,time:row.time,board:ctx});setResumeLinks();
       if(push) history.pushState(null,"",addContext(detailPath(program.id,row.date,row.time),ctx));
-      $$(".detail-slot").forEach((el,i)=>{
+      controls.forEach((el,i)=>{
         const active=sessions[i]===row;el.classList.toggle("selected",active);
         $(".choose-slot",el).setAttribute("aria-pressed",String(active));
       });
       const box=$("#chosen"), status=currentStatus(row);
+      $(".eyebrow",box).textContent=status==="ended"?"Прошедший сеанс":status==="started"?"Сеанс начался":"Выбранный сеанс";
       box.hidden=false;
       $("#chosen-date").textContent=shortDate(row.date)+" · "+row.time;
-      $("#chosen-price").textContent=status==="sale"?row.price:[row.free?"Вход свободный":"",label[status]].filter(Boolean).join(" · ");
+      $("#chosen-price").textContent=status==="sale"||status==="scheduled"?row.price:[row.free?"Вход свободный":"",label[status]].filter(Boolean).join(" · ");
+      const note=$("#chosen-note");
+      note.textContent=[row.sessionTitle,row.conditions].filter(Boolean).join(" · ");
+      note.hidden=!note.textContent;
       const buy=$("#chosen-buy"); buy.hidden=status!=="sale"||!row.url;
       if (!buy.hidden) buy.href=row.url;else buy.removeAttribute("href");
       $("#chosen-source").href=row.statusSource||row.source;
     }
     function fromUrl() {
       const q=new URLSearchParams(location.search);
-      const row=sessions.find(r=>r.date===q.get("date")&&r.time===q.get("time"))||sessions.find(r=>currentStatus(r)==="sale")||sessions[0];
+      const explicit=sessions.find(r=>r.date===q.get("date")&&r.time===q.get("time"));
+      const row=explicit||sessions.find(r=>currentStatus(r)==="sale"||currentStatus(r)==="free")||sessions.find(r=>currentStatus(r)!=="ended")||sessions.at(-1);
+      if(explicit&&currentStatus(explicit)==="ended")past.open=true;
       if(row) activate(row,false);
     }
-    $$(".detail-slot").forEach((el,i)=>{
+    controls.forEach((el,i)=>{
       const row=sessions[i];
       $(".choose-slot",el).addEventListener("click",()=>activate(row,true));
-      const action=$(".slot-action",el), status=currentStatus(row);
-      if (status!=="sale" && action) {action.textContent=label[status];action.removeAttribute("href");}
-      if(action) action.addEventListener("click",()=>activate(row,current!==row&&status==="sale"));
+      const action=$(".slot-action",el);
+      if(action) action.addEventListener("click",()=>activate(row,current!==row&&currentStatus(row)==="sale"));
     });
-    window.addEventListener("popstate",fromUrl);fromUrl();
+    updateSlots();window.addEventListener("popstate",fromUrl);fromUrl();
+    clockRefresh(()=>{updateSlots();if(current)activate(current,false);});
     const open=$("#open-ticket");
-    if(open && Date.now()>Date.parse(open.dataset.through+"T23:59:59+03:00")) {open.removeAttribute("href");open.textContent="Срок билета истёк";}
+    if(open) {
+      const end=moscowStart(open.dataset.through,"23:59")+60000;
+      clocks.add(end);
+      const expire=()=>{if(Date.now()>=end){open.removeAttribute("href");open.textContent="Срок билета истёк";}};
+      expire();clockRefresh(expire);
+    }
   }
   const search=$("#dir-search");
   if(search) {
@@ -297,7 +349,7 @@
       if(el.classList.contains("magnet")){
         el.style.setProperty("--mx",(x*7)+"px");el.style.setProperty("--my",(y*6)+"px");
       }else{
-        el.style.setProperty("--art-x",(x*6)+"px");el.style.setProperty("--art-y",(y*5)+"px");el.style.setProperty("--illum",String(.62+(x+.5)*.38));
+        el.style.setProperty("--art-x",(x*20)+"px");el.style.setProperty("--art-y",(y*10)+"px");el.style.setProperty("--illum",String(.62+(x+.5)*.38));
       }
     });
     el.addEventListener("pointerleave",()=>{for(const p of ["--mx","--my","--art-x","--art-y","--illum"])el.style.removeProperty(p);});
@@ -306,9 +358,10 @@
   function light(){
     frame=0;
     for(const scene of scenes){
-      if(motion.matches){scene.style.removeProperty("--illum");continue;}
+      if(motion.matches){for(const key of ["--illum","--ride-x","--art-x","--art-y"])scene.style.removeProperty(key);continue;}
       const r=scene.getBoundingClientRect(), progress=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));
       scene.style.setProperty("--illum",(.5+.5*progress).toFixed(2));
+      scene.style.setProperty("--ride-x",((progress-.6)*Math.min(170,r.width*.28)).toFixed(2)+"px");
     }
   }
   if(scenes.length){
@@ -318,5 +371,13 @@
     const sizeObserver=new ResizeObserver(schedule);scenes.forEach(scene=>sizeObserver.observe(scene));
     motion.addEventListener("change",light);
   }
+  let nextTick;
+  function tick() {
+    clearTimeout(nextTick);
+    onClock.dispatchEvent(new Event("tick"));
+    const next=Math.min(...[...clocks].filter(t=>t>Date.now()));
+    if(Number.isFinite(next))nextTick=setTimeout(tick,Math.min(2147483647,Math.max(30,next-Date.now()+10)));
+  }
+  if(clocks.size){window.addEventListener("pageshow",tick);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});tick();}
   setResumeLinks();
 })();

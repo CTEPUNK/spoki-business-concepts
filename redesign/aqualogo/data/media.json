@@ -121,7 +121,7 @@
       "water": "marine",
       "photo": "zebrasoma.webp",
       "width": 1000,
-      "height": 1000,
+      "height": 858,
       "alt": "Зебрасома с высокими полосатыми плавниками в профиль вправо на голубом фоне.",
       "trait": "Спинной и анальный плавники раскрываются как два паруса. Вместе с телом они образуют высокий, почти круглый профиль с выступающим рылом.",
       "priceSource": "https://www.aqualogo.ru/price_super_sea_fish#H8c40",
@@ -131,7 +131,7 @@
       "credit": "Аква Лого / Aqua-Shop",
       "license": null,
       "licenseUrl": null,
-      "processing": "Масштабирование и WebP, полный кадр."
+      "processing": "Удалены белые поля по 71 пикселю сверху и снизу. Преобразование в WebP."
     },
     {
       "id": "hepatus",

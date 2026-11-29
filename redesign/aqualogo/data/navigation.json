@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-26",
+  "checked": "2026-11-29",
   "groups": [
     {
       "id": "catalogue",
@@ -19,6 +19,58 @@
             {
               "title": "Прайсы супермаркета",
               "url": "https://www.aqualogo.ru/super_price"
+            },
+            {
+              "title": "Аквариумы и тумбы",
+              "url": "https://www.aqua-shop.ru/akvariumy_i_tumbyu/"
+            },
+            {
+              "title": "Корма",
+              "url": "https://www.aqua-shop.ru/fresh/kormlenie/"
+            },
+            {
+              "title": "Всё для пресноводного аквариума",
+              "url": "https://www.aqua-shop.ru/fresh/"
+            },
+            {
+              "title": "Морская аквариумистика",
+              "url": "https://www.aqua-shop.ru/sea/morskaya_akvariumistika/"
+            },
+            {
+              "title": "Пресноводные рыбы",
+              "url": "https://www.aqua-shop.ru/live/presnye_rybki/"
+            },
+            {
+              "title": "Пресноводные растения",
+              "url": "https://www.aqua-shop.ru/live/presnye_rasteniya/"
+            },
+            {
+              "title": "Пресноводные беспозвоночные",
+              "url": "https://www.aqua-shop.ru/live/presnye_bespozvonochnyue/"
+            },
+            {
+              "title": "Декорации",
+              "url": "https://www.aqua-shop.ru/fresh/dekoratsii/"
+            },
+            {
+              "title": "Инвентарь",
+              "url": "https://www.aqua-shop.ru/fresh/inventar/"
+            },
+            {
+              "title": "Террариумистика",
+              "url": "https://www.aqua-shop.ru/terra/terrariumistika/"
+            },
+            {
+              "title": "Товары для птиц",
+              "url": "https://www.aqua-shop.ru/pticy_i_vse_dlya_ptic/"
+            },
+            {
+              "title": "Морские рыбы",
+              "url": "https://www.aqua-shop.ru/live/morskie_ryby/"
+            },
+            {
+              "title": "Морские беспозвоночные",
+              "url": "https://www.aqua-shop.ru/live/morskie_bespozvonoshhnyue/"
             }
           ],
           "dest": "info/catalog.html"
@@ -117,8 +169,8 @@
               "url": "https://www.aqua-shop.ru/fresh/filtratsiya/vnutrennie_filtry/prod_tet-337336"
             },
             {
-              "title": "Пипетка-сифон для аквариума Barbus 46 см",
-              "url": "https://www.aqua-shop.ru/fresh/inventar/sifony/prod_accessory_211"
+              "title": "Растение Barbus, светящееся в темноте, 10 см",
+              "url": "https://www.aqua-shop.ru/fresh/dekoratsii/plastikovyue_rasteniya/prod_plant_057_10"
             }
           ],
           "dest": "info/new-products.html"
@@ -191,6 +243,10 @@
             {
               "title": "Линейка удобрений WaterSci",
               "url": "https://rutube.ru/video/29f82dfd7efe4f3ea12aeb8f988a591c"
+            },
+            {
+              "title": "Оксидаторы",
+              "url": "https://rutube.ru/video/3daf36ed67826e4b6e658badf53bd156/"
             }
           ],
           "dest": "info/videos.html"
@@ -625,6 +681,10 @@
       "title": "Все контакты",
       "url": "https://www.aqualogo.ru/contacts",
       "summary": "Контакты отдельных подразделений, включая салон и сервисную службу."
+    },
+    {
+      "title": "Политика обработки данных «Аква Лого»",
+      "url": "https://www.aqualogo.ru/obrabotka_personalnyh_dannyh"
     }
   ],
   "networkServices": [

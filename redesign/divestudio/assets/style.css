@@ -2145,6 +2145,7 @@ p, li, dd, dt, figcaption, small, label, .rate-line, .source-note { text-wrap: p
   vertical-align: baseline;
 }
 .word-label { min-inline-size: 0; max-inline-size: 100%; }
+a[href^='tel:'], a[href^='tel:'] :is(.word-label, .word-pair) { white-space: nowrap; }
 :is(h1, h2, h3, h4) { min-inline-size: 0; overflow-wrap: anywhere; }
 @media (hover: hover) and (pointer: fine) {
   :root {

@@ -5,6 +5,9 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const menu = one('#menu'), opener = one('.menu-toggle'), viewer = one('#viewer');
+  const setText = (element, value) => {
+    if (element && element.textContent !== value) element.textContent = value;
+  };
   const show = (dialog, trigger) => {
     dialog._returnTo = trigger;
     dialog.showModal();
@@ -26,13 +29,39 @@
     });
   }
   menu.addEventListener('click', evt => { if(evt.target.closest('a')) menu.close(); });
-  for (const button of many('[data-photo]')) {
-    button.addEventListener('click', () => {
-      const image = one('#full-photo'), alt=one('img',button).alt;
-      image.src=button.dataset.photo; image.alt=alt;
-      one('#viewer-label').textContent=alt; show(viewer,button);
-    });
+  let pictures = [];
+  let currentFrame = 0;
+  function showFrame(index) {
+    currentFrame = index;
+    const button = pictures[index], full = one('#full-photo');
+    full.alt = one('img',button).alt;
+    full.src = button.dataset.photo;
+    setText(one('#viewer-label'), full.alt);
+    const navigation = one('.viewer-nav');
+    navigation.hidden = pictures.length < 2;
+    setText(one('[data-page-number]',navigation), (index + 1) + ' / ' + pictures.length);
+    one('[data-prev]',navigation).disabled = index === 0;
+    one('[data-next]',navigation).disabled = index === pictures.length - 1;
   }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-photo]');
+    if (!button) return;
+    const scope = button.closest('[data-gallery]');
+    pictures = scope ? many('[data-photo]',scope) : [button];
+    showFrame(pictures.indexOf(button));
+    show(viewer,button);
+  });
+  const turnPage = direction => {
+    const next = currentFrame + direction;
+    if (next >= 0 && next < pictures.length) showFrame(next);
+  };
+  one('[data-prev]',viewer).addEventListener('click', () => turnPage(-1));
+  one('[data-next]',viewer).addEventListener('click', () => turnPage(1));
+  viewer.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    turnPage(event.key === 'ArrowRight' ? 1 : -1);
+  });
   // Only decorations move. The header link and all image targets retain their geometry.
   const contact = one('.contact-hit');
   contact.addEventListener('pointermove', ev => {
@@ -51,28 +80,33 @@
     });
     block.addEventListener('pointerleave',()=>{block.style.removeProperty('--px');block.style.removeProperty('--py');});
   }
-  const hero=one('.hero');
-  if(hero){
-    let queued=false;
-    const scrollArt=()=>{queued=false;hero.style.setProperty('--travel',motion.matches?'0px':Math.round(Math.min(1,window.scrollY/Math.max(1,hero.offsetHeight))*22)+'px');};
-    window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(scrollArt);}},{passive:true});
-    scrollArt();
-  }
   function phase(el, now = Date.now()){
+    if (el.hasAttribute('data-unlisted')) return 'unlisted';
     return now >= Date.parse(el.dataset.end) ? 'past' : now >= Date.parse(el.dataset.start) ? 'live' : 'future';
   }
   function updatePhase(el,now) {
     const p=phase(el,now), badge=one('[data-state]',el);
-    if(badge){badge.textContent=p==='past'?'Завершено':p==='live'?'Уже идёт':'';badge.hidden=p==='future';}
+    if(badge){
+      setText(badge, {past:'Завершено',live:'Уже идёт',unlisted:'Вне расписания',future:''}[p]);
+      badge.hidden=p==='future';
+    }
     el.dataset.phase=p;
     return p;
   }
   const listing=one('[data-list]');
   const urlState=()=>new URL(location.href);
+  const profileLessons=many('[data-master-lesson]');
+  if(profileLessons.length){
+    const refresh=()=>profileLessons.forEach(el=>updatePhase(el,Date.now()));
+    refresh();
+    window.addEventListener('pageshow',refresh);
+    setInterval(()=>{if(!document.hidden)refresh();},60000);
+  }
   if(listing){
     const day=one('[name=date]',listing), technique=one('[name=tech]',listing), cards=many('.lesson',listing);
     const container=one('.lessons',listing), reset=one('.reset-filters',listing), status=one('.filter-status',listing);
     const home=listing.dataset.list==='home', all=one('[data-all]',listing);
+    const archiveLink=one('[data-archive]',listing);
     const nextMeeting=(el,now)=>{
       const hours=el.dataset.start.slice(11,16),end=el.dataset.end.slice(11,16);
       for(const d of el.dataset.days.split(',')){
@@ -89,25 +123,36 @@
       const params=new URLSearchParams();
       if(day.value)params.set('date',day.value);
       if(technique.value)params.set('tech',technique.value);
-      const filter=params.toString(), now=Date.now();
-      const matches=cards.filter(el=>(!day.value || el.dataset.days.split(',').includes(day.value)) && (!technique.value || el.dataset.tech.split(' ').includes(technique.value)));
-      for(const el of cards)updatePhase(el,now);
+      const archive=urlState().searchParams.get('archive')==='1', now=Date.now();
+      if(archive)params.set('archive','1');
+      const filter=params.toString();
+      const available=cards.filter(el=>['future','live'].includes(updatePhase(el,now)));
+      const showArchive=archive || (!available.length && !day.value);
+      const inScope=day.value ? cards : showArchive ? cards.filter(el=>!available.includes(el)) : available;
+      const matches=inScope.filter(el=>(!day.value || el.dataset.days.split(',').includes(day.value)) && (!technique.value || el.dataset.tech.split(' ').includes(technique.value)));
       matches.sort((a,b)=>{
         const aa=nextMeeting(a,now),bb=nextMeeting(b,now);
         return aa===bb?(aa===Infinity?Date.parse(b.dataset.end)-Date.parse(a.dataset.end):Date.parse(a.dataset.start)-Date.parse(b.dataset.start)):aa-bb;
       });
-      const future=matches.filter(c=>phase(c,now)!=='past');
-      const eligible=(home && !filter && future.length)?future:matches;
-      const visible=home&&!filter?eligible.slice(0,3):eligible;
-      if(home)one('h2',listing).textContent=filter?'Занятия по выбору':future.length?'Ближайшие занятия':'Архив занятий';
-      for(const el of cards){el.hidden=!visible.includes(el);}
+      const visible=home&&!filter?matches.slice(0,3):matches;
+      setText(one('h2',listing), day.value||technique.value?'Занятия по выбору':showArchive?'Архив занятий':home?'Ближайшие занятия':'Выбор занятия');
+      for(const el of cards){
+        el.hidden=!visible.includes(el);
+        const closed=['past','unlisted'].includes(el.dataset.phase);
+        setText(one('.card-go .action-label',el), closed?'Посмотреть программу':'Программа и запись');
+      }
+      let position=0;
       for(const el of visible){
-        container.appendChild(el);
+        if(container.children[position]!==el)container.insertBefore(el,container.children[position]||null);
+        position++;
         for(const a of many('[data-course]',el)){const h=new URL(a.href);h.search=filter;a.href=h;}
       }
-      reset.hidden=!filter;one('[data-empty]',listing).hidden=!!visible.length;
-      status.textContent=filter?'Найдено занятий: '+matches.length:'';
+      reset.hidden=!day.value&&!technique.value;one('[data-empty]',listing).hidden=!!visible.length;
+      setText(status, day.value||technique.value?'Найдено занятий: '+matches.length:'');
       if(all)all.href='schedule.html'+(filter?'?'+filter:'')+'#schedule';
+      archiveLink.href=showArchive?'schedule.html#schedule':'schedule.html?archive=1#schedule';
+      archiveLink.hidden=!available.length;
+      setText(one('.action-label',archiveLink),showArchive?'К предстоящим занятиям':'Архив занятий');
     }
     const fromURL=()=>{
       const q=urlState().searchParams;
@@ -115,7 +160,13 @@
       apply(false);
     };
     for(const el of [day,technique])el.addEventListener('change',()=>apply(true));
-    for(const btn of [reset,one('[data-clear]',listing)])btn.addEventListener('click',()=>{day.value='';technique.value='';apply(true);day.focus();});
+    for(const btn of [reset,one('[data-clear]',listing)])btn.addEventListener('click',()=>{
+      day.value='';technique.value='';
+      if(btn.hasAttribute('data-clear')){
+        const address=urlState();address.searchParams.delete('archive');history.replaceState(null,'',address);
+      }
+      apply(true);day.focus();
+    });
     window.addEventListener('popstate',fromURL); window.addEventListener('pageshow',fromURL);
     setInterval(()=>{if(!document.hidden)apply(false);},60000);
     fromURL();
@@ -123,27 +174,37 @@
   const detail=one('[data-detail]'), booking=one('[data-booking]');
   if(detail&&booking){
     const back=one('[data-return]'),filter=new URLSearchParams();
-    for(const key of ['date','tech']){const value=urlState().searchParams.get(key);if(value)filter.set(key,value);}
+    for(const key of ['date','tech','archive']){const value=urlState().searchParams.get(key);if(value)filter.set(key,value);}
     const returnUrl='schedule.html'+(filter.size?'?'+filter:'')+'#schedule';back.href=returnUrl;
     const crumb=one('.crumb a[href="schedule.html"]');if(crumb)crumb.href=returnUrl;
     const setStatus=()=>{
       const p=updatePhase(detail,Date.now());
-      one('[data-book-title]').textContent=p==='future'?'Запись на занятие':'Узнать о следующей группе';
-      one('[data-book-cta]').firstChild.textContent=p==='future'?'Связаться для записи':'Узнать о следующей группе';
-      one('[data-book-status]').textContent=p==='future'?'':p==='live'?'Эта программа уже началась. Можно уточнить следующую дату.':'Эта программа завершилась. Можно спросить мастера о новой группе.';
+      const seats=one('[data-seats]',detail);
+      if(seats)setText(seats, {future:seats.dataset.contact,live:'Группа уже занимается',past:'Занятие завершено',unlisted:'Нужна новая дата'}[p]);
+      const action=p==='future'?'Связаться для записи':p==='unlisted'?'Уточнить даты у мастера':'Узнать о следующей группе';
+      setText(one('[data-book-title]'),p==='future'?'Запись на занятие':action);
+      setText(one('[data-book-cta] .action-label'),action);
+      setText(one('[data-book-status]'),{
+        future:'', live:'Программа уже началась. Мастер подскажет дату следующей группы.',
+        past:'Курс завершился. Можно спросить мастера, когда он состоится снова.',
+        unlisted:'Студия убрала эти даты из расписания. Возможность нового занятия уточните у мастера.'
+      }[p]);
     };
-    setStatus();setInterval(setStatus,60000);
+    setStatus();
+    window.addEventListener('pageshow',setStatus);
+    setInterval(()=>{if(!document.hidden)setStatus();},60000);
     const form=one('form',booking),result=one('.draft-result',booking),area=one('textarea',booking);
+    const quotedTitle='«'+booking.dataset.title.replaceAll('«','„').replaceAll('»','“')+'»';
     const draftMessage=()=>{
       const meta=booking.dataset, future=phase(booking)==='future';
-      return 'Здравствуйте! '+(future?'Хочу уточнить запись на занятие':'Подскажите, когда будет следующая группа на занятие')+' «'+meta.title+'» ('+meta.master+'). '+(future?'Даты: ':'В расписании были указаны ')+meta.when+', '+meta.hours+' по Москве. Стоимость в анонсе: '+meta.price+'. Участников: '+form.elements.people.value+'.';
+      return 'Здравствуйте! '+(future?'Хочу уточнить запись на занятие':'Подскажите, когда будет следующая группа на занятие')+' '+quotedTitle+' ('+meta.master+'). '+(future?'Даты: ':'В расписании были указаны ')+meta.when+', '+meta.hours+' по Москве. Стоимость в анонсе: '+meta.price+'.\nУчастников: '+form.elements.people.value+'.';
     };
     form.addEventListener('input',()=>{result.hidden=true;one('[data-copied]').textContent='';});
     form.addEventListener('submit', ev=>{
       ev.preventDefault(); if(!form.reportValidity())return;
       const msg=draftMessage(),chan=booking.dataset.channel;
       area.value=msg;
-      one('[data-handoff]',result).href=chan.startsWith('mailto:')?chan+'?subject='+encodeURIComponent('Занятие «'+booking.dataset.title+'»')+'&body='+encodeURIComponent(msg):chan.startsWith('https://wa.me/')?chan+'?text='+encodeURIComponent(msg):chan;
+      one('[data-handoff]',result).href=chan.startsWith('mailto:')?chan+'?subject='+encodeURIComponent('Занятие '+quotedTitle)+'&body='+encodeURIComponent(msg):chan.startsWith('https://wa.me/')?chan+'?text='+encodeURIComponent(msg):chan;
       result.hidden=false;area.focus();
     });
     one('[data-copy]',result).addEventListener('click',async()=>{

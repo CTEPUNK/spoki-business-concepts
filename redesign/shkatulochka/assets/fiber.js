@@ -46,11 +46,19 @@
   }
   function drawHero(canvas) {
     const ctx = surface(canvas, 660, 290), rnd = seeded(8722);
-    lock(ctx, rnd, t => [-90 + 825*t, 245 - 156*t - 82*Math.sin(5.9*t-.55)], 39, '#818d67', 865);
-    lock(ctx, rnd, t => [14 + 740*t, 322 - 290*t - 99*Math.sin(4.2*t+.48)], 42, '#c6a477', 760);
-    lock(ctx, rnd, t => [22 + 720*t, 264 - 245*t + 75*Math.sin(6.0*t+.6)], 40, '#e2d4af', 970);
-    lock(ctx, rnd, t => [45 + 685*t - 65*Math.sin(5.8*t), 260 - 184*t - 132*Math.sin(8.1*t-.95)], 48, '#923e51', 1250);
-    lock(ctx, rnd, t => [225 + 540*t, 295 - 169*t + 75*Math.sin(5.6*t+.2)], 15, '#b65d53', 420);
+    switch (canvas.dataset.fiberHero) {
+      case 'under':
+        lock(ctx, rnd, t => [-90 + 825*t, 245 - 156*t - 82*Math.sin(5.9*t-.55)], 39, '#818d67', 865);
+        lock(ctx, rnd, t => [14 + 740*t, 322 - 290*t - 99*Math.sin(4.2*t+.48)], 42, '#c6a477', 760);
+        break;
+      case 'middle':
+        lock(ctx, rnd, t => [22 + 720*t, 264 - 245*t + 75*Math.sin(6.0*t+.6)], 40, '#e2d4af', 970);
+        break;
+      case 'top':
+        lock(ctx, rnd, t => [45 + 685*t - 65*Math.sin(5.8*t), 260 - 184*t - 132*Math.sin(8.1*t-.95)], 48, '#923e51', 1250);
+        lock(ctx, rnd, t => [225 + 540*t, 295 - 169*t + 75*Math.sin(5.6*t+.2)], 15, '#b65d53', 420);
+        break;
+    }
   }
   function drawSample(canvas, colors, zoom = false) {
     const ctx = surface(canvas, 560, 400), rnd = seeded(4311);
@@ -87,6 +95,5 @@
     let timer;
     const redraw = () => { clearTimeout(timer); timer = setTimeout(() => drawHero(canvas), 70); };
     new ResizeObserver(redraw).observe(canvas);
-    drawHero(canvas);
   }
 })();

@@ -18,7 +18,7 @@ sources = retail["sources"]
 offers = {key: [r for r in rows if r.get("slug") == key] for key in fish}
 news = {a["id"]: a for a in retail["arrivals"]}
 ENV = {"fresh":"Пресная вода","marine":"Морская вода"}
-ROUTE = "https://yandex.ru/maps/?rtext=~55.693224%2C37.549417&rtt=pedestrian"
+ROUTE = navigation["map"]["route"]
 YMAP = "https://yandex.ru/map-widget/v1/?ol=biz&oid=86770098976&z=17"
 PHONE = "+7 499 745-00-55"
 TEL = "tel:+74997450055"

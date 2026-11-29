@@ -461,7 +461,7 @@
             },
             {
               "title": "Маршрут к магазину",
-              "url": "https://yandex.ru/maps/?rtext=~55.693224%2C37.549417&rtt=pedestrian"
+              "url": "https://yandex.ru/maps/?mode=routes&rtext=~55.693224%2C37.549417&rtt=pd"
             }
           ],
           "dest": "contacts.html"
@@ -475,7 +475,7 @@
           "links": [
             {
               "title": "Построить маршрут",
-              "url": "https://yandex.ru/maps/?rtext=~55.693224%2C37.549417&rtt=pedestrian"
+              "url": "https://yandex.ru/maps/?mode=routes&rtext=~55.693224%2C37.549417&rtt=pd"
             }
           ],
           "dest": "contacts.html#visit"
@@ -754,6 +754,6 @@
     "officialDirections": "https://www.aqualogo.ru/Shema_proezda_v_Akva_Logo_na_Ugo_zapadnoi",
     "org": "https://yandex.ru/maps/org/akva_logo/86770098976/",
     "embed": "https://yandex.ru/map-widget/v1/?ol=biz&oid=86770098976&z=17",
-    "route": "https://yandex.ru/maps/?rtext=~55.693224%2C37.549417&rtt=pedestrian"
+    "route": "https://yandex.ru/maps/?mode=routes&rtext=~55.693224%2C37.549417&rtt=pd"
   }
 }

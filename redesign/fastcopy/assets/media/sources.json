@@ -15,7 +15,9 @@
       "alt": "Пробный оттиск восьми красок ризографа на белой бумаге.",
       "subjects": [
         "risography",
-        "paper-samples"
+        "paper-samples",
+        "riso-process",
+        "artwork"
       ],
       "kind": "scan"
     },
@@ -28,9 +30,7 @@
       "alt": "На листе с круглыми розовыми наклейками приподнят край одной наклейки.",
       "subjects": [
         "round-stickers",
-        "digital",
-        "plotter-cutting",
-        "cut-stickers"
+        "digital"
       ],
       "kind": "photo"
     },
@@ -43,7 +43,9 @@
       "alt": "Полноцветные рекламные листовки с разными макетами.",
       "subjects": [
         "offset",
-        "flyers"
+        "flyers",
+        "matte-flyers",
+        "heavy-flyers"
       ],
       "kind": "photo"
     },
@@ -95,7 +97,9 @@
       "alt": "Брошюры сложены стопкой, видны сгибы обложек и скрепление блока.",
       "subjects": [
         "stapling",
-        "offset-brochures"
+        "offset-brochure-gloss",
+        "offset-brochure-matte",
+        "offset-brochure-uncoated"
       ],
       "kind": "photo"
     },
@@ -108,8 +112,8 @@
       "alt": "Веером разложены полноцветные карточки на плотной бумаге.",
       "subjects": [
         "business-cards",
-        "cardstock",
-        "postcards"
+        "offset-card-gloss",
+        "offset-card-coated"
       ],
       "kind": "photo"
     },
@@ -265,13 +269,14 @@
       "file": "riso-red.webp",
       "source": "https://fastcopy.ru/img/img-content/svetocopy_eco/svetocopy_rizo_red.jpg",
       "page": "https://fastcopy.ru/poligrafiya/svetocopy-eco/",
-      "width": 1080,
-      "height": 1440,
-      "alt": "Оттиски красной краской на листе кремовой бумаги SvetoCopy ECO.",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Четыре этикетки, отпечатанные красной краской на кремовой бумаге SvetoCopy ECO.",
       "subjects": [
         "eco-paper"
       ],
-      "kind": "photo"
+      "kind": "photo",
+      "orientation": "Поворот полного исходного кадра на 90° по часовой стрелке для чтения оттиска."
     },
     {
       "file": "riso-blue.webp",
@@ -346,6 +351,528 @@
         "stickers"
       ],
       "kind": "photo"
+    },
+    {
+      "file": "quarter-calendar-tea.webp",
+      "source": "https://fastcopy.ru/img/img-content/kvartal-calendar/kvartal_1.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/kvartalnye-kalendari/",
+      "alt": "Пример квартального календаря с тремя отдельными блоками и рекламными полями между ними.",
+      "subjects": [
+        "calendars"
+      ],
+      "kind": "sample",
+      "width": 219,
+      "height": 583
+    },
+    {
+      "file": "quarter-calendar-blue.webp",
+      "source": "https://fastcopy.ru/img/img-content/kvartal-calendar/kvartal_2.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/kvartalnye-kalendari/",
+      "alt": "Квартальный календарь с тремя пружинами, синим постером и рекламным полем внизу.",
+      "subjects": [
+        "calendars"
+      ],
+      "kind": "sample",
+      "width": 300,
+      "height": 728
+    },
+    {
+      "file": "calendar-three-in-one.webp",
+      "source": "https://fastcopy.ru/img/img-content/kalendari-3-v-1/3v1_2.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/kalendari-3-v-1/",
+      "alt": "Образец календаря «3 в 1» с пейзажем на постере и тремя месяцами на одном листе.",
+      "subjects": [
+        "three-in-one"
+      ],
+      "kind": "sample",
+      "width": 300,
+      "height": 472
+    },
+    {
+      "file": "calendar-three-in-one-blue.webp",
+      "source": "https://fastcopy.ru/img/img-content/kalendari-3-v-1/3v1_1.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/kalendari-3-v-1/",
+      "alt": "Образец календаря «3 в 1» с голубым постером и отдельным нижним блоком.",
+      "subjects": [
+        "three-in-one"
+      ],
+      "kind": "sample",
+      "width": 300,
+      "height": 573
+    },
+    {
+      "file": "calendar-three-in-one-purple.webp",
+      "source": "https://fastcopy.ru/img/img-content/kalendari-3-v-1/3v1_3.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/kalendari-3-v-1/",
+      "alt": "Календарь «3 в 1» с фиолетовым постером и красным бегунком на календарной сетке.",
+      "subjects": [
+        "three-in-one"
+      ],
+      "kind": "sample",
+      "width": 287,
+      "height": 406
+    },
+    {
+      "file": "thanks-sticker-blue.webp",
+      "source": "https://fastcopy.ru/img/img-content/naklejki-dlya-biznesa-spasibo/spasibo1.png",
+      "page": "https://fastcopy.ru/poligrafiya/naklejki-dlya-biznesa-spasibo/",
+      "alt": "Готовый макет круглой наклейки «Спасибо за покупку» с белыми цветами на синем фоне.",
+      "subjects": [
+        "thanks-stickers"
+      ],
+      "kind": "sample",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "file": "thanks-sticker-pink.webp",
+      "source": "https://fastcopy.ru/img/img-content/naklejki-dlya-biznesa-spasibo/spasibo3.png",
+      "page": "https://fastcopy.ru/poligrafiya/naklejki-dlya-biznesa-spasibo/",
+      "alt": "Круглый макет «Спасибо за заказ» с розовыми цветами на белом фоне.",
+      "subjects": [
+        "thanks-stickers"
+      ],
+      "kind": "sample",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "file": "thanks-sticker-green.webp",
+      "source": "https://fastcopy.ru/img/img-content/naklejki-dlya-biznesa-spasibo/spasibo2.png",
+      "page": "https://fastcopy.ru/poligrafiya/naklejki-dlya-biznesa-spasibo/",
+      "alt": "Круглый макет «Спасибо за заказ» с букетом на зелёном фоне.",
+      "subjects": [
+        "thanks-stickers"
+      ],
+      "kind": "sample",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "file": "thanks-sticker-white.webp",
+      "source": "https://fastcopy.ru/img/img-content/naklejki-dlya-biznesa-spasibo/spasibo4.png",
+      "page": "https://fastcopy.ru/poligrafiya/naklejki-dlya-biznesa-spasibo/",
+      "alt": "Круглый макет «Спасибо!» с цветочной веткой на белом фоне.",
+      "subjects": [
+        "thanks-stickers"
+      ],
+      "kind": "sample",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "file": "hardcover-front.webp",
+      "source": "https://fastcopy.ru/img/img-content/tverdyj-pereplet-diplomnyh-rabot/metallbind01.jpg",
+      "page": "https://fastcopy.ru/uslugi/tverdyj-pereplet-diplomnyh-rabot/",
+      "alt": "Синяя и бордовая обложки дипломных работ с золотистым тиснением.",
+      "subjects": [
+        "binding"
+      ],
+      "kind": "photo",
+      "width": 1180,
+      "height": 787
+    },
+    {
+      "file": "journal-cover.webp",
+      "source": "https://fastcopy.ru/img/img-content/zhurnaly-tverdyj-pereplet/izgotovlenie-zhurnala-v-tverdom-pereplete-1.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/zhurnaly-tverdyj-pereplet/",
+      "alt": "Белая обложка журнала передачи дежурств и тёмный корешок.",
+      "subjects": [
+        "journals"
+      ],
+      "kind": "photo",
+      "width": 1180,
+      "height": 1180
+    },
+    {
+      "file": "journal-endpaper.webp",
+      "source": "https://fastcopy.ru/img/img-content/zhurnaly-tverdyj-pereplet/izgotovlenie-zhurnala-v-tverdom-pereplete-2.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/zhurnaly-tverdyj-pereplet/",
+      "alt": "Форзац журнала учёта в раскрытом твёрдом переплёте.",
+      "subjects": [
+        "journals"
+      ],
+      "kind": "photo",
+      "width": 1180,
+      "height": 1180
+    },
+    {
+      "file": "riso-green.webp",
+      "source": "https://fastcopy.ru/img/img-content/svetocopy_eco/svetocopy_rizo_green.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/svetocopy-eco/",
+      "alt": "Зелёная краска на листе SvetoCopy ECO, пробный оттиск типографии.",
+      "subjects": [
+        "eco-paper"
+      ],
+      "kind": "photo",
+      "width": 1440,
+      "height": 1080,
+      "orientation": "Поворот полного исходного кадра на 90° по часовой стрелке для чтения оттиска."
+    },
+    {
+      "file": "riso-brown.webp",
+      "source": "https://fastcopy.ru/img/img-content/svetocopy_eco/svetocopy_rizo_brown.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/svetocopy-eco/",
+      "alt": "Пробный оттиск коричневой краски на кремовой бумаге SvetoCopy ECO.",
+      "subjects": [
+        "eco-paper"
+      ],
+      "kind": "photo",
+      "width": 1440,
+      "height": 1080,
+      "orientation": "Поворот полного исходного кадра на 90° по часовой стрелке для чтения оттиска."
+    },
+    {
+      "file": "riso-burgundy.webp",
+      "source": "https://fastcopy.ru/img/img-content/svetocopy_eco/svetocopy_rizo_burg.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/svetocopy-eco/",
+      "alt": "Пробный оттиск краски бургундия на листе SvetoCopy ECO.",
+      "subjects": [
+        "eco-paper"
+      ],
+      "kind": "photo",
+      "width": 1440,
+      "height": 1080,
+      "orientation": "Поворот полного исходного кадра на 90° по часовой стрелке для чтения оттиска."
+    },
+    {
+      "file": "badge-magnet.webp",
+      "source": "https://fastcopy.ru/img/img-content/izgotovlenie-znachkov/znachki-03.png",
+      "page": "https://fastcopy.ru/poligrafiya/izgotovlenie-znachkov/",
+      "alt": "Круглый закатной магнит со стороны изображения и крепления.",
+      "subjects": [
+        "badges"
+      ],
+      "kind": "photo",
+      "width": 300,
+      "height": 170
+    },
+    {
+      "file": "opener-keyring.webp",
+      "source": "https://fastcopy.ru/img/img-content/izgotovlenie-znachkov/znachki-06.png",
+      "page": "https://fastcopy.ru/poligrafiya/izgotovlenie-znachkov/",
+      "alt": "Брелок-открывашка с цепочкой: печатная сторона и металлическая изнанка.",
+      "subjects": [
+        "openers",
+        "keyrings"
+      ],
+      "kind": "photo",
+      "width": 300,
+      "height": 306
+    },
+    {
+      "file": "badge-rosettes.webp",
+      "source": "https://fastcopy.ru/img/img-content/izgotovlenie-znachkov/znachki-07.png",
+      "page": "https://fastcopy.ru/poligrafiya/izgotovlenie-znachkov/",
+      "alt": "Три значка с розетками из синей, голубой и красной лент.",
+      "subjects": [
+        "badges"
+      ],
+      "kind": "photo",
+      "width": 599,
+      "height": 369
+    },
+    {
+      "file": "badge-pack.webp",
+      "source": "https://fastcopy.ru/img/img-content/izgotovlenie-znachkov/znachki-08.png",
+      "page": "https://fastcopy.ru/poligrafiya/izgotovlenie-znachkov/",
+      "alt": "Значок в индивидуальном прозрачном пакете с застёжкой.",
+      "subjects": [
+        "badges"
+      ],
+      "kind": "photo",
+      "width": 300,
+      "height": 325
+    },
+    {
+      "file": "badge-hologram.webp",
+      "source": "https://fastcopy.ru/img/img-content/izgotovlenie-znachkov/znachki-09.png",
+      "page": "https://fastcopy.ru/poligrafiya/izgotovlenie-znachkov/",
+      "alt": "Значки с голографической ламинацией, крупный план блика на покрытии.",
+      "subjects": [
+        "badges"
+      ],
+      "kind": "photo",
+      "width": 600,
+      "height": 238
+    },
+    {
+      "file": "metallbind-red.webp",
+      "source": "https://fastcopy.ru/img/img-content/tverdyj-pereplet-diplomnyh-rabot/metallbind_cover_1.jpg",
+      "page": "https://fastcopy.ru/uslugi/tverdyj-pereplet-diplomnyh-rabot/",
+      "alt": "Бордовая фактура материала обложки для переплёта Metallbind.",
+      "subjects": [
+        "binding"
+      ],
+      "kind": "photo",
+      "width": 170,
+      "height": 230
+    },
+    {
+      "file": "metallbind-green.webp",
+      "source": "https://fastcopy.ru/img/img-content/tverdyj-pereplet-diplomnyh-rabot/metallbind_cover_2.jpg",
+      "page": "https://fastcopy.ru/uslugi/tverdyj-pereplet-diplomnyh-rabot/",
+      "alt": "Зелёная фактура материала обложки для переплёта Metallbind.",
+      "subjects": [
+        "binding"
+      ],
+      "kind": "photo",
+      "width": 170,
+      "height": 230
+    },
+    {
+      "file": "metallbind-black.webp",
+      "source": "https://fastcopy.ru/img/img-content/tverdyj-pereplet-diplomnyh-rabot/metallbind_cover_3.jpg",
+      "page": "https://fastcopy.ru/uslugi/tverdyj-pereplet-diplomnyh-rabot/",
+      "alt": "Чёрная фактура материала обложки для переплёта Metallbind.",
+      "subjects": [
+        "binding"
+      ],
+      "kind": "photo",
+      "width": 170,
+      "height": 230
+    },
+    {
+      "file": "metallbind-grey.webp",
+      "source": "https://fastcopy.ru/img/img-content/tverdyj-pereplet-diplomnyh-rabot/metallbind_cover_4.jpg",
+      "page": "https://fastcopy.ru/uslugi/tverdyj-pereplet-diplomnyh-rabot/",
+      "alt": "Серая фактура материала обложки для переплёта Metallbind.",
+      "subjects": [
+        "binding"
+      ],
+      "kind": "photo",
+      "width": 170,
+      "height": 230
+    },
+    {
+      "file": "metallbind-blue.webp",
+      "source": "https://fastcopy.ru/img/img-content/tverdyj-pereplet-diplomnyh-rabot/metallbind_cover_5.jpg",
+      "page": "https://fastcopy.ru/uslugi/tverdyj-pereplet-diplomnyh-rabot/",
+      "alt": "Синяя фактура материала обложки для переплёта Metallbind.",
+      "subjects": [
+        "binding"
+      ],
+      "kind": "photo",
+      "width": 170,
+      "height": 230
+    },
+    {
+      "file": "eco-plain.webp",
+      "source": "https://fastcopy.ru/img/img-content/svetocopy_eco/svetocopy_scan.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/svetocopy-eco/",
+      "alt": "Скан для сравнения кремового листа SvetoCopy ECO и белой офисной бумаги.",
+      "subjects": [
+        "eco-paper"
+      ],
+      "kind": "scan",
+      "width": 834,
+      "height": 1180
+    },
+    {
+      "file": "paper-fan.webp",
+      "source": "https://fastcopy.ru/img/cards/card-cvetnaya-bumaga.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/rizografiya/",
+      "alt": "Веер образцов цветной бумаги из каталога типографии.",
+      "subjects": [
+        "paper-samples",
+        "offers"
+      ],
+      "kind": "photo",
+      "width": 1050,
+      "height": 600
+    },
+    {
+      "file": "riso-grid.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/kletka.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Пробная фиолетовая клетка и двухцветные надписи в каталоге бумаги.",
+      "subjects": [
+        "paper-samples",
+        "riso-process"
+      ],
+      "kind": "scan",
+      "width": 1123,
+      "height": 1180
+    },
+    {
+      "file": "paper-44.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/44.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на красной бумаге № 44.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 594
+    },
+    {
+      "file": "paper-43.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/43.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на оранжевой бумаге № 43.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-ny.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/ny.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на неоновой жёлтой бумаге.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-39.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/39.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на жёлтой бумаге № 39.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-23.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/23.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на бледно-жёлтой бумаге № 23.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-22.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/22.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на светло-жёлтой бумаге № 22.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-28.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/28.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на светло-зелёной бумаге № 28.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-42.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/42.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на зелёной бумаге № 42.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-30.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/30.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на голубой бумаге № 30.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-48.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/48.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на голубой бумаге № 48.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-12.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/12.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на сиреневой бумаге № 12.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "paper-25.webp",
+      "source": "https://fastcopy.ru/img/img-content/cvetnaya-bumaga/25.jpg",
+      "page": "https://fastcopy.ru/poligrafiya/cvetnaya-bumaga/",
+      "alt": "Оттиск восьми красок на розовой бумаге № 25.",
+      "subjects": [
+        "paper-samples"
+      ],
+      "kind": "scan",
+      "width": 980,
+      "height": 596
+    },
+    {
+      "file": "grid-mini.webp",
+      "source": "https://fastcopy.ru/img/img-content/setki/Europe_art_skyblue.gif",
+      "page": "https://fastcopy.ru/poligrafiya/bloki-dlya-kvartalnyh-kalendarej-mini/",
+      "alt": "Образец календарной сетки МИНИ с голубым цветовым полем.",
+      "subjects": [
+        "calendar-mini"
+      ],
+      "kind": "sample",
+      "width": 600,
+      "height": 879
+    },
+    {
+      "file": "grid-midi.webp",
+      "source": "https://fastcopy.ru/img/img-content/setki/Europe_ark_gold.gif",
+      "page": "https://fastcopy.ru/poligrafiya/bloki-dlya-kvartalnyh-kalendarej-midi/",
+      "alt": "Образец календарной сетки МИДИ с золотистым цветовым полем.",
+      "subjects": [
+        "calendar-midi"
+      ],
+      "kind": "sample",
+      "width": 600,
+      "height": 879
+    },
+    {
+      "file": "grid-maxi.webp",
+      "source": "https://fastcopy.ru/img/img-content/setki/Europe_blue.gif",
+      "page": "https://fastcopy.ru/poligrafiya/bloki-dlya-kvartalnyh-kalendarej-maxi/",
+      "alt": "Образец календарной сетки МАКСИ с синим цветовым полем.",
+      "subjects": [
+        "calendar-maxi"
+      ],
+      "kind": "sample",
+      "width": 600,
+      "height": 879
     }
   ]
 }

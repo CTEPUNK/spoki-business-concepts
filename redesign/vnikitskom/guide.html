@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f8f5ef" />
-    <title>Покупка и продажа · В Никитском</title>
+    <title>Как участвовать · В Никитском</title>
     <meta
       name="description"
       content="Дом антикварной книги в Москве. Каталоги лотов, расписание аукционов, результаты и правила участия."
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="assets/fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
+    <script src="inspection.js" defer></script>
   </head>
   <body data-page="guide">
     <a class="skip" href="#main">К содержанию</a>
@@ -70,7 +71,7 @@
         </div>
         <div>
           <strong>Аукционный дом</strong><a href="about.html">О доме</a><a href="news.html">Новости</a
-          ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Как читать лот</a
+          ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Найдите детали</a
           ><a href="contacts.html">Контакты</a>
         </div>
       </nav>
@@ -78,77 +79,48 @@
     <main id="main" tabindex="-1">
       <div class="wrap inner">
         <nav class="crumb" aria-label="Путь по сайту">
-          <a href="./">Главная</a><span>/</span>Покупка и продажа
+          <a href="./">Главная</a><span>/</span>Как участвовать
         </nav>
-        <div class="page-head">
-          <p class="kicker"><i></i>Руководство участника</p>
-          <h1>Покупка и продажа</h1>
-          <p>От первого осмотра экземпляра до участия в торгах.</p>
-        </div>
-        <div class="essay-grid">
-          <nav class="side-index" aria-label="На этой странице">
-            <strong>На этой странице</strong><a href="#buy">Как покупать</a
-            ><a href="#online">Декабрьские торги</a><a href="#sell">Как продавать</a>
-          </nav>
-          <div>
-            <section id="buy" class="prose-block">
-              <h2>Как покупать</h2>
-              <p>
-                Выберите аукцион и откройте карточку нужного лота. Сверьте издание, комплектность,
-                состояние и фотографии. Вопросы об экземпляре можно задать дому до начала торгов.
-              </p>
-              <p>
-                В зале участник регистрируется и получает номерную карточку. Для торгов по телефону или
-                заочно свяжитесь с домом заранее. Для онлайн-участия нужна регистрация на странице именно
-                этих торгов на Bidspirit.
-              </p>
-              <a class="text-link" href="catalog.html?a=317"
-                >Выбрать лот<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
-              ></a>
-            </section>
-            <section id="online" class="prose-block">
-              <h2>Декабрьские торги</h2>
-              <p>
-                Аукцион № 317 назначен на 17 декабря, 18:00 по Москве. Дом уже опубликовал каталог. В
-                карточках дома указан срок приёма заочных ставок — до 17:00 мск в день торгов.
-              </p>
-              <p>
-                На Bidspirit опубликованы все 474 лота. В карточке каждого указаны стартовая цена и сбор аукционного дома 23%.
-              </p>
-              <a class="text-link" href="https://ru.bidspirit.com/ui/catalog/auction/vnikitskom/84122?lang=ru">Каталог № 317 на Bidspirit</a>
-              <a class="text-link" href="auction.html?a=317"
-                >Условия аукциона № 317<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
-              ></a>
-            </section>
-            <section id="sell" class="prose-block">
-              <h2>Как продавать</h2>
-              <p>
-                Для предварительной бесплатной оценки отправьте дому фотографии переплёта, титульного
-                листа, характерных страниц и имеющихся повреждений. Укажите автора, название, год издания
-                и опишите сохранность.
-              </p>
-              <p>
-                Можно принести предмет в Никитский переулок. Дом принимает книги, рукописи, автографы,
-                фотографии, графику и предметы искусства. В разделе для продавцов дом указывает
-                вознаграждение 16% от цены продажи.
-              </p>
-              <a class="btn" href="contacts.html?topic=sell#letter"
-                >Подготовить письмо об оценке<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
-              ></a>
-            </section>
-            <div class="tail-links">
-              <a class="text-link" href="rules.html"
-                >Правила и сборы<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg></a
-              ><a class="text-link" href="https://vnikitskom.ru/how_buy_how_sell/"
-                >Условия на сайте дома<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
-              ></a>
+        <header class="page-head faq-heading">
+          <p class="kicker"><i></i>Вопросы и ответы</p>
+          <h1>Как <em>участвовать</em></h1>
+        </header>
+        <div class="faq">
+          <section class="faq-group" id="buy">
+            <h2>Покупателю</h2>
+            <div class="faq-list">
+            <details class="faq-item" open><summary>Как осмотреть книгу до покупки?</summary>
+              <div class="faq-answer"><p>Выберите лот и проверьте издание, комплектность и состояние по описанию и фотографиям. Предаукционная выставка обычно открывается за 7–10 дней до торгов. Чтобы уточнить время осмотра, назовите дому номер аукциона и лота.</p><a class="text-link" href="catalog.html?a=317">Выбрать лот<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+            </details>
+            <details class="faq-item" id="online"><summary>Когда пройдёт аукцион № 317 и где его каталог?</summary>
+              <div class="faq-answer"><p>Торги начнутся 17 декабря 2026 года в 18:00 по Москве. В каталоге 474 лота. Для участия онлайн откройте аукцион № 317 на Bidspirit и зарегистрируйтесь на площадке.</p><a class="text-link" href="https://ru.bidspirit.com/ui/catalog/auction/vnikitskom/84122?lang=ru">Открыть аукцион № 317 на Bidspirit<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a class="text-link" href="auction.html?a=317">Условия аукциона № 317<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+            </details>
+            <details class="faq-item"><summary>Как участвовать в зале?</summary>
+              <div class="faq-answer"><p>Возьмите документ, удостоверяющий личность. Перед началом торгов зарегистрируйтесь в доме, оставьте контактные данные и получите номерную карточку.</p><a class="text-link" href="contacts.html">Адрес и контакты<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+            </details>
+            <details class="faq-item"><summary>Как оставить заочную ставку или участвовать по телефону?</summary>
+              <div class="faq-answer"><p>Для заочной ставки укажите максимальную сумму и контакты в официальной карточке лота. Дом будет торговаться в пределах этой суммы. Для участия по телефону позвоните в дом по номеру <a href="tel:+74959264114">+7 (495) 926-41-14</a>. По аукциону № 317 заявки принимают до 17:00 мск в день торгов.</p><a class="text-link" href="https://vnikitskom.ru/auction/?auction=317">Официальный каталог дома<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+            </details>
+            <details class="faq-item"><summary>Какой сбор прибавится к цене?</summary>
+              <div class="faq-answer"><p>Для аукциона № 317 Bidspirit указывает покупательский сбор 23% от цены продажи. При другом способе участия сумму можно уточнить у дома до ставки. Общие ставки зависят от серии торгов и срока оплаты.</p><a class="text-link" href="rules.html#payment">Правила и сборы<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+            </details>
+            <details class="faq-item"><summary>Как оплатить и получить лот?</summary>
+              <div class="faq-answer"><p>Оплатите покупку в рублях в течение 15 рабочих дней после торгов. Дом принимает наличные, банковские карты и переводы. После оплаты лот можно забрать в Никитском переулке или оформить доставку СДЭК по России. Доставку оплачивает получатель.</p><a class="text-link" href="contacts.html">Как добраться до дома<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+            </details>
             </div>
-          </div>
+          </section>
+          <section class="faq-group" id="sell">
+            <h2>Продавцу</h2>
+            <div class="faq-list">
+            <details class="faq-item"><summary>Как предложить книгу на оценку?</summary>
+              <div class="faq-answer"><p>Подготовьте фотографии переплёта, титульного листа, характерных страниц и повреждений. Укажите автора, название, год издания и состояние. Пришлите материалы на <a href="mailto:info@vnikitskom.ru">info@vnikitskom.ru</a> или принесите предмет в Никитский переулок, 4а, стр. 1. Предварительная оценка бесплатная.</p><a class="text-link" href="contacts.html?topic=sell#letter">Подготовить письмо об оценке<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+            </details>
+            <details class="faq-item"><summary>Что принимает дом и сколько стоит продажа?</summary>
+              <div class="faq-answer"><p>Дом принимает книги, рукописи, автографы, фотографии, графику и предметы искусства. Для продавца дом указывает вознаграждение 16% от цены продажи.</p><a class="text-link" href="https://vnikitskom.ru/how_buy_how_sell/">Условия для продавца<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+            </details>
+            </div>
+          </section>
         </div>
       </div>
     </main>
@@ -178,7 +150,7 @@
           </div>
           <div>
             <strong>Аукционный дом</strong><a href="about.html">О доме</a><a href="news.html">Новости</a
-            ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Как читать лот</a
+            ><a href="museum.html">Московский Дом Ахматовой</a><a href="study.html">Найдите детали</a
             ><a href="contacts.html">Контакты</a>
           </div>
         </div>

@@ -168,54 +168,14 @@
     motion.addEventListener('change', () => { levelBook(); paintBinding(); });
     paintBinding();
   }
-  if ($('#study')) {
-    const notes = [
-      [
-        'Переплёт',
-        'Крышки и корешок покрывает золотое тиснение. Кожаный переплёт сохранился со времени издания.',
-      ],
-      [
-        'Титульный лист',
-        'Титул выгравирован. Внутри книги набор изображений продолжают девять разворотных гравюр.',
-      ],
-      [
-        'След воды',
-        'У верхнего края листа виден развод от воды. Дом отдельно отмечает его в описании сохранности.',
-      ],
-    ];
-    const question = $('#study-question');
-    const seen = new Set(),
-      buttons = [...document.querySelectorAll('[data-mark]')];
-    const count = $('#mark-count'),
-      annotation = $('#annotation'),
-      reset = $('#study-reset');
-    function progress() {
-      count.textContent = seen.size === 3 ? 'Все три детали найдены' : seen.size + ' из 3 деталей';
-      document.querySelectorAll('.ticks i').forEach((el, i) => el.classList.toggle('on', i < seen.size));
-      reset.hidden = seen.size !== 3;
-    }
-    buttons.forEach((button, i) =>
-      button.addEventListener('click', () => {
-        seen.add(i);
-        question.hidden = false;
-        question.href = path('contacts.html', {
-          topic: 'buy',
-          subject: 'Аукцион № 317, лот 1 — Коронация Людовика XV. ' + notes[i][0],
-        }) + '#letter';
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        annotation.innerHTML = '<strong>' + notes[i][0] + '</strong><p>' + notes[i][1] + '</p>';
-        progress();
-      }),
-    );
-    reset.addEventListener('click', () => {
-      seen.clear();
-      question.hidden = true;
-      question.removeAttribute('href');
-      buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      annotation.innerHTML = '<strong>С чего начать?</strong><p>Выберите метку на фотографии.</p>';
-      progress();
-      buttons[0].focus({ preventScroll: true });
-    });
+  if ($('.faq')) {
+    const openQuestion = () => {
+      const item = document.getElementById(location.hash.slice(1));
+      if (item instanceof HTMLDetailsElement) item.open = true;
+    };
+    openQuestion();
+    addEventListener('hashchange', openQuestion);
+    addEventListener('pageshow', openQuestion);
   }
   if ($('#letter-form')) {
     const form = $('#letter-form'),

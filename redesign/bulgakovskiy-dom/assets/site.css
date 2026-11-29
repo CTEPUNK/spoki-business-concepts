@@ -115,7 +115,11 @@ h1,h2,h3 { text-wrap: balance }
 .hero-art.tour img,.hero-art.photo img { width: 94%; height: auto; max-width: 435px; max-height: 325px; object-fit: contain }
 .lit-pane { opacity: var(--illum,1) }
 @media (hover: hover) and (pointer: fine) {
-  .hero-art,.invite-scene { cursor: url("lantern-cursor.svg") 13 5, auto }
+  :root { --quill: url("quill.svg") 2 2, auto; --ticket: url("ticket.svg") 2 2, pointer; cursor: var(--quill) }
+  body, dialog { cursor: var(--quill) }
+  :is(a[href],button,summary,select,label[for],input[type=checkbox],input[type=radio],input[type=date]) { cursor: var(--ticket) }
+  :is(input,textarea,[contenteditable=true]) { cursor: text; caret-color: var(--ink) }
+  html.selecting-text, html.selecting-text :where(body,body *) { cursor: var(--ticket) }
 }
 .empty-state { border: 1px solid var(--line); padding: 24px; margin-bottom: 20px }
 .empty-state h2 { font-size: 2rem }
@@ -239,7 +243,7 @@ dialog::backdrop { background: #13222289 }
 .menu .splitline { align-items: center }
 .menu h2 { font-size: 2.6rem }
 .menu nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 20px; margin-top: 12px }
-.close { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50% }
+button.close { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50% }
 .footer { margin-top: 36px; background: #182a2d; color: #eae6d7; padding-block: 34px 20px }
 .foot-top { display: grid; grid-template-columns: 1.2fr 1.7fr 1fr; gap: 35px; align-items: start }
 .foot-brand img { width: 135px; height: auto }
@@ -361,8 +365,93 @@ dialog::backdrop { background: #13222289 }
   .breadcrumbs { padding-top: 15px }
   dialog.menu { width: calc(100% - 20px); padding: 16px }
 }
+.head-phone { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 5px 10px; border-radius: 3px; color: #49331e; background: #efddb5; text-decoration: none; white-space: nowrap; font-weight: 600 }
+.head-phone:is(:hover,:focus-visible) { background: #e7c88d }
+.head-phone .phone { width: 19px; height: 19px }
+.head-in { gap: clamp(10px,1.2vw,22px) }
+.head-nav { gap: clamp(14px,1.65vw,28px) }
+@media (max-width: 62rem) {
+  .head-nav { display: none }
+  .head-phone { margin-inline-start: auto }
+}
+@media (min-width: 62rem) and (max-width: 68rem) {
+  .head-nav a:last-child { display: none }
+}
+@media (max-width: 47rem) {
+  .head-in { gap: clamp(3px,1vw,9px) }
+  .head-phone { width: 44px; padding: 0 }
+  .head-phone .phone { width: 21px; height: 21px }
+  .head-phone span { display: none }
+}
+@media (max-width: 22rem) {
+  .site-head .head-in { width: calc(100% - 12px); gap: 2px }
+  .head-in .brand img { width: 100px }
+  .head-in .magnet > span { padding-inline: 7px; gap: 3px }
+}
+.head-in .brand,.head-in .menu-toggle,.head-in .magnet { flex-shrink: 0 }
+.brand { min-height: 44px }
+.lead,.prose,p,figcaption,dd,th,td,.link-label,.row-terms,.person-card { text-wrap: pretty }
+.word-pair { display: inline-block; max-inline-size: 100%; vertical-align: baseline; white-space: normal; text-wrap: wrap }
+.link-label { min-width: 0; overflow-wrap: anywhere }
+.group-links .icon,.resource-link .icon { align-self: flex-start; margin-top: .21em }
+.article-copy,.article figure,.story-grid > *,.visit-grid > *,.catalog > * { min-width: 0 }
+.article .page-title,.tile :is(h2,h3),.facts dd,.group-links,.directory-section { overflow-wrap: anywhere }
+.days a span { font-size: .875rem }
+.days a.past-date { color: var(--muted); border-style: dashed }
+.past-shows { margin-block: 16px 8px }
+.past-shows summary { width: fit-content; padding: 8px 0; font-weight: 500; color: var(--umber) }
+.past-shows .detail-slot { margin-top: 8px }
+.article:not(:has(>figure)) { display: block; max-width: 62rem }
+.source-albums { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px }
+.contact-lines { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 5px 0 }
+.contact-lines a[href^="tel:"] { white-space: nowrap }
+.comparison thead th:last-child { padding-inline-end: 0 }
+.choose-slot { min-height: 44px; text-align: left }
+.date-pop { max-height: min(57dvh,27rem); overflow-y: auto; overscroll-behavior: contain }
+.tile-media,.plate,.article .plate,.program-intro .plate:not(.photo) { background: transparent; border-radius: 0 }
+.tile-media.photo,.tile-media.person,.article .plate,.article .plate.photo { aspect-ratio: auto; max-height: none }
+.tile-media.photo img,.tile-media.person img,.article .plate img { display: block; width: auto; max-width: 100%; height: auto; object-fit: contain }
+.tile-media.photo,.tile-media.person { justify-items: start; align-content: start }
+.tile-media.person img { width: 100% }
+.article .plate,.article .plate.photo { width: fit-content; max-width: 100%; justify-self: start }
+.tile .tile-media.poster { justify-items: start; align-items: end }
+.tile-media.poster img { object-position: left bottom }
+.photo-open { display: block; width: fit-content; max-width: 100%; text-decoration: none }
+.article .photo-open img { max-height: min(70vh,640px); width: auto; height: auto }
+.photo-view { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: max(60px,7dvh) clamp(15px,4vw,72px) 22px; border: 0; color: var(--light-ink); background: #102024; overflow: auto }
+.photo-view[open] { display: grid; align-content: center; justify-items: center }
+.photo-view .close { position: absolute; top: 10px; right: max(12px,3vw); color: var(--light-ink); width: 44px; height: 44px }
+.photo-view figure { max-width: 100%; min-width: 0; text-align: center }
+.photo-view img { width: auto; height: auto; max-width: 100%; max-height: 72dvh; margin: auto; object-fit: contain }
+.photo-view figcaption { max-width: 70ch; margin: 12px auto 0; color: #f2e7d2 }
+.photo-view ::selection { color: var(--gold) }
+.hero-art { padding-bottom: clamp(78px,7vw,112px); overflow: hidden }
+.hero-art .hero-photo { display: grid; justify-items: center; width: fit-content; max-width: 94%; min-width: 0 }
+.hero-art .hero-photo img { display: block; width: auto; max-width: 100%; max-height: clamp(220px,21vw,325px); height: auto; box-shadow: none; transform: none }
+.hero-art.photo .hero-photo img { max-height: 270px }
+.tram-scene { position: absolute; width: 58%; max-width: 285px; bottom: 1%; right: 7%; pointer-events: none; transform: translate(calc(var(--ride-x,-5px) + var(--art-x,0px)),var(--art-y,0px)); transition: transform .12s ease-out }
+.court { transform: translate(var(--art-x,0px),var(--art-y,0px)) scale(1.06); transition: transform .18s ease-out }
+@media (max-width: 570px) {
+  .hero-art { padding-bottom: 46px }
+  .hero-art .hero-photo img,.hero-art.photo .hero-photo img { max-height: 132px }
+  .tram-scene { bottom: 1%; right: 5%; width: 85% }
+  .program-intro .plate:not(.photo) { max-height: none }
+  .article .photo-open img { max-height: 64dvh }
+  .feature:has(.hero-art.photo) .feature-top { display: contents }
+  .feature:has(.hero-art.photo) .feature-top > .eyebrow { grid-area: 1/1; align-self: end; margin: 16px 0 0 14px }
+  .feature:has(.hero-art.photo) .feature-date { grid-area: 2/1; align-self: start; margin: 7px 0 0 14px }
+  .feature:has(.hero-art.photo) .hero-art { grid-row: 1/3; min-height: 110px; padding-bottom: 37px }
+  .feature:has(.hero-art.photo) h2 { grid-area: 3/1/4/-1; margin: 8px 14px 0; font-size: clamp(2.1rem,8.2vw,2.9rem) }
+  .feature:has(.hero-art.photo) .feature-info { grid-row: 4 }
+  .feature:has(.hero-art.photo) .feature-actions { grid-row: 5 }
+  .feature-details { gap: 4px 11px }
+  .feature-details > span::before { display: none }
+}
+@media (max-height: 32rem) {
+  .date-pop { position: fixed; top: calc(var(--header) + 4px); max-height: calc(100dvh - var(--header) - 14px); right: max(15px,5vw) }
+}
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important }
-  .hero-art img,.magnet > span { transform: none }
+  .hero-art img,.magnet > span,.court,.tram-scene { transform: none }
   .lit-pane { opacity: 1 }
 }

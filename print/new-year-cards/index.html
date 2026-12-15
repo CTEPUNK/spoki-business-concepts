@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5ec">
   <title>До полуночи — зимние открытки Spoki Studio</title>
-  <meta name="description" content="Новогодние открытки для книжных магазинов. Одиннадцать акварелей и панорама из трёх трамвайных вагонов.">
+  <meta name="description" content="Десять зимних акварелей Spoki Studio. Открытки 10 × 15 см и трамвай, который складывается из трёх открыток.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/playfair-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="collection.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=w3">
+  <script defer src="collection.js?v=w3"></script>
+  <script defer src="app.js?v=w3"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,16 +34,16 @@
         <h1 id="title">До <em>полуночи</em></h1>
         <p class="lede">В лесу белки водружают на ёлку звезду. В витрине книжного дети катаются с горки. А в последнем трамвае уже разливают чай.</p>
         <a class="button primary" href="#collection">Рассмотреть открытки <svg class="dir" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <p class="edition">11 открыток и триптих <span>·</span> 10 × 15 см</p>
+        <p class="edition">10 сюжетов и триптих <span>·</span> 10 × 15 см</p>
         <a class="text-button hero-pan" href="#panorama">Три вагона рядом <svg class="dir" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="hero-pair">
         <a class="hero-print hero-tree" href="?card=01a-tree#collection" data-jump="01a-tree">
-          <img src="art/01a-tree.webp" width="1024" height="1536" fetchpriority="high" alt="Две белки ставят красную звезду на ель в вечернем лесу">
+          <img src="art/01a-tree.webp?v=w3" width="1024" height="1536" fetchpriority="high" alt="Две белки ставят красную звезду на ель в вечернем лесу">
           <span>Ёлка до небес</span>
         </a>
         <a class="hero-print hero-branch" href="?card=01b-branches#collection" data-jump="01b-branches">
-          <img src="art/01b-branches.webp" width="1024" height="1536" alt="Три белки развешивают на хвойных ветвях грушу, шарик и морковку">
+          <img src="art/01b-branches.webp?v=w3" width="1024" height="1536" alt="Три белки развешивают на хвойных ветвях грушу, шарик и морковку">
           <span>Внутри хвойной ветви</span>
         </a>
       </div>
@@ -61,29 +61,18 @@
             <h3 id="scene-title" aria-live="polite"></h3>
             <p id="scene-desc" class="scene-desc"></p>
             <a class="text-button set-jump" id="set-jump" href="#panorama" hidden>Три вагона рядом <svg class="dir"><use href="#arrow"/></svg></a>
-            <div class="versions">
-              <h4>Исполнение открытки</h4>
-              <div class="switch" role="group" aria-label="Исполнение открытки"><button type="button" id="bare" aria-pressed="true">Без знака</button><button type="button" id="branded" aria-pressed="false">Для книжного</button></div>
-              <div id="brand-panel" hidden>
-                <div class="picker">
-                  <button type="button" id="shop-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="shop-list"><span id="shop-name"></span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
-                  <ul id="shop-list" role="listbox" tabindex="-1" aria-label="Выбор книжного магазина" hidden></ul>
-                </div>
-                <p class="source-note"><a target="_blank" rel="noopener" id="shop-source"></a><span id="source-detail"></span></p>
-              </div>
-              <p id="carrier"></p>
-            </div>
+            <a class="text-button set-jump" id="return-to-tram" data-jump="04-tram" href="?card=04-tram#collection" hidden>Весь трамвай на одной открытке <svg class="dir"><use href="#arrow"/></svg></a>
             <details class="specs"><summary>Размер и печать <svg aria-hidden="true"><use href="#chevron"/></svg></summary><dl><div><dt>После обрезки</dt><dd id="cut"></dd></div><div><dt>С вылетами</dt><dd id="bleed"></dd></div><div><dt>Исходный рисунок</dt><dd id="res"></dd></div><div><dt>В масштабе печати</dt><dd id="ppi"></dd></div><div><dt>Оборот</dt><dd>Чистый белый</dd></div></dl></details>
           </div>
         </div>
-        <div class="thumb-heading"><h3>Отдельные открытки</h3></div>
+        <div class="thumb-heading"><h3>Все десять сюжетов</h3></div>
         <div class="thumbnails" id="thumbnails" aria-label="Выбор сюжета"></div>
         <div id="panorama" class="panorama">
           <p class="eyebrow"><span class="rule"></span> Триптих · 30 × 15 см</p>
           <h2>Последний <em>трамвай</em></h2>
           <p class="pan-lede">Три открытки по 10 × 15 см складываются в одну зимнюю улицу. В каждом вагоне своя история.</p>
           <div id="trio" aria-label="Три вагончика слева направо"></div>
-          <div class="pan-actions"><button type="button" class="text-button" id="pan-open"><svg aria-hidden="true"><use href="#zoom"/></svg>Увеличить панораму</button><button type="button" class="text-button" id="pan-brand"></button></div>
+          <div class="pan-actions"><button type="button" class="text-button" id="pan-open"><svg aria-hidden="true"><use href="#zoom"/></svg>Увеличить панораму</button></div>
           <a href="?card=04-tram#collection" data-jump="04-tram" class="text-button pano-link">Весь трамвай на одной открытке <svg class="dir"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -96,7 +85,7 @@
   </main>
   <footer id="contact">
     <div class="wrap contact-body">
-      <div><p class="eyebrow"><span class="rule"></span> Контакты</p><h2>Весточка <em>в студию</em></h2><p>Концепты Spoki Studio для книжных магазинов.</p><a class="email" href="mailto:hello@spoki.studio">hello@spoki.studio <svg class="dir" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div><p class="eyebrow"><span class="rule"></span> Контакты</p><h2>Весточка <em>в студию</em></h2><p>Коллекция новогодних открыток Spoki Studio.</p><a class="email" href="mailto:hello@spoki.studio">hello@spoki.studio <svg class="dir" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       <form id="note-form"><label for="comment">Заметка к выбранной открытке</label><p class="note-about" id="note-about"></p><textarea id="comment" rows="2" maxlength="1200" required placeholder="Что хочется изменить?"></textarea><div class="note-actions"><button type="submit" class="button cream">Собрать черновик</button><span>Останется на этой странице</span></div><div id="note-result" hidden><p id="note-text"></p><button type="button" class="text-button" id="copy-note">Скопировать</button> <button type="button" class="text-button" id="edit-note">Править</button></div><p class="sr" role="status" id="note-status"></p></form>
     </div>
     <div class="wrap footer-line"><span>Сайт создан Spoki Studio</span><a href="#top">К началу</a></div>

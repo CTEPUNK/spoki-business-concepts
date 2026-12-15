@@ -44,7 +44,9 @@ function blend(from, to, t) {
   return from.map((v, i) => (1 - t) * v + t * sign * to[i]);
 }
 
+let flattenPaper;
 function render(q) {
+  flattenPaper?.();
   const norm = Math.hypot(...q);
   pose = q.map(v => v / norm);
   const [x,y,z,w] = pose;
@@ -175,6 +177,7 @@ function pan(x, y) {
 }
 
 function setZoom(value, x = 0, y = 0) {
+  flattenPaper?.();
   zoomed = value;
   viewport.classList.toggle('zoomed', value);
   if (value) pan(x, y);

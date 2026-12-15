@@ -15,11 +15,31 @@
   <meta property="og:image:alt" content="Ночная ярмарка">
   <link rel="canonical" href="https://ctepunk.github.io/spoki-business-concepts/print/new-year-cards/">
   <link rel="icon" href="favicon.svg?v=moon" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=snow8">
-  <script defer src="app.js?v=snow8"></script>
+  <link rel="stylesheet" href="style.css?v=gift9">
+  <script>
+    // Never cover a shared illustration, an anchor or a restored gallery.
+    if (!new URLSearchParams(location.search).has('card') && !location.hash &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('wrapped');
+      window.giftFallback = setTimeout(() => document.documentElement.classList.remove('wrapped'), 15000);
+    }
+  </script>
+  <script defer src="app.js?v=gift9"></script>
+  <script defer src="gift.js?v=gift9"></script>
+  <script defer src="flex.js?v=gift9"></script>
 </head>
 <body>
   <canvas id="snowfall" aria-hidden="true"></canvas>
+  <div id="gift">
+    <div class="bundle" aria-hidden="true">
+      <div class="bindings"></div>
+      <canvas id="silk"></canvas>
+    </div>
+    <button id="untie" type="button" aria-label="Развязать ленту и открыть галерею">
+      <span>Потяните за ленту</span>
+    </button>
+  </div>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="phone" viewBox="0 0 24 24"><path d="M6.9 2.9c.6-.1 1.1.2 1.4.8l1.9 4.2c.2.6.1 1-.4 1.5l-1.7 1.4a14.7 14.7 0 0 0 5.2 5.1l1.3-1.7a1.4 1.4 0 0 1 1.6-.4l4.1 2c.6.3.9.8.8 1.4l-.4 2.2a2.1 2.1 0 0 1-2.3 1.8A18.3 18.3 0 0 1 2.8 5.6a2.1 2.1 0 0 1 1.7-2.3z"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>

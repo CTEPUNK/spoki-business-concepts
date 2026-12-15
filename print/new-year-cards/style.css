@@ -213,6 +213,7 @@ dialog::backdrop { background: transparent }
   transform-origin: center;
 }
 #frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px }
+#frame:hover:has(.bending) { outline: none }
 .turning #frame, .turning .lightbox { cursor: grabbing }
 .shadow, #paper, .face, .face::before, .face::after {
   position: absolute;
@@ -365,3 +366,157 @@ button svg { width: 22px; height: 22px; grid-area: 1/1 }
 @media (prefers-reduced-motion: reduce) {
   .card, .card img, .lightbox, .bar, #close { transition: none }
 }
+
+/* Each solid has its own depth buffer, with the same camera and origin. */
+#gift { display: none }
+html.wrapped { overflow: hidden }
+.wrapped body::before { mix-blend-mode: normal; opacity: .018 }
+.wrapped body::after { position: fixed }
+.wrapped .page { visibility: hidden; pointer-events: none; user-select: none }
+.wrapped.dealing .page { visibility: visible }
+.wrapped.dealing .gallery { visibility: hidden }
+.wrapped.dealing header, .wrapped.dealing footer { opacity: var(--arrival, 0) }
+.wrapped #gift {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  touch-action: none;
+  --short: min(100mm, 64vw, 41vh);
+  --short: min(100mm, 64vw, 41svh);
+  --half: clamp(.65px, .18vmin, 1.12px);
+  --depth: calc(var(--half) * 20);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.bundle, .sheet, .bindings, #silk, #untie {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.bundle, .bindings {
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.bundle {
+  transform-style: flat;
+  pointer-events: none;
+  --camera: perspective(1550px);
+}
+.bindings { z-index: 11; transform: var(--camera) }
+.sheet {
+  transform: var(--camera) var(--pose);
+  width: var(--short);
+  height: calc(1.5 * var(--short));
+  margin-left: calc(-.5 * var(--short));
+  margin-top: calc(-.75 * var(--short));
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.sheet.horizontal {
+  width: calc(1.5 * var(--short));
+  height: var(--short);
+  margin-left: calc(-.75 * var(--short));
+  margin-top: calc(-.5 * var(--short));
+}
+.sheet .face {
+  box-shadow: 0 1px 2px #35221142, 0 6px 9px #071a112b;
+  pointer-events: none;
+}
+/* Before the deal only the top sheet and the cut edges are exposed. */
+.wrapped:not(.dealing) .sheet ~ .sheet { display: none }
+.wrapped:not(.dealing) .sheet .back { box-shadow: 0 2px 5px #3522114d, 0 15px 26px #00120e99 }
+.wrapped:not(.dealing) .edge.left { transform: translateZ(calc(-9 * var(--half))) rotateY(-90deg) scaleX(10) }
+.wrapped:not(.dealing) .edge.right { transform: translateZ(calc(-9 * var(--half))) rotateY(90deg) scaleX(10) }
+.wrapped:not(.dealing) .edge.top { transform: translateZ(calc(-9 * var(--half))) rotateX(90deg) scaleY(10) }
+.wrapped:not(.dealing) .edge.bottom { transform: translateZ(calc(-9 * var(--half))) rotateX(-90deg) scaleY(10) }
+.sheet .back { background: linear-gradient(120deg, #fff 0%, #fffef9 51%, #f8f3e9 100%) }
+.sheet .back::after { opacity: .085 }
+.sheet .front img { width: 100%; height: 100%; display: block }
+.sheet .front::after { content: none }
+.sheet .front::before {
+  opacity: var(--gloss,0);
+  background: linear-gradient(118deg, transparent 5%, #fff9eb 45%, transparent 75%);
+}
+.sheet .edge { box-shadow: inset 0 0 0 .3px #857e694f }
+.sheet .edge.left, .sheet .edge.top { background: #f0e8da }
+.bindings, #silk { pointer-events: none }
+#silk {
+  --span: 1.6;
+  width: calc(var(--short) * var(--span));
+  height: calc(var(--short) * var(--span));
+  margin: calc(var(--short) * var(--span) * -.5) 0 0 calc(var(--short) * var(--span) * -.5);
+  z-index: 12;
+  transform: var(--camera) translateZ(calc(var(--half) + .6px));
+}
+#silk.loose { --span: 3 }
+.binding {
+  position: absolute;
+  width: calc(var(--short) * .12);
+  height: var(--depth);
+  background: linear-gradient(90deg, #690118, #be142b 9%, #8f001d 70%, #db2031 97%, #650016);
+}
+.binding.side { width: var(--depth); height: calc(var(--short) * .12); background: linear-gradient(#6e0819,#c31523 15%,#930117 78%,#bf0e17) }
+#untie {
+  width: var(--short);
+  height: calc(1.5 * var(--short));
+  transform: translate(-50%,-50%);
+  border-radius: 0;
+  cursor: grab;
+  touch-action: none;
+  color: var(--ink);
+  background: transparent;
+  font: 450 clamp(16px,1.32vw,22px)/1.3 Onest,Arial,sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+#untie:active { cursor: grabbing }
+#untie span {
+  position: absolute;
+  top: calc(100% + clamp(20px, 4svh, 44px));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-shadow: 0 1px 6px #062719;
+  transition: opacity .22s;
+}
+#untie:focus-visible { outline: 2px solid #fff9; outline-offset: 16px }
+.wrapped.untying #untie { pointer-events: none; outline: 0 }
+.untying #untie span { opacity: 0 }
+@media (max-height: 465px) {
+  .wrapped #gift { --short: min(60vw, 36svh) }
+  #untie span { top: calc(100% + 14px); font-size: 14px }
+}
+
+/* Tangents for the paper under the pointer. The original keeps its hit area. */
+#paper.bending > :is(.face, .edge) { opacity: 0 }
+.curl, .section, .slice {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.curl, .section { transform-style: preserve-3d }
+.section { inset: 0 auto auto 0; width: 100%; height: 100% }
+.curl .slice {
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(var(--half));
+}
+.curl .slice.reverse { transform: translateZ(calc(-1 * var(--half))) rotateY(180deg) }
+.curl .face {
+  width: var(--w);
+  height: var(--h);
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+  backface-visibility: visible;
+}
+.curl .face img { display: block; width: 100%; height: 100% }
+.curl .face::before {
+  z-index: 1;
+  background: radial-gradient(ellipse at var(--light-x) var(--light-y),
+    #3a180b19, #57341906 23%, #fff6df1c 48%, #fff6df00 76%);
+  opacity: var(--wash);
+}
+.curl .front::after { z-index: 2 }

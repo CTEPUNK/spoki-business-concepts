@@ -33,7 +33,7 @@ body::before, body::after, #snowfall {
 }
 body::before {
   content: "";
-  background: url("paper.webp?v=paper7") repeat center / 220px 220px;
+  background: url("texture.webp") repeat center / 220px 220px;
   mix-blend-mode: soft-light;
   opacity: .11;
 }
@@ -152,7 +152,7 @@ img.matted {
   .card:nth-child(3n) { --period: 9.6s; --delay: -6.2s }
   .card:nth-child(4n) { --period: 10.9s; --delay: -2.4s }
   .card:nth-child(5n) { --period: 12.3s; --delay: -9.1s }
-  .turning .holder, html:has(dialog[open]) .card img { animation-play-state: paused }
+  .turning .holder, .flying .holder, html:has(dialog[open]) .card img { animation-play-state: paused }
 }
 @media (hover: hover) and (pointer: fine) {
   header a:not(.contact):hover,footer a:hover { color: #ff9a8b }
@@ -179,6 +179,38 @@ img.matted {
   footer { flex-direction: column-reverse; margin-top: 1.4rem; gap: .3rem }
   address { gap: clamp(14px,5vw,28px); font-size: clamp(13px,3.85vw,16px) }
   small a { min-height: 36px }
+}
+.to-top {
+  position: fixed;
+  right: max(clamp(10px,2.4vw,44px),env(safe-area-inset-right));
+  bottom: max(clamp(10px,2.4vw,36px),env(safe-area-inset-bottom));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--berry);
+  color: var(--ink);
+  box-shadow: 0 2px 9px #06271a40, inset 0 0 0 1px #fff3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.to-top svg { width: 23px; height: 23px; transform: rotate(-90deg) }
+.show-top:not(.wrapped):not(:has(dialog[open])) .to-top {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .to-top { transition: opacity .18s, background-color .18s }
+}
+@media (hover: hover) {
+  .to-top:hover { background: #d0332c }
+}
+@media (max-width: 690px) {
+  .to-top { width: 44px; height: 44px; bottom: max(5px,env(safe-area-inset-bottom)) }
 }
 html:has(dialog[open]) { overflow: hidden }
 dialog {
@@ -260,7 +292,7 @@ dialog::backdrop { background: transparent }
 }
 .face::after {
   content: "";
-  background: url("paper.webp?v=paper7") repeat center / 208px 208px;
+  background: url("texture.webp") repeat center / 208px 208px;
 }
 .front::after { opacity: .18; mix-blend-mode: soft-light }
 .back::after { opacity: .105 }
@@ -556,7 +588,10 @@ html.wrapped { overflow: hidden }
   pointer-events: none;
   backface-visibility: visible;
 }
-.curl .front img { display: block; width: 100%; height: 100% }
+.curl .front {
+  background: var(--print) center / cover no-repeat content-box, #fffbed;
+}
+.curl .front.matted { padding: calc(var(--w) * .03) }
 .curl .face::before {
   z-index: 1;
   background: radial-gradient(ellipse at var(--light-x) var(--light-y),

@@ -5,12 +5,14 @@ const cards = allCards;
 const viewer = document.querySelector('#viewer');
 const counter = document.querySelector('#counter');
 const viewport = document.querySelector('#window');
-const large = document.querySelector('#large');
+let large = null, pending = null, slotTilt = null;
+let scrollPolicy, slotMotion, slotTime;
 let index = 0;
 let restingSide;
 
 const stage = viewer.querySelector('.lightbox');
 const frame = document.querySelector('#frame');
+const holder = frame.querySelector('.holder');
 const paper = document.querySelector('#paper');
 const shine = paper.querySelector('.shine');
 const shadow = frame.querySelector('.shadow');
@@ -113,8 +115,7 @@ function updateLabel() {
 
 function stopMotion() {
   cancelAnimationFrame(animation);
-  frame.style.removeProperty('transform');
-  frame.style.removeProperty('opacity');
+  stopFlight();
 }
 
 function animate(ms, step, complete) {
@@ -137,53 +138,110 @@ function turnTo(target) {
 }
 
 function flip() {
+  if (pending !== null || closing) return;
   restingSide = restingSide === back ? front : back;
   turnTo(restingSide);
 }
 
-// The moving copy starts at the visible image bounds, including the gallery's hover enlargement.
-function fly(rect, returning) {
-  const startTransform = new DOMMatrix(frame.style.transform || undefined);
-  const dest = stage.getBoundingClientRect();
-  const onScreen = rect.bottom > 0 && rect.top < innerHeight && rect.width > 0;
-  const dx = onScreen ? rect.left + rect.width / 2 - dest.left - dest.width / 2 : 0;
-  const dy = onScreen ? rect.top + rect.height / 2 - dest.top - dest.height / 2 : 0;
-  const scale = onScreen ? rect.width / width : .88;
-  const side = dx < 0 ? -1 : 1;
-  const start = pose;
-  const duration = returning ? 310 : 540;
-  if (!reduceMotion.matches && onScreen) {
-    const thumb = cards[index].querySelector('img');
-    thumb.animate([{opacity:0},{opacity:0,offset:.17},{opacity:1}], {
-      duration, direction: returning ? 'reverse' : 'normal'
-    });
+// A single image travels between its fixed-size link and the front of the sheet.
+// Only the tiny prints used in the ribbon sequence are needed on first paint.
+const prints = cards.map(card => {
+  const image = card.querySelector('img');
+  const small = image.src;
+  image.draggable = false;
+  image.addEventListener('error', () => {
+    if (image.src === card.href) image.src = image.dataset.grid;
+    else if (image.getAttribute('src') === image.dataset.grid) image.src = small;
+  });
+  return image;
+});
+
+function loadGallery() {
+  function sharpen(card) {
+    const image = prints[cards.indexOf(card)];
+    if (image !== large && image.src !== card.href) image.src = image.dataset.grid;
   }
+  if (!('IntersectionObserver' in window)) return cards.forEach(sharpen);
+  const nearby = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      sharpen(entry.target);
+      nearby.unobserve(entry.target);
+    }
+  }, {rootMargin: '150px 0px'});
+  cards.forEach(card => nearby.observe(card));
+}
+if (document.documentElement.classList.contains('wrapped')) {
+  document.addEventListener('unwrapping', loadGallery, {once:true});
+} else loadGallery();
+
+function returnPrint() {
+  if (!large) return;
+  flattenPaper?.();
+  large.removeAttribute('id');
+  cards[index].append(large);
+  const drift = large.getAnimations().find(a => a.animationName === 'afloat');
+  if (drift && slotTime != null) drift.currentTime = slotTime;
+  large = null;
+}
+
+// Apply the print's tilt in the larger coordinate space of the viewer.
+function flightTarget() {
+  const card = cards[index];
+  const rect = card.getBoundingClientRect();
+  const center = stage.getBoundingClientRect();
+  const ratio = parseFloat(getComputedStyle(card).width) / width;
+  const tilt = new DOMMatrix().scale(1/ratio,1/ratio,1/ratio).multiply(slotMotion).scale(ratio,ratio,ratio);
+  return {
+    x: rect.x + rect.width/2 - center.x - center.width/2,
+    y: rect.y + rect.height/2 - center.y - center.height/2,
+    scale: rect.width / width, tilt
+  };
+}
+
+function stopFlight() {
+  slotTilt?.cancel();
+  slotTilt = null;
+  frame.classList.remove('flying');
+  frame.style.removeProperty('transform');
+}
+
+function fly(returning, complete, duration) {
+  const start = pose;
+  const initial = new DOMMatrix(frame.style.transform || undefined);
+  const startTilt = getComputedStyle(holder).transform;
+  stopFlight();
+  if (reduceMotion.matches) {
+    render(front);
+    complete?.();
+    return;
+  }
+  frame.classList.add('flying');
+  const end = flightTarget();
+  const side = end.x < 0 ? -1 : 1;
+  slotTilt = holder.animate([{transform: startTilt}, {transform: end.tilt.toString()}],
+    {duration:1000,fill:'both'});
+  slotTilt.pause();
   animate(duration, t => {
     const u = returning ? 1 - t : t;
-    const remaining = (1 - u) ** 3;
+    const nearSlot = (1 - u) ** 3;
     const lift = Math.sin(u * Math.PI) * (1 - u) * 1.6;
     const from = returning ? (1 - t) ** 4 : 0;
-    const size = 1 + (scale - 1) * remaining + .022 * Math.sin(u * Math.PI) + (startTransform.a - 1) * from;
-    const left = dx * remaining + startTransform.e * from;
-    const top = dy * remaining - 12 * lift + startTransform.f * from;
+    const size = 1 + (end.scale - 1) * nearSlot + .022 * Math.sin(u * Math.PI) + (initial.a - 1) * from;
+    const left = end.x * nearSlot + initial.e * from;
+    const top = end.y * nearSlot - 12 * lift + initial.f * from;
     frame.style.transform = `translate(${left}px,${top}px) scale(${size})`;
-    frame.style.opacity = onScreen ? 1 : Math.min(1, u * 3);
+    slotTilt.currentTime = nearSlot * 1000;
     const angle = rotation(-10 * lift, side * 17 * lift, side * 2 * lift);
     render(returning ? compose(angle, blend(start, front, Math.min(1, t * 1.7))) : angle);
   }, () => {
-    if (returning) {
-      cards[index].classList.remove('lifted');
-      viewer.close();
-      closing = false;
-    }
-    frame.style.removeProperty('transform');
-    frame.style.removeProperty('opacity');
+    stopFlight();
+    complete?.();
   });
 }
 
 function sizeImage() {
-  const thumb = cards[index].querySelector('img');
-  const ratio = Number(thumb.getAttribute('width')) / Number(thumb.getAttribute('height'));
+  const ratio = Number(large.getAttribute('width')) / Number(large.getAttribute('height'));
   width = Math.min(viewport.clientWidth, viewport.clientHeight * ratio);
   height = width / ratio;
   limitX = Math.min(stage.clientWidth / 2 - 5, viewport.clientWidth / 2 + 24);
@@ -194,50 +252,68 @@ function sizeImage() {
 }
 
 function display(i) {
-  const opening = !viewer.open || closing;
+  const opening = !viewer.open;
   closing = false;
+  pending = null;
   stopDrag();
   stopMotion();
-  cards[index].classList.remove('lifted');
+  returnPrint();
   index = (i + cards.length) % cards.length;
   const card = cards[index];
-  const thumb = card.querySelector('img');
-  const origin = thumb.getBoundingClientRect();
-  card.classList.add('lifted');
-  large.alt = thumb.alt;
-  large.classList.toggle('matted', thumb.classList.contains('matted'));
+  const slot = card.getBoundingClientRect();
+  const margin = opening ? 0 : Math.min(slot.height * .6, innerHeight * .4);
+  const hiddenTop = opening ? 0 : document.querySelector('header').getBoundingClientRect().bottom;
+  if (slot.bottom <= hiddenTop + margin || slot.top >= innerHeight - margin) {
+    card.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  large = prints[index];
+  const tilt = getComputedStyle(large).transform;
+  slotMotion = new DOMMatrix(tilt === 'none' ? undefined : tilt);
+  slotTime = large.getAnimations().find(a => a.animationName === 'afloat')?.currentTime;
+  large.id = 'large';
+  shine.before(large);
+  // Browsers retain the previous decoded image until the larger source is ready.
+  if (large.src !== card.href) large.src = card.href;
   typeset(card);
-  // Keep the selected card visible even on a slow connection.
-  large.removeAttribute('src');
-  large.src = thumb.src;
-  const full = new Image();
-  full.onload = () => {
-    if (viewer.open && cards[index] === card) large.src = full.src;
-  };
-  full.onerror = () => {
-    if (!viewer.open || cards[index] !== card) return;
-    full.onerror = null;
-    full.src = card.href + '&retry=1';
-  };
-  full.src = card.href;
   counter.textContent = (index + 1) + ' / ' + cards.length;
-  if (!viewer.open) viewer.showModal();
+  if (opening) {
+    if (innerWidth > document.documentElement.clientWidth) document.documentElement.style.scrollbarGutter = 'stable';
+    viewer.showModal();
+  }
   restingSide = pose = front;
   updateLabel();
   sizeImage();
   viewer.classList.add('ready');
-  if (opening) fly(origin, false);
+  fly(false, null, opening ? 510 : 280);
 }
 
 function show(i) {
   if (closing) return;
   const opening = !viewer.open;
-  display(i);
+  const next = (i + cards.length) % cards.length;
   const url = new URL(location.href);
-  url.searchParams.set('card', cards[index].dataset.card);
+  url.searchParams.set('card', cards[next].dataset.card);
   url.hash = '';
-  if (opening) history.pushState({ fromGallery: true }, '', url);
-  else history.replaceState(history.state, '', url);
+  if (opening) {
+    // A previous visit to #contact or #top must not scroll the slot away on Back.
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    scrollPolicy = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    history.pushState({ fromGallery: true }, '', url);
+    display(next);
+  } else {
+    history.replaceState(history.state, '', url);
+    const moving = pending !== null;
+    pending = next;
+    if (!moving) {
+      stopDrag();
+      fly(true, () => display(pending), 230);
+    }
+  }
+}
+
+function stepCard(direction) {
+  show((pending ?? index) + direction);
 }
 
 function syncURL() {
@@ -253,7 +329,15 @@ function closeViewer() {
   stopDrag();
   cancelAnimationFrame(animation);
   viewer.classList.remove('ready');
-  fly(cards[index].querySelector('img').getBoundingClientRect(), true);
+  pending = null;
+  fly(true, () => {
+    returnPrint();
+    viewer.close();
+    cards[index].focus({preventScroll:true});
+    if (scrollPolicy) history.scrollRestoration = scrollPolicy;
+    document.documentElement.style.removeProperty('scrollbar-gutter');
+    closing = false;
+  }, 355);
 }
 
 function dismiss() {
@@ -276,7 +360,7 @@ function stopDrag() {
 
 // Capture on the fixed stage, so even an edge-on card stays easy to hold.
 function grab(event) {
-  if (closing || event.button !== 0 || event.target.closest('button, .bar')) return;
+  if (closing || pending !== null || event.button !== 0 || event.target.closest('button, .bar')) return;
   const {clientX:x, clientY:y, pointerId:id} = event;
   if (drag) {
     if (drag.onCard && !drag.second) {
@@ -335,7 +419,7 @@ function release(event) {
   if (event.type !== 'pointerup') return;
   if (!moved) return dismiss();
   const dx = event.clientX - fromX, dy = event.clientY - fromY;
-  if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.35)) show(index + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.35)) stepCard(dx < 0 ? 1 : -1);
 }
 
 if (typeof viewer.showModal === 'function') {
@@ -348,8 +432,8 @@ if (typeof viewer.showModal === 'function') {
   window.addEventListener('resize', () => {
     if (viewer.open && !closing) sizeImage();
   });
-  viewer.querySelector('.previous').addEventListener('click', () => show(index - 1));
-  viewer.querySelector('.next').addEventListener('click', () => show(index + 1));
+  viewer.querySelector('.previous').addEventListener('click', () => stepCard(-1));
+  viewer.querySelector('.next').addEventListener('click', () => stepCard(1));
   viewer.querySelector('#close').addEventListener('click', dismiss);
   flipButton.addEventListener('click', flip);
   viewer.addEventListener('cancel', event => {
@@ -359,13 +443,14 @@ if (typeof viewer.showModal === 'function') {
   viewer.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const key = event.key;
+    if (closing || (pending !== null && !['ArrowLeft','ArrowRight'].includes(key))) return;
     if (key === 'Home') turnTo(restingSide = front);
     else if (key === 'f' || key === 'а' || ((key === ' ' || key === 'Enter') && event.target === frame)) flip();
     else if (key.startsWith('Arrow')) {
       const dx = Number(key === 'ArrowRight') - Number(key === 'ArrowLeft');
       const dy = Number(key === 'ArrowDown') - Number(key === 'ArrowUp');
       if (event.shiftKey) turnTo(compose(rotation(-dy * 25, dx * 25), pose));
-      else if (dx) show(index + dx);
+      else if (dx) stepCard(dx);
       else turnTo(compose(rotation(-dy * 25, 0), pose));
     } else return;
     event.preventDefault();
@@ -385,6 +470,7 @@ function winterBackdrop() {
   let labelBounds;
   const markScroll = () => {
     document.documentElement.classList.toggle('scrolled', window.scrollY > 0);
+    document.documentElement.classList.toggle('show-top', window.scrollY > Math.min(innerHeight * .35, 240));
     labelBounds = null;
   };
   markScroll();

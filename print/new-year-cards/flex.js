@@ -24,13 +24,15 @@
     curl.style.setProperty('--w', width+'px');
     curl.style.setProperty('--h', height+'px');
     const original = paper.querySelector(turningBack ? '.back' : '.front');
+    if (!turningBack) curl.style.setProperty('--print', 'url("' + large.currentSrc + '")');
     for (let i=0; i<count; ++i) {
       const section = document.createElement('div');
       section.className = 'section';
       const clip = document.createElement('div');
       clip.className = 'slice ' + (turningBack ? 'reverse' : 'print');
-      const surface = original.cloneNode(true);
-      surface.querySelector('img')?.removeAttribute('id');
+      // All front sections sample one decoded print without creating more img elements.
+      const surface = original.cloneNode(turningBack);
+      if (!turningBack) surface.classList.toggle('matted', large.classList.contains('matted'));
       // The extra pixel is inside the adjacent tangent to seal subpixel seams.
       const axis = across ? 'width' : 'height';
       section.style[axis] = step+'px';
@@ -63,6 +65,7 @@
     paper.classList.remove('bending');
     curl.remove();
     curl.replaceChildren();
+    curl.style.removeProperty('--print');
     parts.length = 0;
   }
   flattenPaper = reset;
@@ -144,7 +147,5 @@
   viewer.addEventListener('close',reset);
   reduceMotion.addEventListener('change',reset);
   window.addEventListener('blur',reset);
-  large.addEventListener('load',()=>{
-    for(const img of curl.querySelectorAll('.front img')) img.src=large.src;
-  });
+
 })();

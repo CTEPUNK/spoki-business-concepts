@@ -295,6 +295,8 @@
     parent.append(el);
     return el;
   }
+  const inputs=new AbortController();
+  const on=(target,name,fn) => target.addEventListener(name,fn,{signal:inputs.signal});
   const leaves=allCards.map((link, i) => {
     const wide=link.classList.contains('wide');
     const sheet=part(stack,wide?'sheet horizontal':'sheet');
@@ -304,6 +306,9 @@
     const image=art.cloneNode(false);
     image.alt='';
     print.append(image);
+    on(art,'load', () => {
+      if (sheet.isConnected && image.src !== art.src) image.src = art.src;
+    });
     const reverse=paper.querySelector('.back').cloneNode(true);
     typeset(link,reverse.querySelector('.verse'));
     sheet.append(reverse);
@@ -315,8 +320,6 @@
   let size, timer, frameId, depth, layout, held, begin, base, tilt=0, sway=0;
   let cursorX=0, cursorY=0, grip=null, pull=0, hand=1;
   let state='waiting';
-  const inputs=new AbortController();
-  const on=(target,name,fn) => target.addEventListener(name,fn,{signal:inputs.signal});
 
   function measure() {
     size=button.offsetWidth;
@@ -454,6 +457,7 @@
   function finish() {
     if(state==='done')return;
     state='done';
+    document.dispatchEvent(new Event('unwrapping'));
     clearTimeout(timer);
     clearTimeout(window.giftFallback);
     cancelAnimationFrame(frameId);
@@ -470,6 +474,7 @@
     if (reduceMotion.matches) return finish();
     clearTimeout(timer);
     state='playing';
+    document.dispatchEvent(new Event('unwrapping'));
     window.giftFallback=setTimeout(finish,5500);
     cancelAnimationFrame(frameId);
     root.classList.add('untying');

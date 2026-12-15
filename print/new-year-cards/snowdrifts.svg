@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 86" preserveAspectRatio="none" role="img" aria-labelledby="title desc">
+  <title id="title">Сугробы</title>
+  <desc id="desc">Три мягких снежных гребня с голубоватыми тенями у нижнего края страницы.</desc>
+  <defs>
+    <linearGradient id="twilight" x2="0%" y2="100%">
+      <stop stop-color="#fffefe"/>
+      <stop offset=".32" stop-color="#e3eff7"/>
+      <stop offset=".77" stop-color="#adc9dc"/>
+      <stop offset="1" stop-color="#c9dfec"/>
+    </linearGradient>
+    <linearGradient id="skyLight" x2="8%" y2="100%">
+      <stop stop-color="#fffdf7"/>
+      <stop offset=".4" stop-color="#f6fbff"/>
+      <stop offset="1" stop-color="#b9d4e1"/>
+    </linearGradient>
+    <linearGradient id="powder" x2="0%" y2="100%">
+      <stop stop-color="#fffdf7"/>
+      <stop offset=".5" stop-color="#fbfdff"/>
+      <stop offset="1" stop-color="#e2eef4"/>
+    </linearGradient>
+  </defs>
+  <g id="distant">
+    <path id="distant.bank" fill="url(#twilight)" d="M0 15 Q39 1 82 13 Q104 11 138 22 C173 38 190 27 226 34 C292 49 324 46 374 45 Q423 44 464 33 C506 22 512 31 545 27 C606 19 634 44 711 46 C789 50 822 31 866 32 Q906 24 960 36 C1018 48 1049 48 1112 42 C1154 34 1178 37 1208 32 C1251 25 1280 9 1329 13 Q1373 0 1440 18 V86 H0Z"/>
+    <path id="distant.hollows" fill="#accbdf" opacity=".52" d="M0 27 Q64 7 127 30 Q62 16 0 46Z M415 48 Q473 34 507 34 C537 34 551 27 579 36 C532 32 490 44 415 48Z M811 46 Q877 26 928 38 Q900 33 811 46Z M1274 29 Q1354 4 1412 19 Q1346 12 1274 29Z"/>
+  </g>
+  <g id="middle">
+    <path id="middle.bank" fill="url(#skyLight)" d="M0 45 C48 45 85 22 131 28 C180 35 204 60 286 49 Q327 40 357 46 C416 58 495 61 553 46 C624 31 642 37 703 54 C745 64 790 55 835 51 C882 47 893 53 942 44 C993 35 1003 25 1042 28 C1099 20 1151 49 1211 47 C1275 46 1299 26 1359 32 Q1394 20 1440 24 V86 H0Z"/>
+    <path id="middle.hollows" fill="#c5dce8" opacity=".64" d="M23 57 C60 53 104 21 165 44 Q121 33 76 53Z M234 65 Q293 49 325 50 Q354 52 359 56 Q307 50 234 65Z M524 62 C628 25 667 60 689 60 Q631 45 571 62Z M912 57 C986 50 1025 14 1113 43 C1057 30 1016 52 967 55Z M1255 56 Q1345 29 1360 38 Q1328 36 1255 56Z"/>
+  </g>
+  <g id="foreground">
+    <path id="foreground.bank" fill="url(#powder)" d="M0 34 Q40 28 83 44 C125 57 154 49 205 61 C246 70 309 72 358 59 C387 51 421 53 453 46 Q500 37 554 54 C622 77 643 65 701 62 C744 60 762 47 798 49 C840 43 866 63 955 64 C1040 65 1059 52 1112 59 C1151 65 1192 60 1234 48 C1286 31 1305 48 1351 41 Q1392 33 1440 43 V86 H0Z"/>
+    <path id="foreground.light" fill="#d8e8ef" opacity=".65" d="M0 44 C39 38 70 54 97 57 Q47 48 0 56Z M365 72 Q416 57 478 52 C429 62 413 58 365 72Z M761 62 Q803 47 855 63 C818 57 804 54 761 62Z M1083 70 C1176 81 1248 40 1298 53 C1232 52 1195 85 1083 70Z M1342 60 Q1393 42 1440 51 V59 Q1398 50 1342 60Z"/>
+  </g>
+</svg>

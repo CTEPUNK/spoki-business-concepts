@@ -406,3 +406,104 @@ if (typeof viewer.showModal === 'function') {
   }, { passive: false });
   syncURL();
 }
+
+// The snowfall belongs to the background. The page and its links stay above it.
+function winterBackdrop() {
+  const labels = document.querySelectorAll('.studio, h1, .links, footer small, address');
+  let labelBounds;
+  const markScroll = () => {
+    document.documentElement.classList.toggle('scrolled', window.scrollY > 0);
+    labelBounds = null;
+  };
+  markScroll();
+  window.addEventListener('scroll', markScroll, { passive: true });
+
+  const canvas = document.querySelector('#snowfall');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let width, height, flakes = [], clock = 0, last = 0, request;
+
+  // Prepaint a soft edge for nearby flakes once, at a higher resolution.
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = 32;
+  const brush = sprite.getContext('2d');
+  const tuft = brush.createRadialGradient(16, 16, 1, 16, 16, 16);
+  tuft.addColorStop(0, '#fff');
+  tuft.addColorStop(.42, '#f7fbfff5');
+  tuft.addColorStop(.7, '#f4fbff9c');
+  tuft.addColorStop(1, '#f4fbff00');
+  brush.fillStyle = tuft;
+  brush.fillRect(0, 0, 32, 32);
+
+  function draw(elapsed = 0) {
+    // Fade out behind the lettering so a passing flake never looks like punctuation.
+    labelBounds ??= Array.from(labels, el => el.getBoundingClientRect());
+    ctx.clearRect(0, 0, width, height);
+    const breeze = 13 * Math.sin(clock * .28);
+    for (const f of flakes) {
+      f.y = (f.y + elapsed * f.speed / (height + 20)) % 1;
+      const x = f.x * (width + 50) - 25 + breeze * f.depth + f.sway * Math.sin(f.phase + clock * f.rate);
+      const y = f.y * (height + 20) - 10;
+      let opacity = f.opacity;
+      for (const r of labelBounds) {
+        const distance = Math.max(r.left - x, x - r.right, r.top - y, y - r.bottom);
+        if (distance < 10) opacity *= Math.max(.06, distance / 10);
+      }
+      ctx.globalAlpha = opacity;
+      ctx.drawImage(sprite, x - f.r, y - f.r, 2 * f.r, 2 * f.r);
+    }
+  }
+
+  function step(now) {
+    if (now - last >= 1000 / 32) {
+      const elapsed = Math.min(65, now - last) / 1000;
+      clock += elapsed;
+      last = now;
+      draw(elapsed);
+    }
+    request = requestAnimationFrame(step);
+  }
+
+  function resume() {
+    cancelAnimationFrame(request);
+    if (document.hidden || reduceMotion.matches) return;
+    last = performance.now();
+    request = requestAnimationFrame(step);
+  }
+
+  function fitSnow() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    labelBounds = null;
+    const count = Math.min(600, Math.round(width * height / (width < 700 ? 1850 : 3400)));
+    flakes = Array.from({length: count}, (_, i) => {
+      if (flakes[i]) return flakes[i];
+      const depth = Math.random();
+      return {
+        x: Math.random(),
+        y: Math.random(),
+        r: (.95 + 3.6 * depth ** 2.2) * (width < 700 ? .82 : 1),
+        speed: 8 + 15 * depth + 4 * Math.random(),
+        opacity: .32 + .46 * depth + .2 * Math.random(),
+        sway: 5 + 16 * depth,
+        phase: Math.random() * 2 * Math.PI,
+        rate: .34 + Math.random() * .42,
+        depth
+      };
+    });
+    draw();
+  }
+
+  fitSnow();
+  resume();
+  document.fonts.ready.then(() => { labelBounds = null; draw() });
+  window.addEventListener('resize', fitSnow);
+  document.addEventListener('visibilitychange', resume);
+  reduceMotion.addEventListener('change', resume);
+}
+
+winterBackdrop();

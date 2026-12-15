@@ -5,19 +5,47 @@
 @font-face{font-family:Onest;src:url("fonts/onest-cyrillic.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-052F,U+1C80-1C8F,U+20B4,U+2116;}
 @font-face{font-family:Onest;src:url("fonts/onest-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD;}
 :root {
-  --ink: #183d34;
-  --paper: #faf8f2;
-  --red: #ac402b;
+  --fir: #063427;
+  --ink: #fff;
+  --red: #ff7065;
+  --berry: #bd302e;
+  --banks: clamp(42px,7.8vh,96px);
+  --banks: clamp(42px,7.8svh,96px);
   --gap: clamp(10px,1.06vw,21px);
   color: var(--ink);
-  background: var(--paper);
+  background: var(--fir);
   font: 450 clamp(15px,1.06vw,19px)/1.35 Onest, Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 5.5rem;
 }
 * { box-sizing: border-box }
-::selection { background: transparent; color: #d35227 }
+::selection { background: transparent; color: #ffb4a5 }
 body,h1 { margin: 0 }
+body {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 33%, #0e5038, var(--fir) 68%, #042a21);
+}
+body::before, body::after, #snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  content: "";
+  background: url("paper.webp?v=paper7") repeat center / 220px 220px;
+  mix-blend-mode: soft-light;
+  opacity: .11;
+}
+#snowfall { width: 100%; height: 100% }
+body::after {
+  content: "";
+  position: absolute;
+  top: auto;
+  height: var(--banks);
+  background: url("snowdrifts.svg?v=snow8") center bottom / 100% 100% no-repeat;
+}
 svg {
   width: 1.22em;
   height: 1.22em;
@@ -33,15 +61,15 @@ a:focus-visible,button:focus-visible { outline: 2px solid currentColor; outline-
 header a,footer a,.links,address { display: inline-flex; align-items: center; gap: .55em }
 header a,footer a { min-height: 44px }
 .page {
-  width: min(93%, max(795px, 163vh - 108px), 1840px);
-  width: min(93%, max(795px, 163svh - 108px), 1840px);
+  width: min(93%, max(795px, 157vh - 130px), 1840px);
+  width: min(93%, max(795px, 157svh - 130px), 1840px);
   margin-inline: auto;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: 1rem;
+  padding-block: 1rem var(--banks);
 }
 header {
   display: grid;
@@ -50,19 +78,28 @@ header {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--paper);
-  margin-bottom: 4.5%;
+  margin-bottom: 4.2%;
+}
+.scrolled header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 -100vw);
+  box-shadow: 0 0 0 100vw var(--fir);
+  background: var(--fir);
+  z-index: -1;
 }
 .studio { justify-self: start; gap: .32em; font-size: 1.23rem; letter-spacing: -.045em; font-weight: 640 }
-.studio svg { width: 1.75em; height: 1.75em; margin-left: -.29em; color: var(--red) }
+.studio img { filter: drop-shadow(0 0 0 #f36a4f) drop-shadow(0 0 0 #f36a4f) }
 h1 { font: 500 clamp(34px,min(3.6vw,5.3vh),70px)/1.14 Book, Georgia, serif; letter-spacing: -.043em }
-h1 em { font-weight: 450 }
+h1 em { font-weight: 510; color: var(--red) }
 .links { justify-self: end; gap: clamp(14px,1.8vw,36px); font-size: .96rem; white-space: nowrap }
-.contact { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px }
-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4.5% }
+.contact { background: var(--berry); border-radius: 2em; padding-inline: 1.25em; font-weight: 550 }
+.phone svg, address svg:not(.out) { color: var(--red) }
+footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4.2% }
 address { font-style: normal; gap: clamp(24px,2.4vw,52px) }
 .out { width: 1em; margin-left: -.32em }
-small { font-size: .87rem; color: #53675d }
+small { font-size: max(14px, .87rem) }
 small a { font-weight: 570 }
 
 /* The short side of a portrait is 4 units, a landscape is 9. Each row totals 25. */
@@ -83,7 +120,8 @@ small a { font-weight: 570 }
 .row:first-child img { top: auto; bottom: 0 }
 .card:focus-visible { outline-color: var(--red) }
 @media (hover: hover) and (pointer: fine) {
-  header a:hover,footer a:hover { color: var(--red) }
+  header a:not(.contact):hover,footer a:hover { color: #ff9a8b }
+  .contact:hover, #close:hover { background-color: #d0332c }
   .card { transition: flex-grow .29s cubic-bezier(.22,.7,.22,1) }
   .card:hover { flex-grow: 4.8 }
   .card.wide:hover { flex-grow: 11.25 }
@@ -105,8 +143,9 @@ small a { font-weight: 570 }
   .studio { font-size: 1.1rem }
 }
 @media (max-width: 690px) {
-  :root { --gap: clamp(8px,2.5vw,14px); scroll-padding-top: 7rem }
-  .page { width: calc(100% - 2.6 * var(--gap)); justify-content: start; padding-block: 0 calc(.8rem + env(safe-area-inset-bottom)) }
+  :root { --gap: clamp(9px,2.8vw,14px); --banks: clamp(48px,13vw,74px); scroll-padding-top: 7rem }
+  .page { width: calc(100% - 2.6 * var(--gap)); justify-content: start; padding-block: 0 calc(var(--banks) + env(safe-area-inset-bottom)) }
+  .contact { min-height: 38px; padding-inline: .95em }
   header { grid-template-columns: 1fr auto; padding-block: max(.35rem,env(safe-area-inset-top)) .8rem; margin-bottom: 4px }
   h1 { grid-area: 2 / 1 / 3 / -1; font-size: min(8.05vw,42px); text-align: center; margin-top: .22em }
   .links { gap: .2rem }
@@ -173,7 +212,7 @@ dialog::backdrop { background: transparent }
   /* The flight and magnification stay outside the card's 3D space. */
   transform-origin: center;
 }
-#frame:focus-visible { outline: 2px solid var(--paper); outline-offset: 6px }
+#frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px }
 .turning #frame, .turning .lightbox { cursor: grabbing }
 .shadow, #paper, .face, .face::before, .face::after {
   position: absolute;
@@ -245,7 +284,7 @@ dialog::backdrop { background: transparent }
 /* Keep the controls still while the card rotates. */
 .bar, #close {
   position: absolute;
-  background: var(--paper);
+  background: var(--fir);
   color: var(--ink);
   box-shadow: 0 3px 18px #14140b2b, 0 1px 3px #14140b14;
   opacity: 0;
@@ -276,12 +315,13 @@ button {
 }
 button svg { width: 22px; height: 22px; grid-area: 1/1 }
 #close {
+  background: var(--berry);
   position: fixed;
   top: max(14px, env(safe-area-inset-top));
   right: max(16px, env(safe-area-inset-right));
 }
 #flip { width: auto; display: flex; gap: 8px; padding-inline: 16px; position: relative; border-radius: 24px; font: 500 15px Onest, Arial, sans-serif }
-#flip::before, #flip::after { content: ""; position: absolute; top: 12px; bottom: 12px; width: 1px; background: #183d3433 }
+#flip::before, #flip::after { content: ""; position: absolute; top: 12px; bottom: 12px; width: 1px; background: #ffffff4d }
 #flip::before { left: 0 }
 #flip::after { right: 0 }
 #counter { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px }
@@ -289,7 +329,7 @@ button svg { width: 22px; height: 22px; grid-area: 1/1 }
 #zoom[aria-pressed=true] .plus { display: none }
 .previous svg { transform: rotate(180deg) }
 @media (hover: hover) and (pointer: fine) {
-  .bar button:hover, #close:hover { color: var(--red); background-color: #f5eee2 }
+  .bar button:not(#close):hover { color: #ff867c; background-color: #ffffff10 }
 }
 @media (max-width: 690px) and (orientation: portrait) {
   dialog { --gutter: 2.3vw }

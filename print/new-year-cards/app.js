@@ -20,7 +20,7 @@ function urlFor(s) {
 function paint(node,s,thumb=false) {
   node.style.aspectRatio=s.trim.join(' / ');
   let base=node.querySelector('.base');
-  const src='art/'+s.id+(thumb?'-sm':'')+'.webp?v=w3';
+  const src='art/'+s.id+(thumb?'-sm':'')+'.webp?v='+(s.id==='01b-branches'?'w3b':'w3');
   if(!base){base=el('img','base');base.alt='';base.decoding='async';base.loading=thumb?'lazy':'eager';node.prepend(base)}
   if(!thumb)base.alt=s.desc;
   base.width=s.trim[0];base.height=s.trim[1];
@@ -124,7 +124,7 @@ function showRound(){
   found=false;$('choices').replaceChildren();$('hunt-status').textContent='';$('hunt-next').hidden=true;
   const r=rounds[round];$('round').textContent=(round+1)+' из '+rounds.length+' · '+r.title;
   r.labels.forEach((label,i)=>{
-    const b=el('button');b.type='button';b.setAttribute('aria-label',label);const img=el('img');img.width=240;img.height=240;img.alt=label;img.loading='lazy';img.src='art/hunt-'+round+'-'+i+'.webp?v=w3';b.append(img);$('choices').append(b);
+    const b=el('button');b.type='button';b.setAttribute('aria-label',label);const img=el('img');img.width=240;img.height=240;img.alt=label;img.loading='lazy';img.src='art/hunt-'+round+'-'+i+'.webp?v=w3b';b.append(img);$('choices').append(b);
     b.onclick=()=>{
       if(found)return;
       if(i!==r.correct){b.dataset.state='miss';$('hunt-status').textContent='Посмотрите ещё раз.';return}

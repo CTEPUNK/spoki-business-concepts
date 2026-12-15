@@ -15,8 +15,8 @@
   <meta property="og:image:alt" content="Ночная ярмарка">
   <link rel="canonical" href="https://ctepunk.github.io/spoki-business-concepts/print/new-year-cards/">
   <link rel="icon" href="favicon.svg?v=moon" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=gallery6">
-  <script defer src="app.js?v=gallery6b"></script>
+  <link rel="stylesheet" href="style.css?v=paper7">
+  <script defer src="app.js?v=paper7"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -83,16 +83,32 @@
   </div>
   <dialog id="viewer" aria-label="Просмотр открыток">
     <div class="lightbox">
-      <div class="bar">
-        <span id="counter" role="status" aria-live="polite" aria-atomic="true"></span>
-        <button id="zoom" aria-label="Увеличить" aria-pressed="false"><svg aria-hidden="true"><use href="#glass"/></svg><svg class="plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6.8v6.4"/></svg></button>
-        <button id="close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
-      </div>
       <div id="window">
-        <div id="frame"><img id="large" alt="" draggable="false"></div>
+        <div id="frame" role="button" tabindex="0" aria-label="Увеличить открытку" aria-describedby="instructions">
+          <div class="shadow" aria-hidden="true"></div>
+          <div id="paper">
+            <div class="face front">
+              <img id="large" alt="" draggable="false">
+              <div class="shine" aria-hidden="true"></div>
+            </div>
+            <div class="face back" aria-hidden="true"></div>
+            <div class="edge left"></div><div class="edge right"></div>
+            <div class="edge top"></div><div class="edge bottom"></div>
+          </div>
+        </div>
       </div>
-      <button class="previous" aria-label="Предыдущая открытка"><svg aria-hidden="true"><use href="#arr"/></svg></button>
-      <button class="next" aria-label="Следующая открытка"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+      <p id="instructions" hidden>Потяните за открытку, чтобы вращать её. С клавиатуры используйте Shift и стрелки. Пробел переворачивает открытку, Home возвращает её лицевой стороной.</p>
+      <div class="bar">
+        <button class="previous" aria-label="Предыдущая открытка"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+        <span id="counter" role="status" aria-live="polite" aria-atomic="true"></span>
+        <button class="next" aria-label="Следующая открытка"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+        <button id="flip" aria-label="Перевернуть" title="Перевернуть открытку">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 15v6h12v-6"/><path d="M3.6 10C2.5 10.6 2 11.3 2 12c0 1.8 4.5 3.3 10 3.3S22 13.8 22 12c0-.7-.5-1.4-1.6-2M11 12.4l3 2.8-3 2.8"/></svg>
+          <span>Перевернуть</span>
+        </button>
+        <button id="zoom" aria-label="Увеличить" title="Увеличить" aria-pressed="false"><svg aria-hidden="true"><use href="#glass"/></svg><svg class="plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6.8v6.4"/></svg></button>
+        <button id="close" aria-label="Закрыть" title="Закрыть (Esc)" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+      </div>
     </div>
   </dialog>
 </body>

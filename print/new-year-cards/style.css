@@ -84,7 +84,6 @@ small a { font-weight: 570 }
 .card:focus-visible { outline-color: var(--red) }
 @media (hover: hover) and (pointer: fine) {
   header a:hover,footer a:hover { color: var(--red) }
-  button:hover { background-color: #ffffff1c }
   .card { transition: flex-grow .29s cubic-bezier(.22,.7,.22,1) }
   .card:hover { flex-grow: 4.8 }
   .card.wide:hover { flex-grow: 11.25 }
@@ -132,8 +131,12 @@ small a { font-weight: 570 }
 }
 html:has(dialog[open]) { overflow: hidden }
 dialog {
-  background: #101915;
-  color: #fffdf6;
+  --rim: max(clamp(76px, 9vh, 108px), calc(env(safe-area-inset-bottom) + 65px), env(safe-area-inset-top));
+  --gutter: max(clamp(14px, 3.6vw, 75px), env(safe-area-inset-left), env(safe-area-inset-right));
+  background: transparent;
+  color: var(--ink);
+  position: fixed;
+  inset: 0;
   padding: 0;
   border: none;
   margin: 0;
@@ -141,60 +144,184 @@ dialog {
   height: 100%;
   max-width: none;
   max-height: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
-dialog::backdrop { background: #101915 }
+dialog::backdrop { background: transparent }
 .lightbox {
   height: 100%;
-  display: grid;
-  grid-template-columns: minmax(60px,6vw) minmax(0,1fr) minmax(60px,6vw);
-  grid-template-rows: 1fr;
-  padding: max(12px,env(safe-area-inset-top)) env(safe-area-inset-right) max(12px,env(safe-area-inset-bottom)) env(safe-area-inset-left);
   position: relative;
+  touch-action: none;
+  transition: background-color .25s;
 }
-.bar { display: contents }
-#counter { grid-area: 1/1; justify-self: center; align-self: start; line-height: 48px; font-variant-numeric: tabular-nums; font-size: 14px }
+.ready .lightbox { background: rgb(12 19 18 / 33%) }
+#window {
+  position: absolute;
+  inset: var(--rim) var(--gutter);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+#frame {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  /* The flight and magnification stay outside the card's 3D space. */
+  transform-origin: center;
+}
+#frame:focus-visible { outline: 2px solid var(--paper); outline-offset: 6px }
+.turning #frame, .turning .lightbox { cursor: grabbing }
+.shadow, #paper, .face, .face::before, .face::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.shadow {
+  background: rgb(20 12 5 / 34%);
+  filter: blur(17px);
+}
+#paper {
+  transform-style: preserve-3d;
+  /* Each side is offset by half the stock thickness. */
+  --half: clamp(.65px, .115vmax, 1.25px);
+}
+.face, .edge {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.face {
+  overflow: hidden;
+  background: #fff7e8;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px #20140940, 0 6px 14px #20140921;
+}
+.front { transform: translateZ(var(--half)) }
+.back { transform: rotateY(180deg) translateZ(var(--half)) }
+#large { display: block; width: 100%; height: 100%; -webkit-user-drag: none }
+.face::before {
+  content: "";
+  background: linear-gradient(125deg, #51362355, #261c15cc);
+  opacity: var(--shade, 0);
+}
+.face::after {
+  content: "";
+  background: url("paper.webp?v=paper7") repeat center / 208px 208px;
+}
+.front::after { opacity: .18; mix-blend-mode: soft-light }
+.back::after { opacity: .105 }
+.shine {
+  position: absolute;
+  inset: -90%;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    transparent 25%, rgb(226 240 255 / 8%) 34%, rgb(255 253 242 / 31%) 45%,
+    rgb(255 252 237 / 46%) 49%, rgb(255 249 225 / 36%) 52%,
+    rgb(255 239 214 / 11%) 60%, transparent 73%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.edge { position: absolute; background: #e9dec7 }
+.edge.left, .edge.right {
+  top: 0;
+  bottom: 0;
+  width: calc(2 * var(--half));
+}
+.edge.top, .edge.bottom {
+  left: 0;
+  right: 0;
+  height: calc(2 * var(--half));
+}
+.edge.left { left: calc(-1 * var(--half)); transform: rotateY(-90deg) }
+.edge.right { right: calc(-1 * var(--half)); transform: rotateY(90deg); background: #cebea3 }
+.edge.top { top: calc(-1 * var(--half)); transform: rotateX(90deg); background: #fff4de }
+.edge.bottom { bottom: calc(-1 * var(--half)); transform: rotateX(-90deg); background: #c4b49b }
+.zoomed #paper { transform-style: flat }
+.zoomed .back, .zoomed .edge, .zoomed .shadow, .zoomed .front::after { display: none }
+
+/* Keep the controls still while the card rotates. */
+.bar, #close {
+  position: absolute;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 3px 18px #14140b2b, 0 1px 3px #14140b14;
+  opacity: 0;
+  transition: opacity .18s;
+}
+.ready .bar, #close { opacity: 1 }
+.bar {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 30px;
+  bottom: max(13px, env(safe-area-inset-bottom));
+  width: max-content;
+  inset-inline: 0;
+  margin-inline: auto;
+}
 button {
   border: 0;
   padding: 0;
   background: none;
   color: inherit;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  align-self: center;
-  justify-self: center;
   cursor: pointer;
 }
-button svg { width: 25px; height: 25px; grid-area: 1/1 }
-#close,#zoom { grid-area: 1/3; align-self: start }
-#zoom { margin-top: 54px }
-#zoom[aria-pressed=true] .plus { display: none }
-.previous { grid-area: 1/1 }
-.previous svg { transform: rotate(180deg) }
-.next { grid-area: 1/3 }
-#window { grid-area: 1/2; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pinch-zoom pan-y }
-#window::-webkit-scrollbar { display: none }
-#frame { display: grid; place-items: center; min-width: 100%; min-height: 100%; width: max-content }
-#large { display: block; user-select: none; -webkit-user-drag: none; cursor: pointer; background-size: 100% 100% }
-#window.zoomed { touch-action: manipulation }
-@media (max-width: 700px) and (orientation: portrait) {
-  .lightbox {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 56px minmax(0,1fr) 60px;
-    padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
-  }
-  .bar { grid-area: 1/1/2/-1; display: flex; align-items: center; padding-inline: 1rem .35rem }
-  #counter { position: static; margin-right: auto }
-  #zoom,#close { margin: 0; align-self: center }
-  #window { grid-area: 2/1/3/-1 }
-  .previous { grid-area: 3/1; justify-self: end; margin-right: .8rem }
-  .next { grid-area: 3/2; justify-self: start; margin-left: .8rem }
+button svg { width: 22px; height: 22px; grid-area: 1/1 }
+#close {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
 }
-@media (max-height: 385px) and (orientation: landscape) {
-  .next,.previous { align-self: end }
+#flip { width: auto; display: flex; gap: 8px; padding-inline: 16px; position: relative; border-radius: 24px; font: 500 15px Onest, Arial, sans-serif }
+#flip::before, #flip::after { content: ""; position: absolute; top: 12px; bottom: 12px; width: 1px; background: #183d3433 }
+#flip::before { left: 0 }
+#flip::after { right: 0 }
+#counter { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px }
+#zoom { margin-inline: 2px }
+#zoom[aria-pressed=true] .plus { display: none }
+.previous svg { transform: rotate(180deg) }
+@media (hover: hover) and (pointer: fine) {
+  .bar button:hover, #close:hover { color: var(--red); background-color: #f5eee2 }
+}
+@media (max-width: 690px) and (orientation: portrait) {
+  dialog { --gutter: 2.3vw }
+  .card.wide.lifted img { visibility: hidden }
+}
+@media (max-width: 1240px), (max-aspect-ratio: 1/1), (max-height: 550px) {
+  #close { position: static; box-shadow: none }
+}
+@media (max-width: 430px) and (orientation: portrait) {
+  #counter { min-width: 44px }
+  #flip { padding-inline: 10px; gap: 6px; font-size: 14px }
+  #zoom { margin: 0 }
+}
+@media (max-width: 374px) {
+  #flip { padding-inline: 12px }
+  #flip span { display: none }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  dialog {
+    --rim: 4vh;
+    --gutter: max(82px, calc(61px + env(safe-area-inset-right)), env(safe-area-inset-left));
+  }
+  .bar { bottom: max(8px, env(safe-area-inset-bottom)); right: max(9px, env(safe-area-inset-right)); left: auto; flex-direction: column }
+  #flip { width: 44px; padding-inline: 0; justify-content: center }
+  #flip::before, #flip::after, #flip span { display: none }
+  #zoom { margin: 0 }
+  #counter { min-width: 0; font-size: 12px }
+}
+@media (max-height: 300px) and (orientation: landscape) {
+  .bar { flex-direction: row; inset-inline: 0 }
+  dialog { --rim: max(63px, calc(env(safe-area-inset-bottom) + 60px)); --gutter: 3vw }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card, .card img { transition: none }
+  .card, .card img, .lightbox, .bar, #close { transition: none }
 }

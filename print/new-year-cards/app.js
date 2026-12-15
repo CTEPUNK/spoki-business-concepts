@@ -1,15 +1,13 @@
 'use strict';
 
 const allCards = Array.from(document.querySelectorAll('.card'));
-let cards = allCards;
-const tablet = matchMedia('(min-width: 691px) and ((max-width: 860px) or (max-aspect-ratio: 1/1))');
+const cards = allCards;
 const viewer = document.querySelector('#viewer');
 const counter = document.querySelector('#counter');
 const viewport = document.querySelector('#window');
 const large = document.querySelector('#large');
-const zoomButton = document.querySelector('#zoom');
 let index = 0;
-let zoomed = false;
+let restingSide;
 
 const stage = viewer.querySelector('.lightbox');
 const frame = document.querySelector('#frame');
@@ -19,9 +17,8 @@ const shadow = frame.querySelector('.shadow');
 const flipButton = document.querySelector('#flip');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const front = [0, 0, 0, 1], back = [0, 1, 0, 0];
-const magnification = 2.45;
 let pose = front, turningBack = false, closing = false;
-let width, height, limitX, limitY, panX, panY, animation, drag;
+let width, height, limitX, limitY, animation, drag;
 const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
 // Unit quaternions let a drag keep turning around screen axes even after a flip.
@@ -77,12 +74,41 @@ function render(q) {
   }
 }
 
+const poems = {
+  '01a-tree': ['Фёдор Тютчев', `Чародейкою Зимою
+Околдован, лес стоит —
+И под снежной бахромою,
+Неподвижною, немою,
+Чудной жизнью он блестит.`],
+  '03-hearth': ['Александр Пушкин', `Вся комната янтарным блеском
+Озарена. Весёлым треском
+Трещит затопленная печь.`],
+  '06-window': ['Иван Суриков', `Вот моя деревня:
+Вот мой дом родной;
+Вот качусь я в санках
+По горе крутой…`],
+  '07-pond': ['Александр Пушкин', `Опрятней модного паркета
+Блистает речка, льдом одета.
+Мальчишек радостный народ
+Коньками звучно режет лёд…`]
+};
+const verse = paper.querySelector('.verse');
+const storeMark = paper.querySelector('.shop-mark');
+function typeset(card, box = verse) {
+  const poem = poems[card.dataset.card];
+  box.hidden = !poem;
+  box.querySelector('p').textContent = poem?.[1] || '';
+  box.querySelector('cite').textContent = poem?.[0] || '';
+}
+
 function updateLabel() {
-  const action = zoomed ? 'Уменьшить' : 'Увеличить';
-  zoomButton.title = action;
-  zoomButton.setAttribute('aria-label', action);
-  zoomButton.setAttribute('aria-pressed', String(zoomed));
-  frame.setAttribute('aria-label', large.alt + (turningBack ? '. Оборот' : '') + '. ' + action);
+  const side = turningBack ? 'Оборот' : 'Лицевая сторона';
+  const description = [large.alt, side];
+  if (turningBack) {
+    if (!verse.hidden) description.push(verse.querySelector('p').textContent, verse.querySelector('cite').textContent);
+    if (storeMark) description.push(storeMark.alt);
+  }
+  frame.setAttribute('aria-label', description.concat('Перевернуть').join('. '));
 }
 
 function stopMotion() {
@@ -106,13 +132,13 @@ function animate(ms, step, complete) {
 function turnTo(target) {
   if (closing) return;
   stopMotion();
-  setZoom(false);
   const start = pose;
   animate(430, t => render(blend(start, target, t * t * (3 - 2 * t))));
 }
 
 function flip() {
-  turnTo(turningBack ? front : back);
+  restingSide = restingSide === back ? front : back;
+  turnTo(restingSide);
 }
 
 // The moving copy starts at the visible image bounds, including the gallery's hover enlargement.
@@ -165,33 +191,6 @@ function sizeImage() {
   frame.style.width = width + 'px';
   frame.style.height = height + 'px';
   render(pose);
-  if (zoomed) pan(0, 0);
-}
-
-function pan(x, y) {
-  const extraX = Math.max(0, (width * magnification - viewport.clientWidth) / 2);
-  const extraY = Math.max(0, (height * magnification - viewport.clientHeight) / 2);
-  panX = clamp(x, extraX);
-  panY = clamp(y, extraY);
-  frame.style.transform = `translate(${panX}px, ${panY}px) scale(${magnification})`;
-}
-
-function setZoom(value, x = 0, y = 0) {
-  flattenPaper?.();
-  zoomed = value;
-  viewport.classList.toggle('zoomed', value);
-  if (value) pan(x, y);
-  else frame.style.removeProperty('transform');
-  updateLabel();
-}
-
-function toggleZoom(event) {
-  if (closing) return;
-  stopMotion();
-  const x = event ? (innerWidth / 2 - event.clientX) * magnification : 0;
-  const y = event ? (innerHeight / 2 - event.clientY) * magnification : 0;
-  render(turningBack ? back : front);
-  setZoom(!zoomed, x, y);
 }
 
 function display(i) {
@@ -206,6 +205,8 @@ function display(i) {
   const origin = thumb.getBoundingClientRect();
   card.classList.add('lifted');
   large.alt = thumb.alt;
+  large.classList.toggle('matted', thumb.classList.contains('matted'));
+  typeset(card);
   // Keep the selected card visible even on a slow connection.
   large.removeAttribute('src');
   large.src = thumb.src;
@@ -221,8 +222,8 @@ function display(i) {
   full.src = card.href;
   counter.textContent = (index + 1) + ' / ' + cards.length;
   if (!viewer.open) viewer.showModal();
-  setZoom(false);
-  pose = front;
+  restingSide = pose = front;
+  updateLabel();
   sizeImage();
   viewer.classList.add('ready');
   if (opening) fly(origin, false);
@@ -251,9 +252,6 @@ function closeViewer() {
   closing = true;
   stopDrag();
   cancelAnimationFrame(animation);
-  const previousTransform = frame.style.transform;
-  setZoom(false);
-  frame.style.transform = previousTransform;
   viewer.classList.remove('ready');
   fly(cards[index].querySelector('img').getBoundingClientRect(), true);
 }
@@ -281,17 +279,16 @@ function grab(event) {
   if (closing || event.button !== 0 || event.target.closest('button, .bar')) return;
   const {clientX:x, clientY:y, pointerId:id} = event;
   if (drag) {
-    if (drag.onCard && !zoomed && !drag.second) {
+    if (drag.onCard && !drag.second) {
       drag.second = {id, x, y};
       drag.moved = true;
-      drag.velocity = null;
       stage.setPointerCapture(id);
     }
     return;
   }
   const onCard = frame.contains(event.target);
-  if (onCard && !zoomed) stopMotion();
-  drag = {id, x, y, fromX:x, fromY:y, time:event.timeStamp, onCard, moved:false};
+  if (onCard) stopMotion();
+  drag = {id, x, y, fromX:x, fromY:y, onCard, moved:false};
   stage.setPointerCapture(id);
 }
 
@@ -310,15 +307,10 @@ function move(event) {
     return;
   }
   const dx = x - drag.x, dy = y - drag.y;
-  if (zoomed) pan(panX + dx, panY + dy);
-  else {
-    const gain = 180 / Math.min(580, Math.max(210, Math.min(width,height) * .82));
-    const angles = event.shiftKey ? [0, 0, dx * gain] : [-dy * gain, dx * gain, 0];
-    render(compose(rotation(...angles), pose));
-    const dt = Math.max(12, event.timeStamp - drag.time);
-    drag.velocity = angles.map(value => value / dt);
-  }
-  Object.assign(drag, {x, y, time:event.timeStamp});
+  const gain = 180 / Math.min(580, Math.max(210, Math.min(width,height) * .82));
+  const angles = event.shiftKey ? [0, 0, dx * gain] : [-dy * gain, dx * gain, 0];
+  render(compose(rotation(...angles), pose));
+  Object.assign(drag, {x, y});
 }
 
 function release(event) {
@@ -328,37 +320,25 @@ function release(event) {
     return;
   }
   if (event.pointerId !== drag.id) return;
-  const {onCard, moved, fromX, fromY, velocity, time} = drag;
+  if (drag.second && event.type === 'pointerup') {
+    Object.assign(drag,drag.second);
+    drag.second = null;
+    return;
+  }
+  const {onCard, moved, fromX, fromY} = drag;
   stopDrag();
+  if (onCard) {
+    if (moved || event.type !== 'pointerup') turnTo(restingSide);
+    else flip();
+    return;
+  }
   if (event.type !== 'pointerup') return;
-  if (!moved) {
-    if (onCard) toggleZoom(event);
-    else dismiss();
-    return;
-  }
-  if (!onCard) {
-    const dx = event.clientX - fromX, dy = event.clientY - fromY;
-    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.35)) show(index + (dx < 0 ? 1 : -1));
-    return;
-  }
-  if (!velocity || zoomed || reduceMotion.matches || event.timeStamp - time > 75) return;
-  const coast = Math.min(68, 28 / Math.hypot(...velocity));
-  const start = pose;
-  animate(220, t => {
-    const angles = velocity.map(v => v * coast * (1 - (1 - t) ** 3));
-    render(compose(rotation(...angles), start));
-  });
+  if (!moved) return dismiss();
+  const dx = event.clientX - fromX, dy = event.clientY - fromY;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.35)) show(index + (dx < 0 ? 1 : -1));
 }
 
 if (typeof viewer.showModal === 'function') {
-  function updateOrder() {
-    const selected = cards[index];
-    cards = tablet.matches ? [0, 1, 3, 4, 2, 7, 5, 6, 8, 9].map(i => allCards[i]) : allCards;
-    index = cards.indexOf(selected);
-    if (viewer.open) counter.textContent = (index + 1) + ' / ' + cards.length;
-  }
-  updateOrder();
-  tablet.addEventListener('change', updateOrder);
   allCards.forEach(card => card.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
@@ -371,7 +351,6 @@ if (typeof viewer.showModal === 'function') {
   viewer.querySelector('.previous').addEventListener('click', () => show(index - 1));
   viewer.querySelector('.next').addEventListener('click', () => show(index + 1));
   viewer.querySelector('#close').addEventListener('click', dismiss);
-  zoomButton.addEventListener('click', () => toggleZoom());
   flipButton.addEventListener('click', flip);
   viewer.addEventListener('cancel', event => {
     event.preventDefault();
@@ -380,16 +359,12 @@ if (typeof viewer.showModal === 'function') {
   viewer.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const key = event.key;
-    if (key === 'Home') turnTo(front);
-    else if (key === 'f' || key === 'а' || (key === ' ' && event.target === frame)) flip();
-    else if (key === 'Enter' && event.target === frame) toggleZoom();
-    else if (key === '+' || key === '=' || key === '-') {
-      if (zoomed === (key === '-')) toggleZoom();
-    } else if (key.startsWith('Arrow')) {
+    if (key === 'Home') turnTo(restingSide = front);
+    else if (key === 'f' || key === 'а' || ((key === ' ' || key === 'Enter') && event.target === frame)) flip();
+    else if (key.startsWith('Arrow')) {
       const dx = Number(key === 'ArrowRight') - Number(key === 'ArrowLeft');
       const dy = Number(key === 'ArrowDown') - Number(key === 'ArrowUp');
       if (event.shiftKey) turnTo(compose(rotation(-dy * 25, dx * 25), pose));
-      else if (zoomed) pan(panX - dx * 85, panY - dy * 85);
       else if (dx) show(index + dx);
       else turnTo(compose(rotation(-dy * 25, 0), pose));
     } else return;
@@ -400,13 +375,7 @@ if (typeof viewer.showModal === 'function') {
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
   stage.addEventListener('lostpointercapture', release);
-  frame.addEventListener('click', event => { if (event.detail === 0) toggleZoom() });
-  stage.addEventListener('wheel', event => {
-    if (zoomed && !event.ctrlKey) {
-      event.preventDefault();
-      pan(panX - event.deltaX, panY - event.deltaY);
-    }
-  }, { passive: false });
+  frame.addEventListener('click', event => { if (event.detail === 0) flip() });
   syncURL();
 }
 

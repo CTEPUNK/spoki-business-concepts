@@ -96,7 +96,7 @@
 
   function tick(now) {
     timer = 0;
-    if (!viewer.open || closing || zoomed || reduceMotion.matches) return reset();
+    if (!viewer.open || closing || reduceMotion.matches) return reset();
     const dt = last ? Math.min(.042, (now-last)/1000) : .016;
     last = now;
     const k = 1 - Math.exp(-dt*17);
@@ -120,7 +120,7 @@
     if (!timer && (value || parts.length)) timer=requestAnimationFrame(tick);
   }
   function hover(e) {
-    if (e.pointerType==='touch' || !viewer.open || closing || zoomed || drag ||
+    if (e.pointerType==='touch' || !viewer.open || closing || drag ||
         reduceMotion.matches || frame.style.transform || !large.complete || !large.naturalWidth) return;
     const rect = frame.getBoundingClientRect();
     const mx = e.clientX - rect.left - rect.width/2;
@@ -145,6 +145,6 @@
   reduceMotion.addEventListener('change',reset);
   window.addEventListener('blur',reset);
   large.addEventListener('load',()=>{
-    for(const img of curl.querySelectorAll('img')) img.src=large.src;
+    for(const img of curl.querySelectorAll('.front img')) img.src=large.src;
   });
 })();

@@ -145,9 +145,66 @@
     ctx.restore();
   }
 
-  function tail(side, progress, tug, dx, dy) {
+  // Invert the tilted canvas plane once on pickup. Distances are in the same
+  // 400 x 600 units as the satin, even when the viewport is much wider.
+  function inSilkPlane(clientX, clientY, m) {
+    const x=clientX-layout.w/2, y=clientY-layout.h/2;
+    const a=m.m11-x*m.m14, b=m.m21-x*m.m24, u=x*m.m44-m.m41;
+    const c=m.m12-y*m.m14, d=m.m22-y*m.m24, v=y*m.m44-m.m42;
+    const k=400/layout.cardWidth/(a*d-b*c);
+    return {x:(u*d-v*b)*k, y:(v*a-u*c)*k+18};
+  }
+
+  // Pin a point of the strip to the finger. There is slack between knot and
+  // grip and a short free tip beyond it. The hems follow the local normal.
+  function tensioned(side, progress, run, shape) {
+    const {x,y,startX,startY,distance,release}=grip;
+    const loosen=smooth(0,.37,progress);
+    const reach=Math.hypot(startX,startY);
+    const after=Math.max(24,Math.min(137,253-reach));
+    const px=x-side*19*loosen;
+    const py=y-7*loosen;
+    const len=Math.max(1,Math.hypot(px,py));
+    const ux=px/len, uy=py/len;
+    const tension=smooth(60,360,len);
+    const drop=(33*(1-tension)+7)*Math.min(1,len/95);
+    const blend=smooth(0,44,distance);
+    const trail=sin(release);
+    const loose=smooth(0,.80,release);
+    const points=[];
+    for(let i=0;i<=16;i++) {
+      const t=i/16;
+      const q=t*6;
+      const left=shape[Math.floor(q)],right=shape[Math.ceil(q)];
+      const initialX=side*mix(left[0]+left[2],right[0]+right[2],q%1)*.5;
+      const initialY=mix(left[1]+left[3],right[1]+right[3],q%1)*.5;
+      const f=Math.min(1,i/12);
+      const end=Math.max(0,(i-12)/4);
+      const wave=Math.sin(f*Math.PI);
+      const slide=side*(1-t*.45)*run*520;
+      // The hand is station 12. The loose tail rolls outward on release.
+      const tx=f*px+ux*end*after*(1-end*.55)+wave*(side*drop*.47+Math.sin(f*6)*5);
+      const ty=f*py+uy*end*after*(1-end*.55)+after*.65*end*end+wave*drop;
+      const X=mix(initialX,tx,blend)+slide+ux*trail*46*t;
+      const Y=mix(initialY,ty,blend)+run*run*t*430+loose*t*86+trail*Math.sin(6*t)*24;
+      points.push([X,Y]);
+    }
+    const rows=points.map(([x,y],i)=>{
+      const a=points[Math.max(0,i-1)],b=points[Math.min(16,i+1)];
+      const dx=b[0]-a[0], dy=b[1]-a[1], t=i/16;
+      const h=(18+7*t+3*Math.sin(t*9+progress*2)) / Math.max(.01,Math.hypot(dx,dy));
+      const light=.84+.17*Math.sin(t*11+progress*4)-.35*(1-smooth(0,.18,t));
+      return [x-dy*h,y+dx*h,x+dy*h,y-dx*h,light];
+    });
+    ctx.save();
+    ctx.globalAlpha=1-smooth(.66,1,run);
+    ribbon(rows,{fan:true,shadow:10});
+    ctx.restore();
+  }
+
+  function tail(side, progress, tug) {
     const pull=smooth(0,.39,progress);
-    const run=smooth(.31,.89,progress);
+    const run=grip ? smooth(.025,.76,grip.release) : smooth(.31,.89,progress);
     if (run>=1) return;
     const engaged=side===tug;
     const shorter=side===-1;
@@ -158,14 +215,15 @@
       [-6,6,19,2,.35],[13,42,55,13,.62],[48,85,86,42,1.16],
       [72,106,121,73,.79],[84,147,140,132,.61],[89,184,150,175,1.11],[106,227,160,204,1.01]
     ];
+    if (engaged && grip) return tensioned(side,progress,run,shape);
     const rows=shape.map(([x,y,u,v,s],i)=>{
       const t=i/(shape.length-1);
       const slack=engaged?pull:pull*.27;
       const bend=slack*t*t;
       const drift=run*520*(1-t*.315);
       const ripple=52*sin(run)*Math.sin(t*5+run*5);
-      const x0=drift + (engaged ? Math.min(142,Math.abs(dx)+80*pull) : 50*pull)*t+20*bend;
-      const y0=32*run+465*run*run*t + ripple + (engaged ? (dy+63*pull)*t : -22*pull*t);
+      const x0=drift + (engaged ? 80*pull : 50*pull)*t+20*bend;
+      const y0=32*run+465*run*run*t + ripple + (engaged ? 63*pull*t : -22*pull*t);
       return [side*(x0+x),y+y0,side*(x0+u-16*sin(run)),v+y0,s+.12*Math.sin(t*8+progress*6)];
     });
     ctx.save();
@@ -174,17 +232,38 @@
     ctx.restore();
   }
 
-  function satin(progress, side, dx=0, dy=0) {
-    moving = progress > 0;
-    // Extra transparent area is only needed while the two tails are loose.
-    const pixels=moving ? Math.min(1160, Math.round(size*3.5)) : restingPixels;
-    if(silk.width!==pixels || silk.height!==pixels) silk.width=silk.height=pixels;
+  function satin(progress, side) {
+    moving=progress>0 || !!grip;
+    // Extend the drawing plane beyond the gift while the pointer is captured,
+    // without allocating a full-screen canvas for the pulsing idle pose.
+    const scale=layout.cardWidth/400;
+    let pixels=moving?Math.min(1160,Math.round(size*3.5)):restingPixels;
+    let w=pixels,h=pixels,px=pixels/(moving?1200:640);
+    if (grip) {
+      const cw=Math.ceil(Math.max(3*layout.cardWidth,1.45*layout.w+70));
+      const ch=Math.ceil(Math.max(3*layout.cardWidth,1.45*layout.h+70));
+      const density=Math.min(1.15,2500/Math.max(cw,ch));
+      w=Math.round(cw*density);h=Math.round(ch*density);
+      px=density*scale;
+      if(silk.width!==w || silk.height!==h) {
+        silk.style.width=cw+'px';
+        silk.style.height=ch+'px';
+        silk.style.margin=(-ch/2)+'px 0 0 '+(-cw/2)+'px';
+      }
+    } else if (silk.style.width) {
+      silk.style.removeProperty('width');
+      silk.style.removeProperty('height');
+      silk.style.removeProperty('margin');
+    }
+    if(silk.width!==w) silk.width=w;
+    if(silk.height!==h) silk.height=h;
     silk.classList.toggle('loose',moving);
-    const px=silk.width/(moving?1200:640);
-    ctx.setTransform(px,0,0,px,silk.width/2,silk.height/2-18*px);
-    ctx.clearRect(-601,-600,1202,1220);
-    const vertical=smooth(.30,.93,progress);
-    const horizontal=smooth(.36,1,progress);
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,w,h);
+    ctx.setTransform(px,0,0,px,w/2,h/2-18*px);
+    const peel=grip ? grip.release : progress;
+    const vertical=smooth(.23,.88,peel);
+    const horizontal=smooth(.29,.94,peel);
     ties.children[0].style.opacity=ties.children[1].style.opacity=1-smooth(.52,.9,vertical);
     ties.children[2].style.opacity=ties.children[3].style.opacity=1-smooth(.52,.9,horizontal);
     band(200,Math.PI,horizontal,false);
@@ -192,8 +271,8 @@
     band(282,-Math.PI/2,vertical,true);
     band(318,Math.PI/2,vertical,true);
     ctx.translate(side*19*smooth(0,.37,progress),7*smooth(0,.37,progress));
-    tail(-1,progress,side,dx,dy);
-    tail(1,progress,side,dx,dy);
+    tail(-1,progress,side);
+    tail(1,progress,side);
     loop(-1,progress+(side===1?.025:0),progress);
     loop(1,progress+(side===-1?.025:0),progress);
     const lose=smooth(.21,.56,progress);
@@ -225,14 +304,16 @@
     const image=art.cloneNode(false);
     image.alt='';
     print.append(image);
-    part(sheet,'face back');
+    const reverse=paper.querySelector('.back').cloneNode(true);
+    typeset(link,reverse.querySelector('.verse'));
+    sheet.append(reverse);
     for (const edge of ['left','right','top','bottom']) part(sheet,'edge '+edge);
     return {art, sheet, wide, i};
   });
   const cuffs = Array.from({length:4},(_,i) => part(ties,'binding'+(i>1?' side':'')));
   const releaseOrder=[0,5,2,7,1,9,4,8,3,6];
   let size, timer, frameId, depth, layout, held, begin, base, tilt=0, sway=0;
-  let cursorX=0, cursorY=0, pullX=0, pullY=0, pull=0, hand=1;
+  let cursorX=0, cursorY=0, grip=null, pull=0, hand=1;
   let state='waiting';
   const inputs=new AbortController();
   const on=(target,name,fn) => target.addEventListener(name,fn,{signal:inputs.signal});
@@ -251,15 +332,15 @@
       cuffs[i].style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+(-d/2+depth*.5)+'px) rotate'+(side?'Y':'X')+'(90deg)';
     }
     restingPixels=Math.round(Math.min(1240,cardWidth*1.6*Math.min(2.35,Math.max(1.6,devicePixelRatio))));
-    if(silk.width!==restingPixels) satin(pull,hand,pullX,pullY);
     for(const {sheet,i,wide} of leaves) {
       sheet.style.setProperty('--pose','translateZ('+(-i*depth)+'px) rotateY(180deg) rotateZ('+(wide?90:0)+'deg)');
     }
     const vp=gift.getBoundingClientRect();
     const grid=document.querySelector('.gallery').getBoundingClientRect();
     const fit=Math.min(1, vp.width*.93 / grid.width, vp.height*.76 / grid.height);
-    const narrow=vp.width<=690 && vp.height>vp.width;
-    layout={w:vp.width,h:vp.height,narrow};
+    const narrow=vp.height>=vp.width;
+    layout={w:vp.width,h:vp.height,narrow,cardWidth};
+    if(silk.width!==restingPixels) satin(pull,hand);
     for(const leaf of leaves) {
       const r=leaf.art.getBoundingClientRect();
       const cx=r.x+r.width/2, cy=r.y+r.height/2;
@@ -276,8 +357,8 @@
         leaf.fanY=(Math.floor(k/2)-2)*gap;
         leaf.fanScale=gap*(leaf.wide ? .68 : .55)/cardWidth;
       } else if (vp.width>vp.height && fit<.82) {
-        const pitch=Math.min(vp.width/7.45,vp.height*.236);
-        leaf.fanX=[-2.94,-1.76,0,1.76,2.94][k%5]*pitch;
+        const pitch=Math.min(vp.width/8.12,vp.height*.236);
+        leaf.fanX=[-3,-1.59,0,1.59,3][k%5]*pitch;
         leaf.fanY=(k<5?-.88:.88)*pitch;
         leaf.fanScale=pitch*.94/cardWidth;
       } else {
@@ -304,11 +385,13 @@
   }
   function idle(now) {
     if(state!=='waiting')return;
-    tilt=mix(tilt,cursorX,.1);
-    sway=mix(sway,cursorY,.1);
-    rest(now-begin);
+    if(!held) {
+      tilt=mix(tilt,cursorX,.1);
+      sway=mix(sway,cursorY,.1);
+      rest(now-begin);
+    }
     if(held && held.dirty) {
-      satin(pull,hand,pullX,pullY);
+      satin(pull,hand);
       held.dirty=false;
     }
     frameId=requestAnimationFrame(idle);
@@ -341,6 +424,7 @@
       const bank=dir*arc*(14+10*Math.sin(i*1.37))+flutter*8;
       const pitch=arc*(24*Math.sin(i*3.6+.76))+flutter*17;
       sheet.style.setProperty('--pose','translate3d('+x+'px,'+y+'px,'+z+'px) rotateZ('+bank+'deg) rotateX('+pitch+'deg) rotateY('+yaw+'deg) rotateZ('+roll+'deg) scale('+scale+')');
+      sheet.style.setProperty('--expose',smooth(.03,.15,t));
       sheet.style.setProperty('--shade',.27*(1-Math.abs(Math.cos(yaw*Math.PI/180))));
       sheet.style.setProperty('--gloss',.38*sin((flip-.52)/.5));
     }
@@ -352,7 +436,8 @@
     if (strip<1) {
       const u=smooth(0,1,strip);
       const q=mix(pull,1,strip*(1.4-.4*strip));
-      satin(q,hand,pullX*(1-u),pullY*(1-u));
+      if (grip) grip.release=strip;
+      satin(q,hand);
       stack.style.setProperty('--camera',stackPose(mix(base.aim,1.04,u)-.04*sin(strip/.66),
         mix(base.rx,-5,u),mix(base.ry,3*hand,u)+hand*6*sin(strip),mix(base.rz,-1,u)));
     } else {
@@ -385,6 +470,7 @@
     if (reduceMotion.matches) return finish();
     clearTimeout(timer);
     state='playing';
+    window.giftFallback=setTimeout(finish,5500);
     cancelAnimationFrame(frameId);
     root.classList.add('untying');
     held=null;
@@ -392,34 +478,57 @@
     frameId=requestAnimationFrame(animateGift);
   }
 
+  function samplePull(e) {
+    const at=inSilkPlane(e.clientX,e.clientY,held.matrix);
+    const distance=Math.hypot(at.x-held.startX,at.y-held.startY);
+    if(!grip && distance<3)return;
+    grip={...at,startX:held.startX,startY:held.startY,distance,release:0};
+    // Only tension the loop during the drag, however far the end travels.
+    pull=.32*(1-Math.exp(-distance/180));
+    held.dirty=true;
+  }
   on(button,'pointerdown',e=>{
     if(state!=='waiting'||held||e.button!==0)return;
-    held={id:e.pointerId,x:e.clientX,y:e.clientY,dirty:false};
-    hand=e.clientX<innerWidth/2?-1:1;
+    clearTimeout(timer);
+    button.classList.add("pulling");
+    const matrix=new DOMMatrix(getComputedStyle(silk).transform);
+    const at=inSilkPlane(e.clientX,e.clientY,matrix);
+    held={id:e.pointerId,matrix,startX:at.x,startY:at.y,dirty:false};
+    hand=at.x<0?-1:1;
     button.setPointerCapture(e.pointerId);
   });
   on(button,'pointermove',e=>{
     if(state!=='waiting')return;
-    cursorX=clamp((e.clientX-innerWidth/2)/size*2,1);
-    cursorY=clamp((e.clientY-innerHeight/2)/size*1.33,1);
-    if(!held||e.pointerId!==held.id)return;
-    const dx=e.clientX-held.x,dy=e.clientY-held.y;
-    const distance=Math.hypot(dx,dy);
-    if(Math.abs(dx)>9)hand=Math.sign(dx);
-    pull=unit(distance/(size*.17))*.29;
-    pullX=clamp(dx*400/size,75);pullY=clamp(dy*400/size,75);
-    held.dirty=true;
-    if(pull>=.29)untie();
+    if (held) {
+      if(held.id===e.pointerId)samplePull(e);
+      return;
+    }
+    cursorX=clamp((e.clientX-layout.w/2)/size*2,1);
+    cursorY=clamp((e.clientY-layout.h/2)/size*1.33,1);
   });
   on(button,'pointerleave',()=>{cursorX=cursorY=0});
-  on(button,'pointerup',e=>{if(held?.id===e.pointerId)untie()});
-  on(button,'pointercancel',()=>{held=null; pull=pullX=pullY=0; if(state==='waiting')satin(0,1)});
+  on(button,'pointerup',e=>{
+    if(held?.id!==e.pointerId)return;
+    samplePull(e);
+    untie();
+  });
+  function cancelPull() {
+    if(!held || state!=='waiting')return;
+    button.classList.remove("pulling");
+    held=grip=null;
+    pull=0;
+    satin(0,1);
+    timer=setTimeout(untie,10000);
+  }
+  on(button,'pointercancel',cancelPull);
+  on(button,'lostpointercapture',cancelPull);
+  on(window,'blur',cancelPull);
   on(button,'click',untie);
   on(window,'keydown',e=>{if(e.key==='Escape')finish()});
   on(window,'popstate',finish);
   on(window,'hashchange',finish);
   on(reduceMotion,'change',finish);
-  on(window,'resize',()=>{if(state==='waiting')measure();else finish()});
+  on(window,'resize',()=>{if(state==='waiting'){cancelPull();measure()}else finish()});
   if (window.scrollY>0 || viewer.open || reduceMotion.matches) return finish();
   measure();
   begin=performance.now();
@@ -427,5 +536,4 @@
   timer=setTimeout(untie,10000);
   document.fonts.ready.then(()=>{if(state==='waiting')measure()});
   clearTimeout(window.giftFallback);
-  window.giftFallback=setTimeout(finish,15000);
 })();

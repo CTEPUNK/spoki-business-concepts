@@ -11,7 +11,6 @@
   --berry: #bd302e;
   --banks: clamp(42px,7.8vh,96px);
   --banks: clamp(42px,7.8svh,96px);
-  --gap: clamp(10px,1.06vw,21px);
   color: var(--ink);
   background: var(--fir);
   font: 450 clamp(15px,1.06vw,19px)/1.35 Onest, Arial, sans-serif;
@@ -61,15 +60,9 @@ a:focus-visible,button:focus-visible { outline: 2px solid currentColor; outline-
 header a,footer a,.links,address { display: inline-flex; align-items: center; gap: .55em }
 header a,footer a { min-height: 44px }
 .page {
-  width: min(93%, max(795px, 157vh - 130px), 1840px);
-  width: min(93%, max(795px, 157svh - 130px), 1840px);
+  width: min(90%,1360px);
   margin-inline: auto;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 1rem var(--banks);
+  padding-block: 10px var(--banks);
 }
 header {
   display: grid;
@@ -78,7 +71,8 @@ header {
   position: sticky;
   top: 0;
   z-index: 1;
-  margin-bottom: 4.2%;
+  padding-block: .64rem;
+  margin-bottom: clamp(16px, 3svh, 38px);
 }
 .scrolled header::before {
   content: "";
@@ -91,7 +85,7 @@ header {
 }
 .studio { justify-self: start; gap: .32em; font-size: 1.23rem; letter-spacing: -.045em; font-weight: 640 }
 .studio img { filter: drop-shadow(0 0 0 #f36a4f) drop-shadow(0 0 0 #f36a4f) }
-h1 { font: 500 clamp(34px,min(3.6vw,5.3vh),70px)/1.14 Book, Georgia, serif; letter-spacing: -.043em }
+h1 { font: 500 clamp(35px,min(4.15vw,6svh),68px)/1.14 Book, Georgia, serif; letter-spacing: -.043em }
 h1 em { font-weight: 510; color: var(--red) }
 .links { justify-self: end; gap: clamp(14px,1.8vw,36px); font-size: .96rem; white-space: nowrap }
 .contact { background: var(--berry); border-radius: 2em; padding-inline: 1.25em; font-weight: 550 }
@@ -102,71 +96,89 @@ address { font-style: normal; gap: clamp(24px,2.4vw,52px) }
 small { font-size: max(14px, .87rem) }
 small a { font-weight: 570 }
 
-/* The short side of a portrait is 4 units, a landscape is 9. Each row totals 25. */
-.gallery { container-type: inline-size; display: grid; gap: var(--gap) }
-.row {
-  display: flex;
-  gap: var(--gap);
-  height: calc((100cqw - 4 * var(--gap)) * .24);
+/* Offsets are measured in column widths. The two landscape cards occupy
+   different rows so each column can follow the natural proportions of the art. */
+.gallery {
+  --air: clamp(16px, 4.2vw, 66px);
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: var(--air);
+  align-items: start;
+  width: min(94%,max(760px,112svh),1140px);
+  margin: 0 auto;
 }
 .card {
   display: block;
   position: relative;
+  grid-area: 1 / 1;
+  margin-top: calc(var(--n, 0) * var(--air) + var(--run, 0%) + var(--step, 0%));
+  aspect-ratio: 2/3;
   min-width: 0;
-  flex: 4 1 0%;
+  transition: scale .38s cubic-bezier(.2,.7,.3,1);
 }
-.card.wide { flex-grow: 9 }
-.card img { display: block; width: 100%; height: auto; position: absolute; top: 0 }
-.row:first-child img { top: auto; bottom: 0 }
+.card:nth-child(even) { grid-column: 2; --step: 12% }
+.card.wide { aspect-ratio: 3/2 }
+.card:nth-child(3), .card:nth-child(4) { --n: 1; --run: 150% }
+.card:nth-child(5) { --n: 2; --run: 216.6667% }
+.card:nth-child(6) { --n: 2; --run: 300% }
+.card:nth-child(7) { --n: 3; --run: 366.6667% }
+.card:nth-child(8) { --n: 3; --run: 450% }
+.card:nth-child(9), .card:nth-child(10) { --n: 4; --run: 516.6667% }
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 1px 1px #fcf1d587, 0 3px 3px #00150f50, 0 14px 23px -8px #00160e88;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+/* A border of 3 mm relative to a short side of 100 mm, in every view. */
+img.matted {
+  padding: 3%;
+  object-fit: cover;
+  background: #fffbed;
+}
 .card:focus-visible { outline-color: var(--red) }
+@keyframes afloat {
+  0%,100% { transform: perspective(1250px) translateY(-.75%) rotateX(1.2deg) rotateY(-2.15deg) rotateZ(-.7deg) }
+  28% { transform: perspective(1250px) translateY(.35%) rotateX(-1.8deg) rotateY(-.6deg) rotateZ(.35deg) }
+  53% { transform: perspective(1250px) translateY(.95%) rotateX(-.2deg) rotateY(2.15deg) rotateZ(.75deg) }
+  79% { transform: perspective(1250px) translateY(-.3%) rotateX(1.6deg) rotateY(.7deg) rotateZ(-.2deg) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  html:not(.wrapped) .card img, .holder { animation: afloat var(--period, 10s) ease-in-out var(--delay, 0s) infinite }
+  .card:nth-child(2n) { --period: 11.7s; --delay: -5.4s }
+  .card:nth-child(3n) { --period: 9.6s; --delay: -6.2s }
+  .card:nth-child(4n) { --period: 10.9s; --delay: -2.4s }
+  .card:nth-child(5n) { --period: 12.3s; --delay: -9.1s }
+  .turning .holder, html:has(dialog[open]) .card img { animation-play-state: paused }
+}
 @media (hover: hover) and (pointer: fine) {
   header a:not(.contact):hover,footer a:hover { color: #ff9a8b }
-  .contact:hover, #close:hover { background-color: #d0332c }
-  .card { transition: flex-grow .29s cubic-bezier(.22,.7,.22,1) }
-  .card:hover { flex-grow: 4.8 }
-  .card.wide:hover { flex-grow: 11.25 }
+  .contact:hover { background-color: #d0332c }
+  .gallery:has(.card:hover) .card:not(:hover) { scale: .966 }
+  .card:hover { scale: 1.068 }
 }
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
   .links { gap: 12px }
   .phone { width: 44px; justify-content: center; font-size: 18px }
   .phone span { display: none }
-}
-@media (max-width: 860px), (max-aspect-ratio: 1/1) {
-  .page { width: min(94%,1180px); padding-top: .6rem }
-  .gallery { grid-template-columns: repeat(4,minmax(0,1fr)) }
-  .row { display: contents }
-  .card img { position: static }
-  .card.wide { grid-row: 2; grid-column: span 2 }
-  header { padding-block: .4em; margin-bottom: 2.2% }
-  footer { margin-top: 2.2% }
-  h1 { font-size: clamp(25px,4.1vw,48px) }
-  .studio { font-size: 1.1rem }
+  .page { width: 92% }
+  .gallery { width: 96% }
+  h1 { font-size: clamp(26px,4.5vw,44px) }
 }
 @media (max-width: 690px) {
-  :root { --gap: clamp(9px,2.8vw,14px); --banks: clamp(48px,13vw,74px); scroll-padding-top: 7rem }
-  .page { width: calc(100% - 2.6 * var(--gap)); justify-content: start; padding-block: 0 calc(var(--banks) + env(safe-area-inset-bottom)) }
+  :root { --banks: clamp(48px,13vw,74px); scroll-padding-top: 7rem }
+  .page { width: 92%; padding-block: 0 calc(var(--banks) + env(safe-area-inset-bottom)) }
+  .gallery { width: 100% }
   .contact { min-height: 38px; padding-inline: .95em }
-  header { grid-template-columns: 1fr auto; padding-block: max(.35rem,env(safe-area-inset-top)) .8rem; margin-bottom: 4px }
-  h1 { grid-area: 2 / 1 / 3 / -1; font-size: min(8.05vw,42px); text-align: center; margin-top: .22em }
+  header { grid-template-columns: 1fr auto; padding-block: max(.35rem,env(safe-area-inset-top)) .75rem; margin-bottom: .65rem }
+  h1 { grid-area: 2 / 1 / 3 / -1; font-size: min(8.9vw,43px); text-align: center; margin-top: .2em }
   .links { gap: .2rem }
-  .gallery { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .card.wide { grid-column: 1 / -1; grid-row: auto }
-  footer { flex-direction: column-reverse; margin-top: .8rem; gap: .3rem }
+  footer { flex-direction: column-reverse; margin-top: 1.4rem; gap: .3rem }
   address { gap: clamp(14px,5vw,28px); font-size: clamp(13px,3.85vw,16px) }
   small a { min-height: 36px }
-}
-@media (hover: hover) and (pointer: fine) and ((max-width: 860px) or (max-aspect-ratio: 1/1)) {
-  /* Fixed hit areas in the denser layouts prevent repeated enter/leave events. */
-  .card img { pointer-events: none; transition: transform .24s ease }
-  .gallery:has(.card:hover) .card:not(:hover) img { transform: scale(.88) }
-  .card:hover img { transform: scale(1.1) }
-  .card.wide:hover img { transform: scale(1.085) }
-}
-@media (hover: hover) and (pointer: fine) and (max-width: 690px) {
-  header { margin-bottom: 3% }
-  footer { margin-top: 3% }
-  .card:hover img { transform: scale(1.07) }
-  .card.wide:hover img { transform: scale(1.035) }
 }
 html:has(dialog[open]) { overflow: hidden }
 dialog {
@@ -209,7 +221,6 @@ dialog::backdrop { background: transparent }
   pointer-events: auto;
   touch-action: none;
   cursor: grab;
-  /* The flight and magnification stay outside the card's 3D space. */
   transform-origin: center;
 }
 #frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px }
@@ -279,8 +290,46 @@ dialog::backdrop { background: transparent }
 .edge.right { right: calc(-1 * var(--half)); transform: rotateY(90deg); background: #cebea3 }
 .edge.top { top: calc(-1 * var(--half)); transform: rotateX(90deg); background: #fff4de }
 .edge.bottom { bottom: calc(-1 * var(--half)); transform: rotateX(-90deg); background: #c4b49b }
-.zoomed .edge, .zoomed .shadow { display: none }
-.zoomed .front::after { opacity: .1 }
+.holder {
+  position: absolute;
+  inset: 0;
+  /* Flatten only the composite. A curled corner must never pass behind the shadow. */
+  transform-style: flat;
+  --period: 12s;
+}
+.sheet .back > * { opacity: var(--expose, 0) }
+#paper .back, .sheet .back {
+  container-type: size;
+  background: #fff7e8;
+  color: #412d24;
+}
+.verse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 95%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font: italic 500 5.14cqmin/1.42 Book, Georgia, serif;
+}
+.verse p { margin: 0; white-space: pre }
+.verse cite {
+  display: block;
+  margin-top: 1.45em;
+  font: 450 .655em/1.3 Onest, Arial, sans-serif;
+  color: #725747;
+}
+.back img.shop-mark {
+  display: block;
+  position: absolute;
+  bottom: var(--logo-bottom, 7.5cqmin);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--logo-width, 29cqmin);
+  height: var(--logo-height, 11.5cqmin);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
 
 /* Keep the controls still while the card rotates. */
 .bar, #close {
@@ -322,19 +371,16 @@ button svg { width: 22px; height: 22px; grid-area: 1/1 }
   right: max(16px, env(safe-area-inset-right));
 }
 #flip { width: auto; display: flex; gap: 8px; padding-inline: 16px; position: relative; border-radius: 24px; font: 500 15px Onest, Arial, sans-serif }
-#flip::before, #flip::after { content: ""; position: absolute; top: 12px; bottom: 12px; width: 1px; background: #ffffff4d }
+#flip::before { content: ""; position: absolute; top: 12px; bottom: 12px; width: 1px; background: #ffffff4d }
 #flip::before { left: 0 }
-#flip::after { right: 0 }
+
 #counter { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px }
-#zoom { margin-inline: 2px }
-#zoom[aria-pressed=true] .plus { display: none }
 .previous svg { transform: rotate(180deg) }
 @media (hover: hover) and (pointer: fine) {
   .bar button:not(#close):hover { color: #ff867c; background-color: #ffffff10 }
 }
 @media (max-width: 690px) and (orientation: portrait) {
   dialog { --gutter: 2.3vw }
-  .card.wide.lifted img { visibility: hidden }
 }
 @media (max-width: 1240px), (max-aspect-ratio: 1/1), (max-height: 550px) {
   #close { position: static; box-shadow: none }
@@ -342,7 +388,6 @@ button svg { width: 22px; height: 22px; grid-area: 1/1 }
 @media (max-width: 430px) and (orientation: portrait) {
   #counter { min-width: 44px }
   #flip { padding-inline: 10px; gap: 6px; font-size: 14px }
-  #zoom { margin: 0 }
 }
 @media (max-width: 374px) {
   #flip { padding-inline: 12px }
@@ -355,8 +400,7 @@ button svg { width: 22px; height: 22px; grid-area: 1/1 }
   }
   .bar { bottom: max(8px, env(safe-area-inset-bottom)); right: max(9px, env(safe-area-inset-right)); left: auto; flex-direction: column }
   #flip { width: 44px; padding-inline: 0; justify-content: center }
-  #flip::before, #flip::after, #flip span { display: none }
-  #zoom { margin: 0 }
+  #flip::before, #flip span { display: none }
   #counter { min-width: 0; font-size: 12px }
 }
 @media (max-height: 300px) and (orientation: landscape) {
@@ -428,10 +472,10 @@ html.wrapped { overflow: hidden }
 /* Before the deal only the top sheet and the cut edges are exposed. */
 .wrapped:not(.dealing) .sheet ~ .sheet { display: none }
 .wrapped:not(.dealing) .sheet .back { box-shadow: 0 2px 5px #3522114d, 0 15px 26px #00120e99 }
-.wrapped:not(.dealing) .edge.left { transform: translateZ(calc(-9 * var(--half))) rotateY(-90deg) scaleX(10) }
-.wrapped:not(.dealing) .edge.right { transform: translateZ(calc(-9 * var(--half))) rotateY(90deg) scaleX(10) }
-.wrapped:not(.dealing) .edge.top { transform: translateZ(calc(-9 * var(--half))) rotateX(90deg) scaleY(10) }
-.wrapped:not(.dealing) .edge.bottom { transform: translateZ(calc(-9 * var(--half))) rotateX(-90deg) scaleY(10) }
+.wrapped:not(.dealing) .sheet .edge.left { transform: translateZ(calc(-9 * var(--half))) rotateY(-90deg) scaleX(10) }
+.wrapped:not(.dealing) .sheet .edge.right { transform: translateZ(calc(-9 * var(--half))) rotateY(90deg) scaleX(10) }
+.wrapped:not(.dealing) .sheet .edge.top { transform: translateZ(calc(-9 * var(--half))) rotateX(90deg) scaleY(10) }
+.wrapped:not(.dealing) .sheet .edge.bottom { transform: translateZ(calc(-9 * var(--half))) rotateX(-90deg) scaleY(10) }
 .sheet .back { background: linear-gradient(120deg, #fff 0%, #fffef9 51%, #f8f3e9 100%) }
 .sheet .back::after { opacity: .085 }
 .sheet .front img { width: 100%; height: 100%; display: block }
@@ -483,7 +527,7 @@ html.wrapped { overflow: hidden }
 }
 #untie:focus-visible { outline: 2px solid #fff9; outline-offset: 16px }
 .wrapped.untying #untie { pointer-events: none; outline: 0 }
-.untying #untie span { opacity: 0 }
+#untie.pulling span, .untying #untie span { opacity: 0 }
 @media (max-height: 465px) {
   .wrapped #gift { --short: min(60vw, 36svh) }
   #untie span { top: calc(100% + 14px); font-size: 14px }
@@ -512,7 +556,7 @@ html.wrapped { overflow: hidden }
   pointer-events: none;
   backface-visibility: visible;
 }
-.curl .face img { display: block; width: 100%; height: 100% }
+.curl .front img { display: block; width: 100%; height: 100% }
 .curl .face::before {
   z-index: 1;
   background: radial-gradient(ellipse at var(--light-x) var(--light-y),

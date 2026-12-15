@@ -38,8 +38,19 @@ function display(i) {
   const card = cards[index];
   const thumb = card.querySelector('img');
   large.alt = thumb.alt;
-  large.style.backgroundImage = 'url("' + thumb.src + '")';
-  large.src = card.href;
+  // Keep the selected card visible even on a slow connection.
+  large.removeAttribute('src');
+  large.src = thumb.src;
+  const full = new Image();
+  full.onload = () => {
+    if (viewer.open && cards[index] === card) large.src = full.src;
+  };
+  full.onerror = () => {
+    if (!viewer.open || cards[index] !== card) return;
+    full.onerror = null;
+    full.src = card.href + '&retry=1';
+  };
+  full.src = card.href;
   counter.textContent = (index + 1) + ' / ' + cards.length;
   if (!viewer.open) viewer.showModal();
   zoomed = false;

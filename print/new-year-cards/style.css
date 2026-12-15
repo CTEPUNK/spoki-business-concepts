@@ -239,8 +239,8 @@ dialog::backdrop { background: transparent }
 .edge.right { right: calc(-1 * var(--half)); transform: rotateY(90deg); background: #cebea3 }
 .edge.top { top: calc(-1 * var(--half)); transform: rotateX(90deg); background: #fff4de }
 .edge.bottom { bottom: calc(-1 * var(--half)); transform: rotateX(-90deg); background: #c4b49b }
-.zoomed #paper { transform-style: flat }
-.zoomed .back, .zoomed .edge, .zoomed .shadow, .zoomed .front::after { display: none }
+.zoomed .edge, .zoomed .shadow { display: none }
+.zoomed .front::after { opacity: .1 }
 
 /* Keep the controls still while the card rotates. */
 .bar, #close {

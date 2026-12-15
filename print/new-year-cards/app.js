@@ -80,7 +80,7 @@ function updateLabel() {
   zoomButton.title = action;
   zoomButton.setAttribute('aria-label', action);
   zoomButton.setAttribute('aria-pressed', String(zoomed));
-  frame.setAttribute('aria-label', large.alt + (turningBack ? '. Оборот. Показать лицевую сторону' : '. ' + action));
+  frame.setAttribute('aria-label', large.alt + (turningBack ? '. Оборот' : '') + '. ' + action);
 }
 
 function stopMotion() {
@@ -187,7 +187,7 @@ function toggleZoom(event) {
   stopMotion();
   const x = event ? (innerWidth / 2 - event.clientX) * magnification : 0;
   const y = event ? (innerHeight / 2 - event.clientY) * magnification : 0;
-  render(front);
+  render(turningBack ? back : front);
   setZoom(!zoomed, x, y);
 }
 
@@ -268,11 +268,6 @@ function dismiss() {
   closeViewer();
 }
 
-function tap(event) {
-  if (turningBack) turnTo(front);
-  else toggleZoom(event);
-}
-
 function stopDrag() {
   drag = null;
   viewer.classList.remove('turning');
@@ -334,7 +329,7 @@ function release(event) {
   stopDrag();
   if (event.type !== 'pointerup') return;
   if (!moved) {
-    if (onCard) tap(event);
+    if (onCard) toggleZoom(event);
     else dismiss();
     return;
   }
@@ -384,7 +379,7 @@ if (typeof viewer.showModal === 'function') {
     const key = event.key;
     if (key === 'Home') turnTo(front);
     else if (key === 'f' || key === 'а' || (key === ' ' && event.target === frame)) flip();
-    else if (key === 'Enter' && event.target === frame) tap();
+    else if (key === 'Enter' && event.target === frame) toggleZoom();
     else if (key === '+' || key === '=' || key === '-') {
       if (zoomed === (key === '-')) toggleZoom();
     } else if (key.startsWith('Arrow')) {
@@ -402,7 +397,7 @@ if (typeof viewer.showModal === 'function') {
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
   stage.addEventListener('lostpointercapture', release);
-  frame.addEventListener('click', event => { if (event.detail === 0) tap() });
+  frame.addEventListener('click', event => { if (event.detail === 0) toggleZoom() });
   stage.addEventListener('wheel', event => {
     if (zoomed && !event.ctrlKey) {
       event.preventDefault();

@@ -6,7 +6,8 @@ const params=new URLSearchParams(location.search);
 let index=Math.max(0,scenes.findIndex(s=>s.id===params.get('card')));
 let shop=brands.find(b=>b.id===params.get('shop'))||brands[0];
 let branded=brands.some(b=>b.id===params.get('shop'));
-let activeOption=0, zoomed=false;
+const trio=scenes.filter(s=>s.set==='tram');
+let activeOption=0, zoomed=false, showingStrip=false;
 const dialog=$('viewer'), optionList=$('shop-list'), stage=$('stage-art'), strip=$('thumbnails');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const scrollStyle=()=>reduce.matches?'instant':'smooth';
@@ -17,9 +18,11 @@ function urlFor(s) {
   return u;
 }
 function paint(node,s,thumb=false) {
+  node.style.aspectRatio=s.trim.join(' / ');
   let base=node.querySelector('.base');
   const src='art/'+s.id+(thumb?'-sm':'')+'.webp';
-  if(!base){base=el('img','base');base.alt='';base.decoding='async';base.loading=thumb?'lazy':'eager';base.width=thumb?264:s.trim[0];base.height=thumb?396:s.trim[1];node.prepend(base)}
+  if(!base){base=el('img','base');base.alt='';base.decoding='async';base.loading=thumb?'lazy':'eager';node.prepend(base)}
+  base.width=s.trim[0];base.height=s.trim[1];
   if(base.getAttribute('src')!==src)base.src=src;
   let layer=node.querySelector('.mark');
   if(!branded){layer?.remove();return}
@@ -31,8 +34,10 @@ function paint(node,s,thumb=false) {
 }
 const thumbnails=scenes.map((scene,i)=>{
   const button=el('button','thumbnail');button.type='button';button.setAttribute('aria-label','Выбрать «'+scene.title+'»');
-  const art=el('span','painting');const label=el('span','thumb-name');label.textContent=scene.title;button.append(art,label);strip.append(button);
-  button.addEventListener('click',()=>{select(i);$('collection').scrollIntoView({behavior:scrollStyle()})});
+  const art=el('span','painting');const label=el('span','thumb-name');label.textContent=scene.title;button.append(art,label);
+  button.classList.toggle('landscape',scene.trim[0]>scene.trim[1]);
+  (scene.set==='tram'?$('trio'):strip).append(button);
+  button.addEventListener('click',()=>jumpToCard(i));
   return {button,art};
 });
 function resetDraft(){
@@ -40,7 +45,11 @@ function resetDraft(){
 }
 function refresh(save=true){
   const scene=scenes[index];
-  $('counter').textContent='Открытка '+(index+1)+' из '+scenes.length;
+  $('counter').textContent=scene.set==='tram'?'Вагон '+(trio.indexOf(scene)+1)+' из 3':'Открытка '+(index+1)+' из '+(scenes.length-trio.length);
+  $('set-jump').hidden=!scene.set;
+  $('pan-brand').textContent=branded?'Выбрать книжный · '+shop.name:'Примерить знак книжного';
+  $('cut').textContent=scene.size.join(' × ')+' мм';$('bleed').textContent=scene.padded.join(' × ')+' мм';
+  document.querySelector('.selected').classList.toggle('landscape',scene.trim[0]>scene.trim[1]);
   $('scene-title').textContent=scene.title;$('scene-desc').textContent=scene.desc;
   $('bare').setAttribute('aria-pressed',String(!branded));$('branded').setAttribute('aria-pressed',String(branded));
   $('brand-panel').hidden=!branded;$('shop-name').textContent=shop.name;
@@ -66,11 +75,16 @@ function refresh(save=true){
 function select(i) {
   index=(i+scenes.length)%scenes.length;zoomed=false;closeList(false);refresh();
 }
+function jumpToCard(i) {
+  select(i);
+  const u=urlFor(scenes[index]);u.hash='collection';history.replaceState(null,'',u);
+  $('collection').scrollIntoView({behavior:scrollStyle()});
+}
 $('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
 $('bare').onclick=()=>{branded=false;closeList(false);refresh()};
 $('branded').onclick=()=>{branded=true;refresh()};
 document.querySelectorAll('[data-jump]').forEach(a=>{
-  a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();select(scenes.findIndex(s=>s.id===a.dataset.jump));$('collection').scrollIntoView({behavior:scrollStyle()})});
+  a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();jumpToCard(scenes.findIndex(s=>s.id===a.dataset.jump))});
 });
 function chooseBrand(i){
   shop=brands[i];branded=true;closeList(true);refresh();
@@ -114,36 +128,55 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.picker'))clos
 document.addEventListener('focusin',e=>{if(!e.target.closest('.picker'))closeList(false)});
 function fitViewer() {
   if(!dialog.open)return;const area=$('view-scroll');
-  $('view-art').style.setProperty('--fit',Math.floor(Math.min(area.clientWidth,area.clientHeight*2/3,scenes[index].trim[0]))+'px');
-  $('view-art').style.setProperty('--native',scenes[index].trim[0]+'px');
+  const [w,h]=showingStrip?[3072,1536]:scenes[index].trim;
+  const fit=Math.floor(Math.min(area.clientWidth,area.clientHeight*w/h,w));
+  $('view-art').style.setProperty('--fit',fit+'px');
+  $('view-art').style.setProperty('--native',w+'px');
+  $('view-art').style.setProperty('--v-space',zoomed?'0px':Math.max(0,Math.floor((area.clientHeight-fit*h/w)/2))+'px');
 }
 function updateViewer(){
   const scene=scenes[index],area=$('view-scroll');
-  $('viewer-title').textContent=scene.title;$('viewer-count').textContent=(index+1)+' / '+scenes.length;
-  $('view-art').setAttribute('role','img');$('view-art').setAttribute('aria-label',scene.desc+(branded?' Знак — '+shop.name+'.':''));
-  paint($('view-art'),scene);area.classList.toggle('zoomed',zoomed);
+  $('viewer-title').textContent=showingStrip?'Последний трамвай':scene.title;
+  $('viewer-count').textContent=showingStrip?'Три открытки · 30 × 15 см':(index+1)+' / '+scenes.length;
+  const view=$('view-art');
+  view.setAttribute('role','img');view.setAttribute('aria-label',(showingStrip?'Три вагона на зимней улице':scene.desc)+(branded?' Знак — '+shop.name+'.':''));
+  view.classList.toggle('pan-view',showingStrip);
+  if(showingStrip){
+    view.style.aspectRatio='2 / 1';
+    if(!view.firstChild)trio.forEach(s=>{const part=el('span','painting');view.append(part);paint(part,s)});
+  }else paint(view,scene);
+  area.classList.toggle('zoomed',zoomed);
   $('zoom-toggle').setAttribute('aria-pressed',String(zoomed));$('zoom-toggle').lastElementChild.textContent=zoomed?'Целиком':'Крупнее';fitViewer();
   if(!zoomed){area.scrollTop=0;area.scrollLeft=0}
 }
-function openViewer(){zoomed=false;dialog.showModal();document.body.classList.add('has-dialog');updateViewer();$('viewer-close').focus({preventScroll:true})}
-$('open-art').onclick=openViewer;$('open-art-label').onclick=openViewer;
+function openViewer(pan=false){showingStrip=pan;zoomed=false;dialog.showModal();document.body.classList.add('has-dialog');updateViewer();$('viewer-close').focus({preventScroll:true})}
+$('open-art').onclick=$('open-art-label').onclick=()=>openViewer();
+$('pan-open').onclick=()=>openViewer(true);
+$('pan-brand').onclick=()=>{
+  branded=true;jumpToCard(scenes.indexOf(trio[1]));
+  $('shop-trigger').focus({preventScroll:true});
+};
 $('viewer-close').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{
   document.body.classList.remove('has-dialog');
-  $('view-art').replaceChildren();
+  $('view-art').replaceChildren();showingStrip=false;
 });
 dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
 $('zoom-toggle').onclick=()=>{
   zoomed=!zoomed;updateViewer();
-  if(zoomed){const p=$('view-scroll'),m=scenes[index].mark,cx=branded?m[0]+m[2]/2:.5,cy=branded?m[1]+m[3]/2:.5;p.scrollTo({left:p.scrollWidth*cx-p.clientWidth/2,top:p.scrollHeight*cy-p.clientHeight/2,behavior:'instant'})}
+  if(zoomed){const p=$('view-scroll'),m=scenes[index].mark,cx=showingStrip ? .5 : branded?m[0]+m[2]/2:.5,cy=showingStrip ? .615 : branded?m[1]+m[3]/2:.5;p.scrollTo({left:p.scrollWidth*cx-p.clientWidth/2,top:p.scrollHeight*cy-p.clientHeight/2,behavior:'instant'})}
 };
-$('viewer-prev').onclick=()=>select(index-1);$('viewer-next').onclick=()=>select(index+1);
-dialog.onkeydown=e=>{if(!zoomed&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}};
+function viewStep(delta){
+  if(showingStrip){showingStrip=false;$('view-art').replaceChildren();select(scenes.indexOf(delta>0?trio[0]:trio[2]));return}
+  select(index+delta);
+}
+$('viewer-prev').onclick=()=>viewStep(-1);$('viewer-next').onclick=()=>viewStep(1);
+dialog.onkeydown=e=>{if(!zoomed&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();viewStep(e.key==='ArrowRight'?1:-1)}};
 new ResizeObserver(fitViewer).observe($('view-scroll'));
 const rounds=[
-  {title:'Ёлка до небес',correct:2,labels:['В глубине хвои','На заснеженной ветке','У корня ёлки']},
-  {title:'Ночная ярмарка',correct:0,labels:['У чайного прилавка','Возле пекарни','У гирлянды']},
-  {title:'Почта снегирей',correct:1,labels:['В сортировочной','У почтового ящика','На верхней жёрдочке']}
+  {title:'Где стеклянная морковка?',correct:2,labels:['Золотой шар','Груша на ветке','Коробка на снегу'],answer:'Белка достала её из коробки на снегу.'},
+  {title:'Где закипает самовар?',correct:0,labels:['Чайная','Пекарня','Подарки'],answer:'Заяц уже расставил чашки.'},
+  {title:'Где притаился щенок?',correct:1,labels:['Самовар','Щенок','Ветки ели'],answer:'Он высунул нос у самого окна.'}
 ];
 let round=0,found=false;
 function showRound(){
@@ -153,9 +186,9 @@ function showRound(){
     const b=el('button');b.type='button';b.setAttribute('aria-label',label);const img=el('img');img.width=240;img.height=240;img.alt=label;img.loading='lazy';img.src='art/hunt-'+round+'-'+i+'.webp';b.append(img);$('choices').append(b);
     b.onclick=()=>{
       if(found)return;
-      if(i!==r.correct){b.dataset.state='miss';$('hunt-status').textContent='Здесь его нет. Поищите красный платочек.';return}
+      if(i!==r.correct){b.dataset.state='miss';$('hunt-status').textContent='Посмотрите ещё раз.';return}
       found=true;b.dataset.state='found';
-      $('hunt-status').textContent=round===rounds.length-1?'Все три встречи состоялись.':'Нашёлся! '+label+'.';
+      $('hunt-status').textContent=r.answer;
       $('hunt-next').textContent=round===rounds.length-1?'Ещё раз':'Следующая история';$('hunt-next').hidden=false;
     };
   });

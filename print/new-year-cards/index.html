@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5ec">
   <title>До полуночи — зимние открытки Spoki Studio</title>
-  <meta name="description" content="Одиннадцать зимних акварелей. Рассмотрите открытки крупно и примерьте знак книжного магазина к каждой истории.">
+  <meta name="description" content="Новогодние открытки для книжных магазинов. Одиннадцать акварелей и панорама из трёх трамвайных вагонов.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/playfair-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -24,7 +24,7 @@
   <header class="top">
     <div class="wrap nav-wrap">
       <a class="wordmark" href="#top" aria-label="Spoki Studio, в начало"><svg aria-hidden="true"><use href="#sprig"/></svg>Spoki <span>Studio</span></a>
-      <nav aria-label="По странице"><a href="#collection">Коллекция</a><a class="game-link" href="#search">Найти крапивника</a><a class="contact-link" href="#contact"><span>Контакты</span></a></nav>
+      <nav aria-label="По странице"><a href="#collection">Коллекция</a><a class="game-link" href="#panorama">Панорама</a><a class="game-link" href="#search">Найти деталь</a><a class="contact-link" href="#contact"><span>Контакты</span></a></nav>
     </div>
   </header>
   <main id="top">
@@ -32,17 +32,18 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="rule"></span> Новогодние открытки</p>
         <h1 id="title">До <em>полуночи</em></h1>
-        <p class="lede">Пока город ждёт боя часов, в еловых лапах качается ореховая лодка, а по снегу за трамваем спешит заяц с варежкой.</p>
+        <p class="lede">В лесу белки водружают на ёлку звезду. В витрине книжного дети катаются с горки. А в последнем трамвае уже разливают чай.</p>
         <a class="button primary" href="#collection">Рассмотреть открытки <svg class="dir" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <p class="edition">11 иллюстраций <span>·</span> 10 × 15 см</p>
+        <p class="edition">11 открыток и триптих <span>·</span> 10 × 15 см</p>
+        <a class="text-button hero-pan" href="#panorama">Три вагона рядом <svg class="dir" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="hero-pair">
         <a class="hero-print hero-tree" href="?card=01a-tree#collection" data-jump="01a-tree">
-          <img src="art/01a-tree.webp" width="966" height="1449" fetchpriority="high" alt="Нарядная ёлка с бумажной звездой, белкой и зайцем в снежном саду">
+          <img src="art/01a-tree.webp" width="1024" height="1536" fetchpriority="high" alt="Две белки ставят красную звезду на ель в вечернем лесу">
           <span>Ёлка до небес</span>
         </a>
         <a class="hero-print hero-branch" href="?card=01b-branches#collection" data-jump="01b-branches">
-          <img src="art/01b-branches.webp" width="966" height="1449" alt="Соня гребёт еловой иголкой в подвешенной ореховой скорлупе">
+          <img src="art/01b-branches.webp" width="1024" height="1536" alt="Три белки развешивают на хвойных ветвях грушу, шарик и морковку">
           <span>Внутри хвойной ветви</span>
         </a>
       </div>
@@ -59,6 +60,7 @@
             <div class="page-count"><span id="counter"></span><div><button class="icon-button" type="button" id="prev" aria-label="Предыдущая открытка"><svg aria-hidden="true" class="back"><use href="#chevron"/></svg></button><button class="icon-button" type="button" id="next" aria-label="Следующая открытка"><svg aria-hidden="true" class="forward"><use href="#chevron"/></svg></button></div></div>
             <h3 id="scene-title" aria-live="polite"></h3>
             <p id="scene-desc" class="scene-desc"></p>
+            <a class="text-button set-jump" id="set-jump" href="#panorama" hidden>Три вагона рядом <svg class="dir"><use href="#arrow"/></svg></a>
             <div class="versions">
               <h4>Исполнение открытки</h4>
               <div class="switch" role="group" aria-label="Исполнение открытки"><button type="button" id="bare" aria-pressed="true">Без знака</button><button type="button" id="branded" aria-pressed="false">Для книжного</button></div>
@@ -71,16 +73,24 @@
               </div>
               <p id="carrier"></p>
             </div>
-            <details class="specs"><summary>Размер и печать <svg aria-hidden="true"><use href="#chevron"/></svg></summary><dl><div><dt>После обрезки</dt><dd>100 × 150 мм</dd></div><div><dt>С вылетами</dt><dd>106 × 156 мм</dd></div><div><dt>Исходный рисунок</dt><dd id="res"></dd></div><div><dt>В масштабе печати</dt><dd id="ppi"></dd></div><div><dt>Оборот</dt><dd>Чистый белый</dd></div></dl></details>
+            <details class="specs"><summary>Размер и печать <svg aria-hidden="true"><use href="#chevron"/></svg></summary><dl><div><dt>После обрезки</dt><dd id="cut"></dd></div><div><dt>С вылетами</dt><dd id="bleed"></dd></div><div><dt>Исходный рисунок</dt><dd id="res"></dd></div><div><dt>В масштабе печати</dt><dd id="ppi"></dd></div><div><dt>Оборот</dt><dd>Чистый белый</dd></div></dl></details>
           </div>
         </div>
-        <div class="thumb-heading"><h3>Все открытки</h3></div>
+        <div class="thumb-heading"><h3>Отдельные открытки</h3></div>
         <div class="thumbnails" id="thumbnails" aria-label="Выбор сюжета"></div>
+        <div id="panorama" class="panorama">
+          <p class="eyebrow"><span class="rule"></span> Триптих · 30 × 15 см</p>
+          <h2>Последний <em>трамвай</em></h2>
+          <p class="pan-lede">Три открытки по 10 × 15 см складываются в одну зимнюю улицу. В каждом вагоне своя история.</p>
+          <div id="trio" aria-label="Три вагончика слева направо"></div>
+          <div class="pan-actions"><button type="button" class="text-button" id="pan-open"><svg aria-hidden="true"><use href="#zoom"/></svg>Увеличить панораму</button><button type="button" class="text-button" id="pan-brand"></button></div>
+          <a href="?card=04-tram#collection" data-jump="04-tram" class="text-button pano-link">Весь трамвай на одной открытке <svg class="dir"><use href="#arrow"/></svg></a>
+        </div>
       </div>
     </section>
     <section id="search" class="hunt wrap">
-      <div class="hunt-copy"><p class="eyebrow"><span class="rule"></span> Игра на внимательность</p><h2>Где <em>крапивник?</em></h2>
-        <p>Маленькая птица в красном платочке заглянула в каждую историю. В каком фрагменте она спряталась?</p></div>
+      <div class="hunt-copy"><p class="eyebrow"><span class="rule"></span> Игра на внимательность</p><h2>Зимние <em>мелочи</em></h2>
+        <p>У каждой истории есть деталь, которую легко пропустить. Найдите её на одном из трёх фрагментов.</p></div>
       <div class="hunt-body"><p class="round" id="round"></p><div class="choices" id="choices"></div><div class="hunt-response"><p role="status" id="hunt-status"></p><button type="button" class="text-button" id="hunt-next" hidden></button></div></div>
     </section>
   </main>

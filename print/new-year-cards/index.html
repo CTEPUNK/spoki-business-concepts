@@ -28,6 +28,85 @@
   <script defer fetchpriority="high" src="app.js?v=winter11"></script>
   <script defer fetchpriority="high" src="gift.js?v=winter11"></script>
   <script defer src="flex.js?v=winter11"></script>
+<style id="spoki-snow-edges">
+/* Same solid canvas at the two elastic scroll boundaries as the adjacent page. */
+html,body {scrollbar-width:none; -ms-overflow-style:none; scrollbar-gutter:auto}
+html::-webkit-scrollbar,body::-webkit-scrollbar {display:none;width:0;height:0}
+html.on-snow {background-color:#fff}
+html {--solid-top:max(20px,env(safe-area-inset-top,0px))}
+body {
+  background-color:var(--fir);
+  background-image:linear-gradient(to bottom,var(--fir) var(--solid-top),transparent calc(var(--solid-top) + 128px)),radial-gradient(ellipse at 50% 33%,#0e5038,var(--fir) 68%,#042a21);
+  overflow-x:clip;
+}
+body::before,#snowfall {
+  -webkit-mask-image:linear-gradient(transparent var(--solid-top),#000 calc(var(--solid-top) + 42px));
+  mask-image:linear-gradient(transparent var(--solid-top),#000 calc(var(--solid-top) + 42px));
+}
+html:not(.wrapped) body::after {content:none}
+.wrapped body::after {
+  background:linear-gradient(transparent 76%,white 99%),url("snowdrifts.svg?v=snow8") center bottom / 100% 100% no-repeat;
+}
+/* Extend the snow under browser chrome without adding any scroll distance. */
+html.on-snow::after, html.wrapped::after {
+  content:"";
+  pointer-events:none;
+  position:fixed;
+  inset:calc(100% - 1px) 0 auto;
+  height:max(180px,50vh);
+  background:white;
+}
+.page {padding-bottom:0}
+footer#contact {
+  margin-top:calc(var(--banks) + clamp(24px, 4vw, 58px));
+  margin-inline:calc(50% - 50vw);
+  position:relative;
+  background-color:#fff;
+  color:var(--fir);
+  padding:12px calc(50vw - 50%) max(30px,calc(20px + env(safe-area-inset-bottom)));
+  padding-right:max(calc(50vw - 50%),calc(clamp(10px,2.4vw,44px) + 72px + env(safe-area-inset-right)));
+}
+footer#contact::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  left:0;right:0;
+  bottom:calc(100% - 2px);
+  height:var(--banks);
+  background:linear-gradient(to bottom,transparent 76%,white 99%),url("snowdrifts.svg?v=snow8") center bottom / 100% 100% no-repeat;
+}
+footer#contact address svg:not(.out) {color:var(--berry)}
+footer#contact a:is(:hover,:focus-visible) {color:#992a25}
+footer#contact ::selection {color:#ad302b;background:transparent}
+@media (max-width:780px) {
+  footer#contact {
+    flex-direction:column-reverse;
+    gap:2px;
+    padding:3px max(10px,env(safe-area-inset-right)) max(24px,calc(env(safe-area-inset-bottom) + 13px)) max(10px,env(safe-area-inset-left));
+  }
+  footer#contact address {font-size:clamp(14px,3.98vw,17px);gap:clamp(12px,5vw,26px);flex-wrap:wrap;justify-content:center;row-gap:0}
+  footer#contact small {min-height:44px;display:flex;align-items:center;gap:.26em}
+  footer#contact small a {min-height:44px}
+  .to-top {width:42px;height:42px;right:max(9px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom))}
+}
+@media (max-width:360px) {
+  footer#contact {padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+  footer#contact address {font-size:14px;gap:12px}
+  footer#contact address a {gap:.3em}
+}
+@media (max-height:440px) and (orientation:landscape) {
+  footer#contact {margin-top:calc(var(--banks) + 12px);padding-top:0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+
+@media (max-width:780px){
+ footer#contact:has(small a+a) {padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+ footer#contact small:has(a+a){display:block;text-align:center;line-height:1.6}
+ footer#contact small:has(a+a) a{min-height:34px;white-space:nowrap}
+}
+/* Hide the inward-facing surface even if WebKit flattens the 3D layer. */
+#frame[aria-label*="Лицевая сторона"] #paper > .back,
+#frame[aria-label*="Оборот."] #paper > .front {visibility:hidden}
+</style>
 </head>
 <body>
   <canvas id="snowfall" aria-hidden="true"></canvas>
@@ -132,5 +211,35 @@
       </div>
     </div>
   </dialog>
+<script id="spoki-snow-theme">
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const footer = document.getElementById('contact');
+  const viewer = document.getElementById('viewer');
+  if (!footer) return;
+  let queued = false;
+  function paint() {
+    queued = false;
+    const rect = footer.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
+    const white = !viewer?.open && !root.classList.contains('wrapped') &&
+      scrollY > 0 && rect.top < bottom - 4;
+    if (white === root.classList.contains('on-snow')) return;
+    root.classList.toggle('on-snow', white);
+    if (meta) meta.content = white ? '#ffffff' : '#063427';
+  }
+  function update() {
+    if (!queued) { queued = true; requestAnimationFrame(paint); }
+  }
+  for (const e of ['pageshow','resize','scroll','load']) window.addEventListener(e, update, {passive:true});
+  window.visualViewport?.addEventListener('resize', update, {passive:true});
+  window.visualViewport?.addEventListener('scroll', update, {passive:true});
+  if (viewer) new MutationObserver(update).observe(viewer, {attributes:true,attributeFilter:['open']});
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(document.body);
+  paint();
+})();
+</script>
 </body>
 </html>

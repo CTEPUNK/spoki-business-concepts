@@ -125,13 +125,15 @@ $('draft').onsubmit=e=>{e.preventDefault();let body=$('message').value.trim(),id
 let punches=40,localFile=''
 function proof(){
  const wide=$('wide').checked,guide=$('guide').checked,w=wide?150:100,h=wide?100:150
+ $('punchFile').href='punch-'+punches+'-'+w+'x'+h+'.png'
+ $('punchLabel').textContent='Метки '+(w/10)+' × '+(h/10)+' см · '+punches+' проколов'
  const [u,v]=punches===40?(wide?[11,7]:[7,11]):(wide?[13,8]:[8,13])
  const a=u*u+v*v-4,b=w*u+h*v,p=(b-Math.sqrt(b*b-a*(w*w+h*h)))/a,x=(w-u*p)/2,y=(h-v*p)/2
  const pts=[]
  for(let i=0;i<=u;i++)pts.push([x+i*p,0],[x+i*p,h])
  for(let i=0;i<=v;i++)pts.push([0,y+i*p],[w,y+i*p])
  const cuts=pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3"/>').join('')
- const ticks=pts.map(([x,y])=>'<path d="M'+x+' '+y+'m-1.4 0h2.8m-1.4 -1.4v2.8"/>').join('')
+ const ticks=pts.map(([x,y])=>'<path d="M'+x+' '+y+'l'+(x===0?2.3:x===w?-2.3:0)+' '+(y===0?2.3:y===h?-2.3:0)+'"/>').join('')
  const rect=(n,props)=>'<rect x="'+n+'" y="'+n+'" width="'+(w-2*n)+'" height="'+(h-2*n)+'" '+props+'/>'
  const placeholder='<g transform="translate('+w/2+' '+h/2+')"><circle r="25" fill="#213c59"/><g stroke="#fff9e8" stroke-width="1.1" fill="none">'+Array.from({length:6},(_,i)=>'<path transform="rotate('+60*i+')" d="M0 0V-20 M-5 -15 0 -10 5 -15 M-3 -18 0 -15 3 -18"/>').join('')+'</g><circle fill="#bd3c24" r="4"/></g>'
  $('proof').classList.toggle('wide',wide)

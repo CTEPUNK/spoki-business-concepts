@@ -5,7 +5,7 @@
 <meta name="description" content="Европа, Япония и США. Винтажные почтовые марки, разбор композиции, палитры и шаблон перфорации для открытки 10 × 15 см.">
 <meta name="theme-color" content="#f9f6eb">
 <link rel="icon" href="moon.png"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
-<script defer src="archive.js"></script><script defer src="app.js"></script>
+<script defer src="archive.js"></script><script defer src="app.js?v=card2"></script>
 </head><body>
 <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -69,13 +69,13 @@
 <div class="flex"><button id="upload" class="rule">Примерить свой рисунок</button><button id="clear" hidden>Сбросить</button></div>
 <input type="file" accept="image/jpeg,image/png,image/webp" hidden id="artwork">
 <p class="sub" id="local">PNG, JPG или WebP. Файл останется в вашем браузере.</p>
-<a class="solid" download="Шаблоны 40 и 46 · A4.png" href="A4.png">Скачать лист А4 <svg class="ic out"><use href="#go"/></svg></a>
-<a class="rule" download href="frames.zip">Все рамки и слои в ZIP <svg class="ic out"><use href="#go"/></svg></a>
+<a id="punchFile" class="solid" download href="punch-40-100x150.png"><span id="punchLabel">Метки 10 × 15 см · 40 проколов</span> <svg class="ic out"><use href="#go"/></svg></a>
+<a class="rule" download href="frames.zip?v=card2">Все рамки и слои в ZIP <svg class="ic out"><use href="#go"/></svg></a>
 </div></div>
 <article class="refs"><h2>Как вырубить край</h2>
-<p>1. Распечатайте А4 горизонтально с полями, в масштабе 100 % без подгонки. Измерьте контрольный отрезок. Должно получиться ровно 50 мм.</p>
-<p>2. Вырежьте выбранный шаблон по прямоугольнику. Закрепите его на обороте пробной открытки. В окошке дырокола совместите центр круга с меткой на кромке. На бумаге останется полукруг глубиной 3 мм.</p>
-<p>3. Проверьте угол на пробнике. На чистовом листе оставьте только рисунок и, при желании, синюю линию. Она отстоит от края на 5,5 мм. Держите буквы и важные детали в пределах пунктирной зоны с отступом 8 мм.</p></article>
+<p>1. Выберите 40 или 46 проколов и ориентацию открытки. Скачайте PNG с метками и напечатайте его прямо на обороте открытки 10 × 15 см в масштабе 100 %, без подгонки и увеличения.</p>
+<p>2. Проверьте на пробной карточке, что принтер сохранил штрихи на всех четырёх сторонах. Совместите центр дырокола Ø 6 мм с точкой, где штрих встречается с краем бумаги. Штрих длиной 2,3 мм уйдёт вместе с полукругом глубиной 3 мм.</p>
+<p>3. Для Photoshop в архиве есть прозрачные слои ticks. Красные полукруги и пунктир нужны только для проверки, в файле для печати их нет.</p></article>
 </section>
 </main>
 <footer class="wrap"><a href="https://spoki.studio/" target="_blank" rel="noopener">Сайт создан Spoki Studio <svg class="ic out"><use href="#go"/></svg></a><span>Источники сканов и условия использования указаны у каждой марки.</span><button id="up">Наверх ↑</button></footer>

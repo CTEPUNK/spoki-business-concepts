@@ -16,7 +16,7 @@ const alltopics=Object.keys(topics)
 const guides={i:'Удерживает маленькое действие. Оставить в кадре один главный жест и один сюрприз.',w:'Воздух, размытые края и просветы бумаги. Проверять, не пропадает ли силуэт при уменьшении.',g:'Силуэт и несколько цветовых пятен. Узнаваемость можно проверить по чёрно-белой копии.',t:'Голос автора слышен по форме строки. Выключить рисунок и проверить интонацию одной фразы.',o:'Формат, отражение, рельеф или движение. Проверить на образце, как меняется рисунок на свету.',p:'Сила конкретного места или времени. Сравнить вид целиком и крупный фрагмент.',c:'Фрагменты работают вместе благодаря общему ритму. Назначить самый крупный фрагмент главным.'}
 const main=$('#main'),view=$('#viewer'),contact=$('#contact')
 const link=(page,v={})=>{let p=new URLSearchParams();for(const [k,x] of Object.entries(v))if(x!==''&&x!=null)p.set(k,x);return '#'+page+(p.size?'?'+p:'')}
-function read(){let [r,s]=location.hash.slice(1).split('?');return {r:['research','styles','lab','shops','saved'].includes(r)?r:'gallery',args:Object.fromEntries(new URLSearchParams(s))}}
+function read(){let [r,s]=location.hash.slice(1).split('?');return {r:['ideas','research','styles','lab','shops','saved'].includes(r)?r:'gallery',args:Object.fromEntries(new URLSearchParams(s))}}
 let {r:page,args:args}=read(),active=[],index=0,last=null,marks=[],notice,ro,expanded=false,shown=0
 let filtersOpen=false
 const storeKey='spoki.atlas.saved.v1'
@@ -250,9 +250,9 @@ function render(){
  menu(false)
  $$('header a').forEach(a=>a.href.split('#')[1]===page&&!a.classList.contains('brand')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  compareIds=[];active=[]
- ;({gallery,research,styles:stylePage,lab:studio,shops:shopPage,saved:savedPage})[page]()
+ ;({gallery,ideas:seasonPage,research,styles:stylePage,lab:studio,shops:shopPage,saved:savedPage})[page]()
  syncMarks()
- document.title=({gallery:'Атлас открыток',research:topics[args.t]?.name,lab:'Мастерская',styles:'Стили',shops:'Магазины',saved:'Закладки'})[page]+' — Spoki Studio'
+ document.title=({gallery:'Атлас открыток',ideas:'100 идей для открыток',research:topics[args.t]?.name,lab:'Мастерская',styles:'Стили',shops:'Магазины',saved:'Закладки'})[page]+' — Spoki Studio'
  bindMotion()
 }
 function go(url,keep=false){
@@ -329,6 +329,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('focusin',e=>closeChoices(e.target.closest('.choose')))
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.choose')&&e.target.open){let m=$('.options',e.target);m.style.left='0';const r=m.getBoundingClientRect();m.style.left=Math.max(11-r.left,Math.min(0,document.documentElement.clientWidth-12-r.right))+'px'}},true)
 main.addEventListener('input',e=>{
+ if(page==='ideas')return
  let t=e.target
  if(t.type==='search'||t.type==='checkbox'){
  const k=t.type==='search'?'q':t.id

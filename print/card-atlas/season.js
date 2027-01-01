@@ -39,32 +39,44 @@ const firstEdition=window.SEASON27.items.map(([k,f,m,n,d],i)=>({
 const february=window.SEASON27.february.map(([id,number,file,f,m,n,d])=>({
  id,number,file:'feb27/'+file,k:'love',f,m,n,d
 }))
-const currentSketches=[...february,...firstEdition.slice(30)]
-const oldFebruary=firstEdition.slice(0,30)
+const march=window.SEASON27.march.map(([id,number,file,f,m,n,d])=>({
+ id,number,file:'mar27/'+file,k:'march',f,m,n,d
+}))
+// Two original Easter drawings are still in use, with their own notes and selections.
+const retainedEaster=firstEdition.filter(a=>a.id===59||a.id===65)
+const easter=window.SEASON27.easter.map(([id,number,file,f,m,n,d])=>({
+ id,number,file:'easter27/'+file,k:'easter',f,m,n,d
+})).concat(retainedEaster).sort((a,b)=>Number(a.number)-Number(b.number))
+const albums=[
+ {name:'Эскизы',list:[...february,...march,...easter,...firstEdition.slice(72)]},
+ {name:'Архив февраля',date:'14 февраля',month:'февраля',key:'feb',list:firstEdition.slice(0,30)},
+ {name:'Архив марта',date:'8 Марта',month:'марта',key:'march',list:firstEdition.slice(30,54)},
+ {name:'Архив Пасхи',date:'Пасха',month:'Пасхи',key:'easter',list:firstEdition.slice(54,72).filter(a=>a.k&&!retainedEaster.includes(a))}
+]
 function albumNotes(list,archive){
  const byId=new Map(list.map(a=>[a.id,a.number]))
  return new CardNotes('s27',new Map(list.map(a=>[a.id,a.n])),{
-  label:id=>byId.get(id),name:archive?'Архив февраля':'Эскизы',
-  enabled:()=>!!document.querySelector('.s27.archive')===archive
+  label:id=>byId.get(id),name:albums[archive].name,
+  enabled:()=>Number(document.querySelector('.s27')?.dataset.archive||0)===archive
  })
 }
-const liveNotes=albumNotes(currentSketches,false)
-const previousNotes=albumNotes(oldFebruary,true)
+const albumEditors=albums.map(({list},i)=>albumNotes(list,i))
 
 function seasonPage(){
  const {calendar,groupNames,size,media}=window.SEASON27
- const archive=args.archive==='1'
- const sketchNotes=archive?previousNotes:liveNotes
+ const archive=['1','2','3'].includes(args.archive)?Number(args.archive):0
+ const album=albums[archive],sketchNotes=albumEditors[archive]
+ const backLink='#ideas?occasion='+album.key
  const labels=k=>groupNames[k]||calendar[k].slice(0,2).join(' · ')
  const first=['love','friends','solo'],major=[...first,'march','easter']
- const data=(archive?oldFebruary:currentSketches).map(a=>({...a,
+ const data=album.list.map(a=>({...a,
   search:normal([a.n,a.d,labels(a.k),a.number].join(' '))
  }))
  const byId=new Map(data.map(a=>[a.id,a]))
  const extra=Object.keys(calendar).filter(k=>!['feb','march','catholic','easter'].includes(k))
- const occasions=archive?{all:'Первая версия',love:'Для двоих',friends:'Для друзей',solo:'Для себя'}:
+ const occasions=archive>1?{all:album.date}:archive?{all:'Первая версия',love:'Для двоих',friends:'Для друзей',solo:'Для себя'}:
  {all:'Все поводы',feb:'14 февраля',march:'8 Марта',easter:'Пасха',other:'Ещё 13 поводов',...Object.fromEntries(extra.map(k=>[k,labels(k)]))}
- const categories=archive?[['all','Все'],['love','Для двоих'],['friends','Для друзей'],['solo','Для себя']]:
+ const categories=archive>1?[['all','Все']]:archive?[['all','Все'],['love','Для двоих'],['friends','Для друзей'],['solo','Для себя']]:
   [['all','Все'],['feb','14 февраля'],['march','8 Марта'],['easter','Пасха'],['other','Другие даты']]
  const match=(o,k)=>o==='all'||(o==='feb'?first.includes(k):o==='other'?!major.includes(k):o===k)
  const storage='spoki.atlas.ideas.v1'
@@ -91,9 +103,12 @@ function seasonPage(){
   let line=[],width=0
   // Keep the three dinner scenes together for comparison, with two more rows for the new pairs.
   const febRows=result.length>=8&&result[0].id===101&&result[7].id===117
-  const rowStart=new Set([105,112,31])
+  const marchRows=march.every(item=>result.some(a=>a.id===item.id))
+  const easterRows=easter.every(item=>result.some(a=>a.id===item.id))
+  const rowStart=new Set([105,112,132,144,155,158,161,168,73])
   for(const a of result){
-   const nextRow=febRows&&(a.id>100||a.id===31)?rowStart.has(a.id):width>=aim-.65&&width+ratio(a)>aim+.45
+   const curated=(febRows&&a.k==='love')||(marchRows&&a.k==='march')||(easterRows&&(a.k==='easter'||a.id===73))
+   const nextRow=curated?rowStart.has(a.id):width>=aim-.65&&width+ratio(a)>aim+.45
    if(line.length&&nextRow){
     lines.push(line);line=[];width=0
    }
@@ -102,7 +117,7 @@ function seasonPage(){
   if(line.length)lines.push(line)
   return lines.map((line,i)=>{
    const total=line.reduce((t,a)=>t+ratio(a),0)
-   const cap=febRows&&line[0].id===112?13/17:i===lines.length-1&&total<aim*.78?Math.min(1,total/aim):1
+   const cap=(febRows&&line[0].id===112)||(easterRows&&line[0].id===168)?13/17:i===lines.length-1&&total<aim*.78?Math.min(1,total/aim):1
    const columns=line.map(a=>ratio(a)+'fr').join(' ')
    return '<div class="s27-line" style="grid-template-columns:'+columns+';width:'+(cap*100)+'%">'+line.map(a=>`<article>
     ${cardLink(a)}
@@ -111,11 +126,11 @@ function seasonPage(){
   }).join('')
  }
  const cal=Object.entries(calendar).map(([k,[date,n,url]])=>'<li><button data-occasion="'+(k==='catholic'?'easter':k)+'"><span>'+date+'</span><span>'+n+'</span></button><a href="'+esc(url)+'" aria-label="Источник · '+n+'" title="Источник" target="_blank" rel="noopener noreferrer">'+icon('out')+'</a></li>').join('')
- main.innerHTML=`<section class="s27${archive?' archive':''}">
+ main.innerHTML=`<section class="s27${archive?' archive':''}" data-archive="${archive}">
  <div class="s27-headline">
-  <div><p class="eyebrow">${archive?'14 февраля · Первая версия':'Январь — май 2027'}</p><h1>${archive?'<em>Архив</em> февраля':'<em>Эскизы</em> открыток'}</h1></div>
+  <div><p class="eyebrow">${archive?album.date+' · Первая версия':'Январь — май 2027'}</p><h1>${archive?'<em>Архив</em> '+album.month:'<em>Эскизы</em> открыток'}</h1></div>
   <div class="s27-links">
-   ${archive?'<a href="#ideas?occasion=feb">'+icon('back')+' К новым эскизам</a>':''}
+   ${archive?'<a href="'+backLink+'">'+icon('back')+' К новым эскизам</a>':''}
    <button id="s27-dates" ${archive?'hidden':''} aria-controls="s27-cal" aria-expanded="false">Календарь ${icon('down')}</button>
    <a href="season-active.txt" download="Spoki — эскизы открыток.txt" ${archive?'hidden':''}>Тексты ${icon('down')}</a>
    <button id="s27-zip">Все эскизы · ZIP ${icon('down')}</button>
@@ -133,7 +148,8 @@ function seasonPage(){
  </div>
  <div class="s27-info"><span role="status"></span><button data-clear-all>Сбросить</button>${sketchNotes.tools()}<button id="s27-export">Отбор · ZIP ${icon('down')}</button></div>
  <div id="s27-grid"></div>
- <a class="s27-archive-link" href="${archive?'#ideas?occasion=feb':'#ideas?archive=1'}">${archive?'К новым эскизам':'Архив февраля · первая версия'} ${icon('next')}</a>
+ ${archive?'<a class="s27-archive-link" href="'+backLink+'">К новым эскизам '+icon('next')+'</a>':
+  albums.slice(1).map((item,i)=>'<a class="s27-archive-link" href="#ideas?archive='+(i+1)+'">'+item.name+' · первая версия '+icon('next')+'</a>').join('')}
  <dialog class="s27-modal" aria-labelledby="s27-title"></dialog>
  </section>`
  const root=$('.s27'),grid=$('#s27-grid'),bar=$('.s27-controls'),dateBtn=$('#s27-dates'),calbox=$('#s27-cal'),modal=$('.s27-modal')
@@ -145,7 +161,7 @@ function seasonPage(){
  query.value=args.q||''
  let only=false,noted=false,showing=0,shown=[]
  let direct=Number(args.card);delete args.card
- if(!archive&&direct>=1&&direct<=30)direct=february.find(a=>parseInt(a.number,10)===direct)?.id
+ if(!archive&&direct>=1&&direct<=72)direct=data.find(a=>parseInt(a.number,10)===direct)?.id
  const matchesNumber=(a,s)=>/^\d+$/.test(s)?parseInt(a.number,10)===Number(s):
   a.search.includes(s)||a.number.toLowerCase()===s.padStart(3,'0')
  function setCount(){
@@ -158,7 +174,7 @@ function seasonPage(){
   const o=occ.value,s=normal(query.value)
   const results=data.filter(a=>match(o,a.k)&&(!noted||sketchNotes.has(a.id))&&(!only||chosen.has(a.id))&&(!med.value||med.value===a.m)&&(!fmt.value||fmt.value===a.f)&&(!s||matchesNumber(a,s)))
   if(save){
-   args={archive:archive?'1':'',occasion:o==='all'?'':o,format:fmt.value,medium:med.value,q:query.value}
+   args={archive:archive?String(archive):'',occasion:o==='all'?'':o,format:fmt.value,medium:med.value,q:query.value}
    history.replaceState(null,'',link('ideas',args))
   }
   for(const btn of $$('.s27-cats [data-occasion]')) btn.setAttribute('aria-pressed',match(btn.dataset.occasion,o)&&btn.dataset.occasion===(extra.includes(o)?'other':o))
@@ -247,7 +263,7 @@ function seasonPage(){
    files.push({name:'Сюжеты.txt',bytes:new TextEncoder().encode('\uFEFF'+lines.join('\r\n'))})
    const url=URL.createObjectURL(seasonZip(files))
    const el=document.createElement('a')
-   el.href=url;el.download=all?(archive?'Spoki — архив февраля.zip':'Spoki — эскизы открыток.zip'):'Spoki — мой отбор.zip'
+   el.href=url;el.download=all?(archive?'Spoki — архив '+album.month+'.zip':'Spoki — эскизы открыток.zip'):'Spoki — мой отбор.zip'
    document.body.append(el);el.click();el.remove()
    setTimeout(()=>URL.revokeObjectURL(url),30000)
   }catch{toast('Не удалось загрузить все изображения. Попробуйте ещё раз.')}

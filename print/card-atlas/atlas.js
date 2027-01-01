@@ -260,7 +260,7 @@ function render(){
  compareIds=[];active=[]
  ;({gallery,ideas:seasonPage,research,styles:stylePage,lab:studio,shops:shopPage,saved:savedPage})[page]()
  syncMarks()
- document.title=({gallery:'Атлас открыток',ideas:args.archive==='1'?'Архив февраля':'Эскизы открыток',research:topics[args.t]?.name,lab:'Мастерская',styles:'Стили',shops:'Магазины',saved:'Закладки'})[page]+' — Spoki Studio'
+ document.title=({gallery:'Атлас открыток',ideas:args.archive==='3'?'Архив Пасхи':args.archive==='2'?'Архив марта':args.archive==='1'?'Архив февраля':'Эскизы открыток',research:topics[args.t]?.name,lab:'Мастерская',styles:'Стили',shops:'Магазины',saved:'Закладки'})[page]+' — Spoki Studio'
  bindMotion()
 }
 function go(url,keep=false){

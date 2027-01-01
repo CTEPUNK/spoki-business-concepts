@@ -3,7 +3,12 @@
 // A separate key per illustration keeps edits to different cards independent across tabs.
 // Notes stay out of the public card URLs, bookmark sharing and image archives.
 class CardNotes {
+ static groups=[]
+ static collectButton(){
+  return '<button type="button" class="notes-collect" aria-haspopup="dialog" aria-controls="all-notes">Собрать все комментарии <b></b></button>'
+ }
  constructor(section, titles){
+  CardNotes.groups.push(this)
   this.section=section
   this.titles=titles
   this.prefix='spoki.atlas.notes.v1.'+section+'.'
@@ -51,7 +56,7 @@ class CardNotes {
   const key=this.section+'-note'
   return '<div class="card-note"><label for="'+key+'">Комментарий</label>'+
    '<textarea id="'+key+'" aria-describedby="'+key+'-status" rows="3" placeholder="Что хочется изменить?"></textarea>'+
-   '<span id="'+key+'-status" role="status"></span></div>'
+   '<span id="'+key+'-status" role="status"></span>'+CardNotes.collectButton()+'</div>'
  }
  status(input,warning=''){
   const el=input.nextElementSibling
@@ -65,6 +70,7 @@ class CardNotes {
   input.value=this.values.get(id)||''
   const status=()=>this.status(input,this.pending.has(id)?'Не удалось сохранить. Скопируйте правки до закрытия страницы.':'')
   status()
+  this.update()
   input.oninput=()=>{
    this.set(id,input.value)
    try{
@@ -80,8 +86,8 @@ class CardNotes {
  tools(){
   return '<div class="note-tools" id="'+this.section+'-tools">'+
    '<button id="'+this.section+'-noted" aria-pressed="false">'+this.bubble+' С комментариями <span></span></button>'+
-   '<button id="'+this.section+'-notes-copy" hidden>Скопировать правки</button>'+
-   '<button id="'+this.section+'-notes-file" hidden>Скачать TXT '+icon('down')+'</button></div>'
+   '<button id="'+this.section+'-notes-copy" title="Скопировать правки только из этого раздела" hidden>Скопировать правки</button>'+
+   '<button id="'+this.section+'-notes-file" title="Скачать правки только из этого раздела" hidden>Скачать TXT '+icon('down')+'</button>'+CardNotes.collectButton()+'</div>'
  }
  bind(toggle,sync){
   const key='#'+this.section
@@ -97,6 +103,9 @@ class CardNotes {
   this.update(false)
  }
  update(active){
+  const total=CardNotes.groups.reduce((n,group)=>n+group.values.size,0)
+  for(const count of $$('.notes-collect b'))count.textContent=total
+  if($('#all-notes').open)renderAllNotes()
   const key='#'+this.section,button=$(key+'-noted')
   if(!button)return
   if(active!==undefined)button.setAttribute('aria-pressed',active)
@@ -111,12 +120,59 @@ class CardNotes {
   return lines.join('\n\n')
  }
  download(){
-  const txt='\uFEFF'+this.text().replace(/\r?\n/g,'\r\n')
+  downloadNotes(this.text(),this.section==='s27'?'Эскизы — правки.txt':'Галерея — правки.txt')
+ }
+}
+
+function downloadNotes(text,filename){
+  const txt='\uFEFF'+text.replace(/\r?\n/g,'\r\n')
   const url=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}))
   const a=document.createElement('a')
   a.href=url
-  a.download=this.section==='s27'?'Эскизы — правки.txt':'Галерея — правки.txt'
+  a.download=filename
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
+
+// Collect from the two stores directly, including cards hidden by filters.
+function renderAllNotes(){
+ const groups=CardNotes.groups.map(group=>({
+  name:group.section==='s27'?'100 идей':'Галерея',
+  count:group.values.size, text:group.text()
+ }))
+ const text=groups.filter(g=>g.count).map(g=>g.name+'\n\n'+g.text).join('\n\n\n')
+ $('#notes-count').textContent=groups.map(g=>(g.name==='100 идей'?'Эскизы':'Галерея')+' · '+g.count).join('    /    ')
+ $('#notes-bulk').value=text
+ $('#notes-bulk').hidden=$('.notes-footer').hidden=!text
+ $('#notes-empty').hidden=!!text
+ $('#notes-result').textContent=''
 }
+
+const reportDialog=document.getElementById('all-notes')
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.notes-collect'))return
+ renderAllNotes()
+ reportDialog.showModal()
+ $('#notes-bulk').scrollTop=0
+})
+reportDialog.addEventListener('click',event=>{
+ if(event.target!==reportDialog)return
+ const box=reportDialog.getBoundingClientRect()
+ if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)reportDialog.close()
+})
+document.getElementById('notes-download').onclick=()=>{
+ downloadNotes($('#notes-bulk').value,'Spoki — все комментарии.txt')
+}
+document.getElementById('notes-clip').onclick=async()=>{
+ const bulk=$('#notes-bulk')
+ try{
+  await navigator.clipboard.writeText(bulk.value)
+  $('#notes-result').textContent='Скопировано'
+ }catch{
+  if(!reportDialog.open)return
+  bulk.focus()
+  bulk.select()
+  $('#notes-result').textContent='Текст выделен. Нажми Ctrl+C или ⌘C.'
+ }
+}
+window.addEventListener('hashchange',()=>{if(reportDialog.open)reportDialog.close()})

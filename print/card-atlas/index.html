@@ -16,9 +16,9 @@
 <link rel="stylesheet" href="atlas.css">
 <script defer src="archive.js"></script>
 <script defer src="research.js"></script>
-<link rel="stylesheet" href="season.css?v=notes27b">
+<link rel="stylesheet" href="season.css?v=notes27c">
 <script defer src="season-data.js?v=visual27a"></script>
-<script defer src="notes.js?v=notes27b"></script>
+<script defer src="notes.js?v=notes27c"></script>
 <script defer src="season.js?v=notes27b"></script>
 <script defer src="atlas.js?v=notes27b"></script>
 </head>
@@ -56,6 +56,20 @@
 <main id="main" class="wrap"><noscript>Для просмотра галереи включите JavaScript.</noscript></main>
 <footer><div class="wrap foot"><a href="https://spoki.studio/" target="_blank" rel="noopener">Сайт создан Spoki Studio <svg class="ic arrow"><use href="#out"/></svg></a><span>Работы и фотографии принадлежат их авторам. Источники указаны в карточках.</span><button data-top>Наверх <svg class="ic arrow"><use href="#out"/></svg></button></div></footer>
 <dialog id="viewer" aria-label="Просмотр открытки"></dialog>
+<dialog id="all-notes" aria-labelledby="all-notes-title">
+ <div class="notes-heading">
+  <h2 id="all-notes-title">Все комментарии</h2>
+  <button class="icon" data-close aria-label="Закрыть список комментариев" autofocus><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button>
+ </div>
+ <div class="notes-count" id="notes-count"></div>
+ <textarea id="notes-bulk" readonly spellcheck="false" aria-label="Список комментариев" aria-describedby="notes-count"></textarea>
+ <p id="notes-empty" hidden>Оставь комментарий под любой картинкой. Здесь появятся все правки из разделов «100 идей» и «Галерея».</p>
+ <div class="notes-footer">
+  <button id="notes-download">Скачать TXT <svg class="ic" aria-hidden="true"><use href="#down"/></svg></button>
+  <span id="notes-result" role="status"></span>
+  <button id="notes-clip" class="primary">Скопировать</button>
+ </div>
+</dialog>
 <dialog id="contact" aria-labelledby="contacttitle">
 <button class="icon x" aria-label="Закрыть" data-close><svg class="ic"><use href="#close"/></svg></button>
 <div class="eyebrow">Spoki Studio</div><h2 id="contacttitle">Контакты</h2>

@@ -1,10 +1,41 @@
 'use strict';
 
+// WebP is already compressed. A ZIP with stored entries needs no remote service.
+function seasonZip(files){
+ const table=Array.from({length:256},(_,i)=>{
+  let v=i
+  for(let j=0;j<8;j++)v=(v>>>1)^((v&1)?0xedb88320:0)
+  return v
+ })
+ const enc=new TextEncoder(),local=[],directory=[]
+ let offset=0,length=0
+ for(const file of files){
+  const name=enc.encode(file.name),bytes=file.bytes
+  let sum=-1
+  for(const b of bytes)sum=(sum>>>8)^table[(sum^b)&255]
+  const entry=new Uint8Array(30+name.length),dir=new Uint8Array(46+name.length)
+  const a=new DataView(entry.buffer),b=new DataView(dir.buffer)
+  a.setUint32(0,0x04034b50,true);a.setUint16(4,20,true);a.setUint16(6,2048,true)
+  a.setUint16(12,0x5e21,true);a.setUint32(14,~sum,true)
+  a.setUint32(18,bytes.length,true);a.setUint32(22,bytes.length,true)
+  a.setUint16(26,name.length,true);entry.set(name,30)
+  b.setUint32(0,0x02014b50,true);b.setUint16(4,20,true)
+  dir.set(entry.subarray(4,30),6);b.setUint32(42,offset,true);dir.set(name,46)
+  local.push(entry,bytes);directory.push(dir)
+  offset+=entry.length+bytes.length;length+=dir.length
+ }
+ const ending=new Uint8Array(22),v=new DataView(ending.buffer)
+ v.setUint32(0,0x06054b50,true)
+ v.setUint16(8,files.length,true);v.setUint16(10,files.length,true)
+ v.setUint32(12,length,true);v.setUint32(16,offset,true)
+ return new Blob([...local,...directory,ending],{type:'application/zip'})
+}
+
+
 function seasonPage(){
  const {items,calendar,groupNames,size,media}=window.SEASON27
  const labels=k=>groupNames[k]||calendar[k].slice(0,2).join(' · ')
- const sketches=[1,31,55], first=['love','friends','solo'], major=[...first,'march','easter']
- const short={love:'14 февраля',march:'8 Марта',easter:'Пасха'}
+ const first=['love','friends','solo'],major=[...first,'march','easter']
  const data=items.map(([k,f,m,n,d],i)=>({k,f,m,n,d,id:i+1,search:normal([n,d,labels(k)].join(' '))}))
  const extra=Object.keys(calendar).filter(k=>!['feb','march','catholic','easter'].includes(k))
  const occasions={all:'Все поводы',feb:'14 февраля',love:'Для двоих',friends:'Для друзей',solo:'Для себя',march:'8 Марта',easter:'Пасха',other:'Ещё 13 поводов',...Object.fromEntries(extra.map(k=>[k,labels(k)]))}
@@ -16,18 +47,44 @@ function seasonPage(){
  const opt=(k,t)=>'<option value="'+k+'">'+esc(t)+'</option>'
  const spec=(f,m)=>'<span class="s27-paper '+f+'" aria-hidden="true"></span>'+size[f]+'<span>·</span>'+media[m]
  const toggle=(a)=>'<button class="s27-pick" data-pick="'+a.id+'" aria-pressed="'+chosen.has(a.id)+'" aria-label="В мой отбор · '+esc(a.n)+'">'+star+'</button>'
- const wide=id=>id===55
- const art=id=>'<img src="idea-'+num(id)+'.webp" width="'+(wide(id)?1280:850)+'" height="'+(wide(id)?853:1275)+'" alt="'+esc(data[id-1].d)+'">'
+ const artSrc=(id,small=false)=>'season27/'+num(id)+(small?'s':'')+'.webp'
+ const art=(a,small=false,early=false)=>{
+  const wide=a.f==='h'
+  return '<img src="'+artSrc(a.id,small)+'" width="'+(wide?1536:1024)+'" height="'+(wide?1024:1536)+'" decoding="async" '+(small&&!early?'loading="lazy"':'loading="eager"')+' alt="'+esc(a.d)+'">'
+ }
+ const cardLink=(a)=>'<button class="s27-shot" data-art="'+a.id+'" aria-label="Открыть · '+esc(a.n)+'">'+art(a,true,shown.indexOf(a)<6)+'</button>'
+ function rows(result){
+  // A justified row respects each full 2:3 or 3:2 composition.
+  const aim=grid.clientWidth>=1050?3.5:grid.clientWidth>700?2.8:1.7
+  const ratio=a=>a.f==='h'?1.5:2/3
+  const lines=[]
+  let line=[],width=0
+  for(const a of result){
+   if(width>=aim-.65&&width+ratio(a)>aim+.45){
+    lines.push(line);line=[];width=0
+   }
+   line.push(a);width+=ratio(a)
+  }
+  if(line.length)lines.push(line)
+  return lines.map((line,i)=>{
+   const total=line.reduce((t,a)=>t+ratio(a),0)
+   const cap=i===lines.length-1&&total<aim*.78?Math.min(1,total/aim):1
+   const columns=line.map(a=>ratio(a)+'fr').join(' ')
+   return '<div class="s27-line" style="grid-template-columns:'+columns+';width:'+(cap*100)+'%">'+line.map(a=>`<article>
+    ${cardLink(a)}
+    <div class="s27-top"><span>${num(a.id)}</span><h3><button data-art="${a.id}">${esc(a.n)}</button></h3>${toggle(a)}</div>
+   </article>`).join('')+'</div>'
+  }).join('')
+ }
  const cal=Object.entries(calendar).map(([k,[date,n,url]])=>'<li><button data-occasion="'+(k==='catholic'?'easter':k)+'"><span>'+date+'</span><span>'+n+'</span></button><a href="'+esc(url)+'" aria-label="Источник · '+n+'" title="Источник" target="_blank" rel="noopener noreferrer">'+icon('out')+'</a></li>').join('')
  main.innerHTML=`<section class="s27">
- <div class="s27-hero">
- <div class="s27-lead"><p class="eyebrow">Январь — май 2027</p>
- <h1><em>100 идей</em><br>для открыток</h1>
- <p>Одна открытка, один сюжет. Только иллюстрация, фото или коллаж. Чистый оборот. Все названия остаются в каталоге.</p>
- <div class="s27-links"><a href="100-ideas.txt" download="Spoki — 100 идей для открыток.txt">Скачать все 100 ${icon('down')}</a>
- <button id="s27-dates" aria-controls="s27-cal" aria-expanded="false">Календарь ${icon('down')}</button></div>
- </div>
- <div class="s27-arts">${sketches.map(id=>`<button data-art="${id}" aria-label="Открыть эскиз · ${data[id-1].n}">${art(id)}<span>${num(id)} <b>${short[data[id-1].k]}</b> ${icon('expand')}</span></button>`).join('')}</div>
+ <div class="s27-headline">
+  <div><p class="eyebrow">Январь — май 2027</p><h1><em>100 идей</em> для открыток</h1></div>
+  <div class="s27-links">
+   <button id="s27-dates" aria-controls="s27-cal" aria-expanded="false">Календарь ${icon('down')}</button>
+   <a href="100-ideas.txt" download="Spoki — 100 идей для открыток.txt">Тексты ${icon('down')}</a>
+   <button id="s27-zip">Все эскизы · ZIP ${icon('down')}</button>
+  </div>
  </div>
  <div id="s27-cal" hidden><div class="s27-heading"><h2>Календарь 2027</h2><button class="icon" data-hide-calendar aria-label="Свернуть календарь">${icon('close')}</button></div>
  <p>Выберите дату, чтобы увидеть сюжеты. Стрелка ведёт к источнику.</p><ul>${cal}</ul></div>
@@ -39,7 +96,7 @@ function seasonPage(){
  <select id="s27-medium" aria-label="Техника">${opt('','Все техники')+Object.entries(media).map(([k,t])=>opt(k,t)).join('')}</select>
  <label>${icon('look')}<input type="search" id="s27-search" placeholder="Номер или сюжет" aria-label="Поиск по номеру или сюжету"></label></div>
  </div>
- <div class="s27-info"><span role="status"></span><button data-clear-all>Сбросить</button><button id="s27-export">Скачать отбор ${icon('down')}</button></div>
+ <div class="s27-info"><span role="status"></span><button data-clear-all>Сбросить</button><button id="s27-export">Отбор · ZIP ${icon('down')}</button></div>
  <div id="s27-grid"></div>
  <dialog class="s27-modal" aria-labelledby="s27-title"></dialog>
  </section>`
@@ -49,7 +106,8 @@ function seasonPage(){
  fmt.value=Object.hasOwn(size,args.format)?args.format:''
  med.value=Object.hasOwn(media,args.medium)?args.medium:''
  query.value=args.q||''
- let only=false,showing=0
+ let only=false,showing=0,shown=[]
+ const direct=Number(args.card);delete args.card
  function setCount(){
   $('span',mine).textContent=chosen.size
   mine.setAttribute('aria-pressed',only)
@@ -66,12 +124,8 @@ function seasonPage(){
   setCount()
   $('.s27-info [role=status]').textContent='Показано '+results.length+' из '+data.length
   $('[data-clear-all]').hidden=results.length===data.length
-  grid.innerHTML=results.map(a=>`<article>
-   <div class="s27-top"><span>${num(a.id)}</span><span>${esc(labels(a.k))}</span>${toggle(a)}</div>
-   <h3>${esc(a.n)}</h3>
-   <p>${esc(a.d)}</p>
-   <div class="s27-meta">${spec(a.f,a.m)}${sketches.includes(a.id)?'<button data-art="'+a.id+'">Эскиз '+icon('expand')+'</button>':''}</div>
-  </article>`).join('')||'<div class="s27-empty"><h3>'+(only&&!chosen.size?'Отбор пока пуст':'Совпадений нет')+'</h3><p>'+(only&&!chosen.size?'Нажмите на звезду возле идеи, чтобы сохранить её в этом браузере.':'Попробуйте другой запрос или снимите фильтры.')+'</p><button data-clear-all>Показать все 100</button></div>'
+  shown=results
+  grid.innerHTML=rows(results)||'<div class="s27-empty"><h3>'+(only&&!chosen.size?'Отбор пока пуст':'Совпадений нет')+'</h3><p>'+(only&&!chosen.size?'Нажмите на звезду возле идеи, чтобы сохранить её в этом браузере.':'Попробуйте другой запрос или снимите фильтры.')+'</p><button data-clear-all>Показать все 100</button></div>'
   move()
  }
  function jump(){
@@ -81,21 +135,79 @@ function seasonPage(){
  function dates(open){calbox.hidden=!open;dateBtn.setAttribute('aria-expanded',open)}
  function reset(){only=false;occ.value='all';fmt.value='';med.value='';query.value=''}
  function show(id){
-  showing=id
   const a=data[id-1]
-  modal.innerHTML=`<div class="s27-mhead"><button class="icon" data-prev-sketch aria-label="Предыдущий эскиз">${icon('back')}</button><button class="icon" data-next-sketch aria-label="Следующий эскиз">${icon('next')}</button><span>Эскиз ${1+sketches.indexOf(id)} из 3</span><button class="icon" data-close aria-label="Закрыть">${icon('close')}</button></div>
-  <div class="s27-zoom">${art(id)}</div><div class="s27-bottom"><div><h3 id="s27-title">${num(id)} · ${esc(a.n)}</h3><div class="s27-meta">${spec(a.f,a.m)}</div></div>${toggle(a)}</div>`
+  if(!a||!shown.includes(a))return
+  showing=id
+  const disabled=shown.length<2?'disabled':''
+  const oldFocus=modal.querySelector(':focus')?.getAttribute('data-s27-focus')||'close'
+  modal.innerHTML=`<div class="s27-zoom" style="--aspect:${a.f==='h'?1.5:2/3}">${art(a)}</div>
+  <div class="s27-side">
+   <div class="s27-mhead"><span>${shown.indexOf(a)+1} из ${shown.length}</span><button class="icon" data-s27-focus="close" data-close aria-label="Закрыть">${icon('close')}</button></div>
+   <div class="s27-details"><div class="s27-date">${esc(labels(a.k))}</div>
+    <h3 id="s27-title">${num(id)} · ${esc(a.n)}</h3>
+    <div class="s27-meta">${spec(a.f,a.m)}</div>
+    <p>${esc(a.d)}</p>
+    <div class="s27-save">${toggle(a)}<a download="${num(id)} — ${esc(a.n)}.webp" href="${artSrc(id)}">Скачать эскиз ${icon('down')}</a></div>
+   </div>
+   <div class="s27-step"><button data-s27-focus="prev" data-prev-sketch ${disabled}>${icon('back')} Назад</button><button data-s27-focus="next" data-next-sketch ${disabled}>Дальше ${icon('next')}</button></div>
+  </div>`
   if(!modal.open)modal.showModal()
-  $('[data-close]',modal).focus({preventScroll:true})
+  $('[data-s27-focus="'+oldFocus+'"]',modal)?.focus({preventScroll:true})
+  history.replaceState(null,'',link('ideas',{...args,card:id}))
+  if(shown.length>1){
+   const ahead=new Image()
+   ahead.src=artSrc(shown[(shown.indexOf(a)+1)%shown.length].id)
+  }
  }
- function stepSketch(dir){show(sketches[(sketches.indexOf(showing)+dir+sketches.length)%sketches.length])}
- function exportSelection(){
-  const lines=['SPOKI STUDIO  /  ЯНВАРЬ — МАЙ 2027','Мой отбор · '+chosen.size,'На лицевой стороне только изображение, оборот чистый.']
-  for(const a of data.filter(a=>chosen.has(a.id)))lines.push('',num(a.id)+'   '+a.n,labels(a.k)+'   /   '+size[a.f]+'   /   '+media[a.m],a.d)
-  const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}))
-  const el=document.createElement('a')
-  el.href=url;el.download='Spoki — мой отбор.txt';document.body.append(el);el.click();el.remove()
-  setTimeout(()=>URL.revokeObjectURL(url),2000)
+ function stepSketch(dir){
+  if(shown.length<2)return
+  const index=shown.findIndex(a=>a.id===showing)
+  show(shown[(index+dir+shown.length)%shown.length].id)
+ }
+ modal.addEventListener('close',()=>{
+  if(page!=='ideas'||!root.isConnected)return
+  history.replaceState(null,'',link('ideas',args))
+  if(only)refresh(false)
+  const here=grid.querySelector('.s27-shot[data-art="'+showing+'"]')
+  if(here){
+    const {top,bottom}=here.getBoundingClientRect()
+    if(top<bar.getBoundingClientRect().bottom||bottom>innerHeight)here.scrollIntoView({block:'center'})
+    here.focus({preventScroll:true})
+  }
+ })
+ async function exportSelection(button){
+  if(button.disabled)return
+  const all=button.id==='s27-zip'
+  const entries=all?data:data.filter(a=>chosen.has(a.id))
+  if(!entries.length)return
+  const prev=button.innerHTML
+  button.disabled=true
+  try{
+   const files=[],lines=['SPOKI STUDIO   /   '+entries.length+' шт.','Январь — май 2027']
+   const queue=entries.slice()
+   let done=0
+   button.textContent='Собираем ZIP…'
+   async function worker(){
+    while(queue.length){
+     const a=queue.shift(),response=await fetch(artSrc(a.id))
+     if(!response.ok)throw Error(response.status)
+     const bytes=new Uint8Array(await response.arrayBuffer())
+     if(String.fromCharCode(...bytes.slice(8,12))!=='WEBP')throw Error('webp')
+     files.push({name:num(a.id)+' — '+a.n+'.webp',bytes,id:a.id})
+     if(button.disabled)button.textContent='ZIP · '+(++done)+' / '+entries.length
+    }
+   }
+   await Promise.all(Array.from({length:4},worker))
+   files.sort((a,b)=>a.id-b.id)
+   for(const a of entries)lines.push('',num(a.id)+'   '+a.n,labels(a.k)+'   /   '+size[a.f]+'   /   '+media[a.m],a.d)
+   files.push({name:'Сюжеты.txt',bytes:new TextEncoder().encode('\uFEFF'+lines.join('\r\n'))})
+   const url=URL.createObjectURL(seasonZip(files))
+   const el=document.createElement('a')
+   el.href=url;el.download=all?'Spoki — 100 эскизов.zip':'Spoki — мой отбор.zip'
+   document.body.append(el);el.click();el.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),30000)
+  }catch{toast('Не удалось загрузить все изображения. Попробуйте ещё раз.')}
+  finally{button.disabled=false;button.innerHTML=prev}
  }
  root.addEventListener('click',event=>{
   if(event.target===modal){
@@ -111,7 +223,7 @@ function seasonPage(){
    chosen.has(id)?chosen.delete(id):chosen.add(id)
    try{localStorage.setItem(storage,JSON.stringify([...chosen]))}catch{toast('Отбор сохранится до закрытия страницы')}
    for(const mark of $$('[data-pick="'+id+'"]'))mark.setAttribute('aria-pressed',chosen.has(id))
-   if(only) refresh(false)
+   if(only&&!modal.open) refresh(false)
    else setCount()
   }else if(d.art)show(+d.art)
   else if(d.prevSketch!=null)stepSketch(-1)
@@ -121,7 +233,7 @@ function seasonPage(){
    dates(false);only=false;occ.value=d.occasion;refresh();jump()
   }else if(d.clearAll!=null){reset();refresh();jump()}
   else if(el===mine){const next=!only;reset();only=next;refresh();jump()}
-  else if(el===download)exportSelection()
+  else if(el===download||el.id==='s27-zip')exportSelection(el)
   else if(el===dateBtn||d.hideCalendar!=null){
    dates(calbox.hidden)
    if(!calbox.hidden)calbox.scrollIntoView({block:'nearest'})
@@ -132,4 +244,5 @@ function seasonPage(){
  bar.addEventListener('change',event=>{if(event.target.tagName==='SELECT'){refresh();jump()}})
  query.addEventListener('input',()=>{refresh();jump()})
  refresh(false)
+ if(direct)show(direct)
 }

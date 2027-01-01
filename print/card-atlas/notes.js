@@ -3,12 +3,16 @@
 // A separate key per illustration keeps edits to different cards independent across tabs.
 // Notes stay out of the public card URLs, bookmark sharing and image archives.
 class CardNotes {
- static groups=[]
+ static all=[]
+ static get groups(){return this.all.filter(g=>g.enabled())}
  static collectButton(){
   return '<button type="button" class="notes-collect" aria-haspopup="dialog" aria-controls="all-notes">Собрать все комментарии <b></b></button>'
  }
- constructor(section, titles){
-  CardNotes.groups.push(this)
+ constructor(section,titles,{label=id=>num(id),name='Галерея',enabled=()=>true}={}){
+  this.name=name
+  this.label=label
+  this.enabled=enabled
+  CardNotes.all.push(this)
   this.section=section
   this.titles=titles
   this.prefix='spoki.atlas.notes.v1.'+section+'.'
@@ -23,6 +27,7 @@ class CardNotes {
    for(const id of ids){
     if(!this.titles.has(id)||this.pending.has(id))continue
     this.set(id,event.newValue)
+    if(!this.enabled())continue
     const input=$('#'+this.section+'-note')
     if(input&&+input.dataset.card===id){
      if(document.activeElement!==input)this.fill(input.closest('dialog'),id)
@@ -30,6 +35,7 @@ class CardNotes {
     }
     this.mark(id)
    }
+   if(!this.enabled())return
    this.update()
    document.getElementById(this.section+'-noted')?.dispatchEvent(new Event('notes-sync'))
   })
@@ -115,7 +121,7 @@ class CardNotes {
  text(){
   const lines=[]
   for(const [id,name] of this.titles){
-   if(this.has(id))lines.push(num(id)+' · '+name+'\n'+this.values.get(id))
+   if(this.has(id))lines.push(this.label(id)+' · '+name+'\n'+this.values.get(id))
   }
   return lines.join('\n\n')
  }
@@ -137,11 +143,11 @@ function downloadNotes(text,filename){
 // Collect from the two stores directly, including cards hidden by filters.
 function renderAllNotes(){
  const groups=CardNotes.groups.map(group=>({
-  name:group.section==='s27'?'100 идей':'Галерея',
+  name:group.name,
   count:group.values.size, text:group.text()
  }))
  const text=groups.filter(g=>g.count).map(g=>g.name+'\n\n'+g.text).join('\n\n\n')
- $('#notes-count').textContent=groups.map(g=>(g.name==='100 идей'?'Эскизы':'Галерея')+' · '+g.count).join('    /    ')
+ $('#notes-count').textContent=groups.map(g=>g.name+' · '+g.count).join('    /    ')
  $('#notes-bulk').value=text
  $('#notes-bulk').hidden=$('.notes-footer').hidden=!text
  $('#notes-empty').hidden=!!text

@@ -182,3 +182,8 @@
 @media(max-width:1200px){
  .s27-info,.note-tools{column-gap:14px}
 }
+
+
+.s27-archive-link{display:inline-flex;align-items:center;gap:7px;margin-top:42px;padding:8px 0;font-size:16px;color:var(--low)}
+.s27-archive-link:hover{color:var(--red)}
+.s27.archive .s27-links a{color:var(--red)}

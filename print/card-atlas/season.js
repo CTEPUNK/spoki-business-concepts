@@ -32,6 +32,8 @@ function seasonZip(files){
 }
 
 
+const sketchNotes=new CardNotes('s27',new Map(window.SEASON27.items.map((a,i)=>[i+1,a[3]])))
+
 function seasonPage(){
  const {items,calendar,groupNames,size,media}=window.SEASON27
  const labels=k=>groupNames[k]||calendar[k].slice(0,2).join(' · ')
@@ -72,7 +74,7 @@ function seasonPage(){
    const columns=line.map(a=>ratio(a)+'fr').join(' ')
    return '<div class="s27-line" style="grid-template-columns:'+columns+';width:'+(cap*100)+'%">'+line.map(a=>`<article>
     ${cardLink(a)}
-    <div class="s27-top"><span>${num(a.id)}</span><h3><button data-art="${a.id}">${esc(a.n)}</button></h3>${toggle(a)}</div>
+    <div class="s27-top"><span>${num(a.id)}</span><h3><button data-art="${a.id}">${esc(a.n)}</button></h3><div class="note-actions">${sketchNotes.button(a.id)}${toggle(a)}</div></div>
    </article>`).join('')+'</div>'
   }).join('')
  }
@@ -96,7 +98,7 @@ function seasonPage(){
  <select id="s27-medium" aria-label="Техника">${opt('','Все техники')+Object.entries(media).map(([k,t])=>opt(k,t)).join('')}</select>
  <label>${icon('look')}<input type="search" id="s27-search" placeholder="Номер или сюжет" aria-label="Поиск по номеру или сюжету"></label></div>
  </div>
- <div class="s27-info"><span role="status"></span><button data-clear-all>Сбросить</button><button id="s27-export">Отбор · ZIP ${icon('down')}</button></div>
+ <div class="s27-info"><span role="status"></span><button data-clear-all>Сбросить</button>${sketchNotes.tools()}<button id="s27-export">Отбор · ZIP ${icon('down')}</button></div>
  <div id="s27-grid"></div>
  <dialog class="s27-modal" aria-labelledby="s27-title"></dialog>
  </section>`
@@ -106,16 +108,17 @@ function seasonPage(){
  fmt.value=Object.hasOwn(size,args.format)?args.format:''
  med.value=Object.hasOwn(media,args.medium)?args.medium:''
  query.value=args.q||''
- let only=false,showing=0,shown=[]
+ let only=false,noted=false,showing=0,shown=[]
  const direct=Number(args.card);delete args.card
  function setCount(){
   $('span',mine).textContent=chosen.size
   mine.setAttribute('aria-pressed',only)
   download.hidden=!chosen.size
+  sketchNotes.update(noted)
  }
  function refresh(save=true){
   const o=occ.value,s=normal(query.value)
-  const results=data.filter(a=>match(o,a.k)&&(!only||chosen.has(a.id))&&(!med.value||med.value===a.m)&&(!fmt.value||fmt.value===a.f)&&(!s||(/^\d+$/.test(s)?a.id===Number(s):a.search.includes(s))))
+  const results=data.filter(a=>match(o,a.k)&&(!noted||sketchNotes.has(a.id))&&(!only||chosen.has(a.id))&&(!med.value||med.value===a.m)&&(!fmt.value||fmt.value===a.f)&&(!s||(/^\d+$/.test(s)?a.id===Number(s):a.search.includes(s))))
   if(save){
    args={occasion:o==='all'?'':o,format:fmt.value,medium:med.value,q:query.value}
    history.replaceState(null,'',link('ideas',args))
@@ -123,9 +126,9 @@ function seasonPage(){
   for(const btn of $$('.s27-cats [data-occasion]')) btn.setAttribute('aria-pressed',match(btn.dataset.occasion,o)&&btn.dataset.occasion===(first.includes(o)?'feb':extra.includes(o)?'other':o))
   setCount()
   $('.s27-info [role=status]').textContent='Показано '+results.length+' из '+data.length
-  $('[data-clear-all]').hidden=results.length===data.length
+  $('[data-clear-all]').hidden=!noted&&!only&&results.length===data.length
   shown=results
-  grid.innerHTML=rows(results)||'<div class="s27-empty"><h3>'+(only&&!chosen.size?'Отбор пока пуст':'Совпадений нет')+'</h3><p>'+(only&&!chosen.size?'Нажмите на звезду возле идеи, чтобы сохранить её в этом браузере.':'Попробуйте другой запрос или снимите фильтры.')+'</p><button data-clear-all>Показать все 100</button></div>'
+  grid.innerHTML=rows(results)||(noted&&!sketchNotes.values.size?'<div class="s27-empty"><h3>Комментариев пока нет</h3><p>Откройте эскиз или нажмите на значок рядом со звездой.</p><button data-clear-all>Показать все 100</button></div>':'<div class="s27-empty"><h3>'+(only&&!chosen.size?'Отбор пока пуст':'Совпадений нет')+'</h3><p>'+(only&&!chosen.size?'Нажмите на звезду возле идеи, чтобы сохранить её в этом браузере.':'Попробуйте другой запрос или снимите фильтры.')+'</p><button data-clear-all>Показать все 100</button></div>')
   move()
  }
  function jump(){
@@ -133,8 +136,8 @@ function seasonPage(){
   if(Math.abs(y)>2)window.scrollTo({top:scrollY+y-1,behavior:'instant'})
  }
  function dates(open){calbox.hidden=!open;dateBtn.setAttribute('aria-expanded',open)}
- function reset(){only=false;occ.value='all';fmt.value='';med.value='';query.value=''}
- function show(id){
+ function reset(){only=false;noted=false;occ.value='all';fmt.value='';med.value='';query.value=''}
+ function show(id,edit=false){
   const a=data[id-1]
   if(!a||!shown.includes(a))return
   showing=id
@@ -148,11 +151,14 @@ function seasonPage(){
     <div class="s27-meta">${spec(a.f,a.m)}</div>
     <p>${esc(a.d)}</p>
     <div class="s27-save">${toggle(a)}<a download="${num(id)} — ${esc(a.n)}.webp" href="${artSrc(id)}">Скачать эскиз ${icon('down')}</a></div>
+    ${sketchNotes.editor()}
    </div>
    <div class="s27-step"><button data-s27-focus="prev" data-prev-sketch ${disabled}>${icon('back')} Назад</button><button data-s27-focus="next" data-next-sketch ${disabled}>Дальше ${icon('next')}</button></div>
   </div>`
+  sketchNotes.fill(modal,id)
   if(!modal.open)modal.showModal()
-  $('[data-s27-focus="'+oldFocus+'"]',modal)?.focus({preventScroll:true})
+  if(edit)$('#s27-note',modal).focus()
+  else $('[data-s27-focus="'+oldFocus+'"]',modal)?.focus({preventScroll:true})
   history.replaceState(null,'',link('ideas',{...args,card:id}))
   if(shown.length>1){
    const ahead=new Image()
@@ -167,7 +173,7 @@ function seasonPage(){
  modal.addEventListener('close',()=>{
   if(page!=='ideas'||!root.isConnected)return
   history.replaceState(null,'',link('ideas',args))
-  if(only)refresh(false)
+  if(only||noted)refresh(false)
   const here=grid.querySelector('.s27-shot[data-art="'+showing+'"]')
   if(here){
     const {top,bottom}=here.getBoundingClientRect()
@@ -225,12 +231,13 @@ function seasonPage(){
    for(const mark of $$('[data-pick="'+id+'"]'))mark.setAttribute('aria-pressed',chosen.has(id))
    if(only&&!modal.open) refresh(false)
    else setCount()
-  }else if(d.art)show(+d.art)
+  }else if(d.note)show(+d.note,true)
+  else if(d.art)show(+d.art)
   else if(d.prevSketch!=null)stepSketch(-1)
   else if(d.nextSketch!=null)stepSketch(1)
   else if(d.occasion){
    if(calbox.contains(el))reset()
-   dates(false);only=false;occ.value=d.occasion;refresh();jump()
+   dates(false);only=false;noted=false;occ.value=d.occasion;refresh();jump()
   }else if(d.clearAll!=null){reset();refresh();jump()}
   else if(el===mine){const next=!only;reset();only=next;refresh();jump()}
   else if(el===download||el.id==='s27-zip')exportSelection(el)
@@ -240,7 +247,15 @@ function seasonPage(){
    else dateBtn.focus({preventScroll:true})
   }
  })
- modal.addEventListener('keydown',event=>{if(event.key==='ArrowLeft')stepSketch(-1);if(event.key==='ArrowRight')stepSketch(1)})
+ sketchNotes.bind(()=>{
+  const next=!noted
+  reset();noted=next;refresh();jump()
+ },()=>{if(noted&&!modal.open)refresh(false)})
+ modal.addEventListener('keydown',event=>{
+  if(event.target.tagName==='TEXTAREA')return
+  if(event.key==='ArrowLeft')stepSketch(-1)
+  if(event.key==='ArrowRight')stepSketch(1)
+ })
  bar.addEventListener('change',event=>{if(event.target.tagName==='SELECT'){refresh();jump()}})
  query.addEventListener('input',()=>{refresh();jump()})
  refresh(false)

@@ -59,11 +59,16 @@ function topicsRow(research=false){
  const keys=research?alltopics:['',...alltopics]
  return '<div class="tabs">'+keys.map(k=>'<button data-topic="'+k+'" aria-pressed="'+(k===(args.t||''))+'">'+icon(topics[k]?.icon||'grid')+(topics[k]?.name||'Все')+'</button>').join('')+'</div>'
 }
+const referenceNotes=new CardNotes('ref',new Map(cards.map(a=>[+a.pic,a.title])))
+const referenceActions=a=>'<div class="note-actions">'+referenceNotes.button(+a.pic)+saveBtn(a)+'</div>'
+let referenceFilter=false
 function gallery(){
+ referenceFilter=false
  const f=topics[args.t],shop=shops[+args.shop],compact=!!(shop||f||args.style||args.angle||args.kind||args.q||args.m)
  main.innerHTML=(compact?'<div class="compact"><a class="inline" href="#gallery">'+icon('back')+' Весь атлас</a><h1>'+(shop?esc(shop.n):f?f.name:'Галерея')+'</h1>'+(shop?'<p>'+esc(shop.note)+' '+ext(shop.u,'Источник')+'</p>':f?'<p>'+f.note+' '+readLink(args.t)+'</p>':'')+'</div>':hero())+
  '<section id="collection" aria-label="Подборка открыток">'+topicsRow()+'<div class="bar">'+findInput('Название, автор, магазин')+
- optionBox('style','Все стили',styles)+optionBox('angle','Все подходы',ang)+optionBox('kind','Все источники',{site:'Каталоги',tg:'Публикации',pr:'Есть цена',book:'Первые подборки',side:'Смежные магазины'})+msk()+'<button class="reset" data-reset>Сбросить</button><div id="result" role="status"></div></div><div id="summary"></div><div id="wall"></div><div id="end"></div></section>'
+ optionBox('style','Все стили',styles)+optionBox('angle','Все подходы',ang)+optionBox('kind','Все источники',{site:'Каталоги',tg:'Публикации',pr:'Есть цена',book:'Первые подборки',side:'Смежные магазины'})+msk()+'<button class="reset" data-reset>Сбросить</button><div id="result" role="status"></div></div>'+referenceNotes.tools()+'<div id="summary"></div><div id="wall"></div><div id="end"></div></section>'
+ referenceNotes.bind(()=>{referenceFilter=!referenceFilter;updateGallery()},()=>{if(referenceFilter&&!view.open)updateGallery()})
  updateGallery()
 }
 function asText(a){return normal([a.title,a.by,a.text,styles[a.style],shops[a.i].n,shops[a.i].c,...(a.also||[]).map(i=>shops[i].n)].join(' '))}
@@ -71,17 +76,18 @@ const searchIndex=cards.map(asText)
 function updateGallery(){
  const {t,style,angle,m,q,shop,kind}=args
  const match=(a,j)=> (!t||a.theme.includes(t))&&(!style||a.style===style)&&(!angle||angleOf(a,t)===angle)&&(!m||shops[a.i].c==='Москва'||a.also?.some(i=>shops[i].c==='Москва'))&&(shop==null||a.i===+shop||a.also?.includes(+shop))&&(!q||searchIndex[j].includes(normal(q)))&&(!kind||({tg:a.date,site:!a.date,pr:a.price,book:shops[a.i].g<2,side:shops[a.i].g===2})[kind])
- active=cards.filter(match)
+ active=cards.filter((a,j)=>match(a,j)&&(!referenceFilter||referenceNotes.has(+a.pic)))
+ referenceNotes.update(referenceFilter)
  $('#summary').innerHTML=(style?'<p>'+guides[style]+' <a href="#styles" class="inline">Обзор стилей '+icon('out')+'</a></p>':'')+(shop!=null&&t?'<p>'+topics[t].name+' · '+readLink(t)+'</p>':'')
  $('#result').textContent=active.length+' из '+cards.length
- $('.reset').hidden=!Object.keys(args).length
+ $('.reset').hidden=!referenceFilter&&!Object.keys(args).length
  $('#end').innerHTML=active.length?'<p>В подборке есть архивные работы. Цены взяты со страниц магазинов и из публикаций. '+extMethod()+'</p>':''
- draw(active,'С такими условиями ничего не нашлось.','Очистить фильтры')
+ draw(active,referenceFilter&&!referenceNotes.values.size?'Здесь будут открытки, к которым вы оставите комментарии.':'С такими условиями ничего не нашлось.','Очистить фильтры')
 }
 function extMethod(){return '<a class="inline" href="#shops?method=1">Как собирали материал '+icon('out')+'</a>'}
 function tile(a){
  const s=(page==='gallery'&&shops[+args.shop])||shops[a.i]
- return '<article class="tile"><button class="pic" data-view="'+(+a.pic)+'" aria-label="Открыть · '+esc(a.title)+'">'+img(a)+'<span>'+icon('expand')+'</span></button><div class="caption"><div><button class="title" data-view="'+(+a.pic)+'">'+esc(a.title)+'</button><a href="'+link('gallery',{shop:s.i})+'">'+esc(s.n)+(a.also&&args.shop==null?' и ещё '+(a.also.length-1):'')+'</a></div>'+saveBtn(a)+'</div></article>'
+ return '<article class="tile"><button class="pic" data-view="'+(+a.pic)+'" aria-label="Открыть · '+esc(a.title)+'">'+img(a)+'<span>'+icon('expand')+'</span></button><div class="caption"><div><button class="title" data-view="'+(+a.pic)+'">'+esc(a.title)+'</button><a href="'+link('gallery',{shop:s.i})+'">'+esc(s.n)+(a.also&&args.shop==null?' и ещё '+(a.also.length-1):'')+'</a></div>'+referenceActions(a)+'</div></article>'
 }
 function draw(list,empty,action){
  let wall=$('#wall');if(ro)ro.disconnect()
@@ -105,7 +111,7 @@ function draw(list,empty,action){
 }
 function preview(n){
  const a=card(n)
- return '<article class="example"><button class="pic" data-view="'+n+'">'+img(a)+'</button><div class="caption"><div><button class="title" data-view="'+n+'">'+esc(a.title)+'</button><a href="'+link('gallery',{shop:a.i})+'">'+esc(shops[a.i].n)+'</a></div>'+saveBtn(a)+'</div></article>'
+ return '<article class="example"><button class="pic" data-view="'+n+'">'+img(a)+'</button><div class="caption"><div><button class="title" data-view="'+n+'">'+esc(a.title)+'</button><a href="'+link('gallery',{shop:a.i})+'">'+esc(shops[a.i].n)+'</a></div>'+referenceActions(a)+'</div></article>'
 }
 function viewerContent(n){
  const a=card(n);index=active.indexOf(a)
@@ -113,10 +119,11 @@ function viewerContent(n){
  let s=(page==='gallery'&&shops[+args.shop])||shops[a.i],more=(a.also||[]).filter(id=>id!==s.i)
  const related=s.i!==a.i, label=related?'Публикация магазина':a.date?'Публикация от '+dt(a.date):a.archive?'Архив каталога':'Страница товара'
  view.innerHTML='<div class="dialogtop"><span id="position">'+num(index+1)+' / '+num(active.length)+'</span><div class="row">'+saveBtn(a)+'<button class="icon" data-enlarge aria-label="Показать только изображение">'+icon('expand')+'</button><button class="icon" data-close aria-label="Закрыть" autofocus>'+icon('close')+'</button></div></div><div class="scene"><div class="picture"><button data-enlarge aria-label="Развернуть или свернуть изображение">'+img(a,true)+'</button></div>'+
- '<div class="analysis"><div class="eyebrow">'+esc(ang[angleOf(a,args.t)])+'</div><h2>'+esc(a.title)+'</h2><div class="author">'+esc(a.by)+'</div><p>'+esc(a.text)+'</p><div class="chips"><a href="'+link('gallery',{style:a.style})+'">'+styles[a.style]+'</a>'+[...a.theme].map(k=>'<a href="'+link('gallery',{t:k})+'">'+topics[k].name+'</a>').join('')+'</div><div class="where"><a class="inline" href="'+link('gallery',{shop:s.i})+'">'+esc(s.n)+'</a>'+(a.price?'<strong>'+esc(a.price)+' ₽</strong>':'')+'</div><div class="muted">'+esc(s.c)+' · '+label+'</div>'+ext(related?s.charity:a.u,'Открыть источник','primary')+
+ '<div class="analysis"><div class="eyebrow">'+esc(ang[angleOf(a,args.t)])+'</div><h2>'+esc(a.title)+'</h2><div class="author">'+esc(a.by)+'</div><p>'+esc(a.text)+'</p>'+referenceNotes.editor()+'<div class="chips"><a href="'+link('gallery',{style:a.style})+'">'+styles[a.style]+'</a>'+[...a.theme].map(k=>'<a href="'+link('gallery',{t:k})+'">'+topics[k].name+'</a>').join('')+'</div><div class="where"><a class="inline" href="'+link('gallery',{shop:s.i})+'">'+esc(s.n)+'</a>'+(a.price?'<strong>'+esc(a.price)+' ₽</strong>':'')+'</div><div class="muted">'+esc(s.c)+' · '+label+'</div>'+ext(related?s.charity:a.u,'Открыть источник','primary')+
  (more.length?'<h3>Эта же акция в других магазинах</h3><div class="refList">'+more.map(id=>ext(shops[id].charity,shops[id].n)).join('')+'</div>':'')+
  '<div class="refList">'+[...a.theme].map(k=>'<a class="inline" href="'+link('research',{t:k})+'">'+topics[k].name+' · идеи '+icon('out')+'</a>').join('')+'</div></div></div>'+
  (active.length>1?'<div class="turn"><button class="icon" data-shift="-1" aria-label="Предыдущая">'+icon('back')+'</button><button class="icon" data-shift="1" aria-label="Следующая">'+icon('next')+'</button></div>':'')
+ referenceNotes.fill(view,+a.pic)
  view.setAttribute('aria-label',a.title);view.classList.toggle('expanded',expanded)
  view.scrollTop=0
  if(expanded)$('.dialogtop [data-enlarge]',view).setAttribute('aria-label','Вернуть описание')
@@ -125,6 +132,7 @@ function viewerContent(n){
 function see(n){last=document.activeElement;expanded=false;viewerContent(n);view.showModal()}
 function step(d){if(active.length>1)viewerContent(+active[(index+d+active.length)%active.length].pic)}
 view.addEventListener('close',()=>{
+ if(page==='gallery'&&referenceFilter)updateGallery()
  if(page==='saved'&&!args.ids&&savedIds().join()!==active.map(a=>+a.pic).join()){
  const ids=compareIds.filter(n=>isMark(n))
  savedPage()
@@ -132,7 +140,7 @@ view.addEventListener('close',()=>{
  }
  if(last?.isConnected)last.focus({preventScroll:true})
 })
-view.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}})
+view.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}})
 let swipe
 view.addEventListener('touchstart',e=>swipe=e.touches.length===1&&e.target.closest('.picture')?e.touches[0]:null,{passive:true})
 view.addEventListener('touchend',e=>{if(!swipe)return;let dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;swipe=null;if(Math.abs(dx)>60&&Math.abs(dy)<45)step(dx<0?1:-1)},{passive:true})
@@ -290,6 +298,7 @@ document.addEventListener('click',async e=>{
  if(d.close!=null){el.closest('dialog').close();return}
  if(d.top!=null){window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});return}
  if(d.mark){mark(+d.mark);return}
+ if(d.section==='ref'&&d.note){see(+d.note);$('#ref-note',view).focus();return}
  if(d.view){see(+d.view);return}
  if(d.shift){step(+d.shift);return}
  if(d.enlarge!=null){expanded=!expanded;view.classList.toggle('expanded',expanded);$('.scene',view).scrollTop=0;$('.dialogtop [data-enlarge]',view).setAttribute('aria-label',expanded?'Вернуть описание':'Показать только изображение');return}

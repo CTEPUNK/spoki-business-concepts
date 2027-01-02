@@ -33,24 +33,16 @@ function seasonZip(files){
 
 
 // Public numbers belong to the drawings. Internal keys keep revisions and their notes distinct.
-const firstEdition=window.SEASON27.items.map(([k,f,m,n,d],i)=>({
- id:i+1,number:String(i+1).padStart(2,'0'),file:'season27/'+String(i+1).padStart(2,'0'),k,f,m,n,d
-}))
 const seriesNames={feb:'14 февраля',pancake:'Масленица',march:'8 Марта',easter:'Пасха'}
 const unpack=([id,number,k,f,m,n,d,file])=>({id,number,k,f,m,n,d,file})
 const spring=window.SEASON27.current.map(unpack)
 const replaced=window.SEASON27.replaced.map(unpack)
 const updatedIds=new Map(window.SEASON27.redirects)
-const otherDates=firstEdition.filter(a=>[81,98].includes(a.id))
-const otherArchive=new Set([79,80,82,83,84,85,97,99,100])
-const albums=[
- {name:'Эскизы',list:[...spring,...otherDates]},
- {name:'Архив февраля',date:'14 февраля',month:'февраля',key:'feb',list:firstEdition.slice(0,30)},
- {name:'Архив марта',date:'8 Марта',month:'марта',key:'march',list:firstEdition.slice(30,54)},
- {name:'Архив Пасхи',date:'Пасха',month:'Пасхи',key:'easter',list:firstEdition.slice(54,72).filter(a=>a.k&&![59,65].includes(a.id))},
- {name:'Архив других дат',date:'Другие даты',month:'других дат',key:'other',list:firstEdition.filter(a=>otherArchive.has(a.id))},
- {name:'До правок',date:'Четыре праздника',month:'правок',key:'all',list:replaced}
-]
+const otherDates=window.SEASON27.other.map(unpack)
+const albums={
+ 0:{name:'Эскизы',list:[...spring,...otherDates]},
+ 5:{name:'До правок',date:'Четыре праздника',month:'правок',key:'all',list:replaced}
+}
 function albumNotes(list,archive){
  const byId=new Map(list.map(a=>[a.id,a.number]))
  return new CardNotes('s27',new Map(list.map(a=>[a.id,a.n])),{
@@ -58,19 +50,14 @@ function albumNotes(list,archive){
   enabled:()=>Number(document.querySelector('.s27')?.dataset.archive||0)===archive
  })
 }
-const albumEditors=albums.map(({list},i)=>albumNotes(list,i))
+const albumEditors={0:albumNotes(albums[0].list,0),5:albumNotes(albums[5].list,5)}
 
 function seasonPage(){
  const {calendar,groupNames,size,media}=window.SEASON27
- // Older links to retired drawings keep opening the original, including its notes.
- if(!args.archive&&updatedIds.has(Number(args.card)))args.card=String(updatedIds.get(Number(args.card)))
- const linkedId=Number(args.card)
- if(!args.archive&&otherArchive.has(linkedId)&&![84,85].includes(linkedId)){
-  args.archive='4';delete args.occasion
- }
- const archive=['1','2','3','4','5'].includes(args.archive)?Number(args.archive):0
+ const archive=args.archive==='5'?5:0
+ if(!archive&&updatedIds.has(Number(args.card)))args.card=String(updatedIds.get(Number(args.card)))
  const album=albums[archive],sketchNotes=albumEditors[archive]
- const backLink=archive===5?'#ideas':'#ideas?occasion='+album.key
+ const backLink='#ideas'
  const labels=k=>groupNames[k]||calendar[k].slice(0,2).join(' · ')
  const first=['love','friends','solo'],major=[...first,'pancake','march','easter']
  const data=album.list.map(a=>({...a,
@@ -78,9 +65,9 @@ function seasonPage(){
  }))
  const byId=new Map(data.map(a=>[a.id,a]))
  const extra=Object.keys(calendar).filter(k=>otherDates.some(a=>a.k===k))
- const occasions=archive>1?{all:album.date}:archive?{all:'Первая версия',love:'Для двоих',friends:'Для друзей',solo:'Для себя'}:
+ const occasions=archive?{all:album.date}:
  {all:'Четыре праздника',...seriesNames,other:'Другие даты',...Object.fromEntries(extra.map(k=>[k,labels(k)]))}
- const categories=archive>1?[['all','Все']]:archive?[['all','Все'],['love','Для двоих'],['friends','Для друзей'],['solo','Для себя']]:
+ const categories=archive?[['all','Все']]:
   [['all','Все серии'],...Object.entries(seriesNames),['other','Другие даты']]
  const match=(o,k)=>o==='all'?(archive||major.includes(k)):(o==='feb'?first.includes(k):o==='other'?!major.includes(k):o===k)
  const storage='spoki.atlas.ideas.v1'
@@ -88,7 +75,8 @@ function seasonPage(){
   try{const ids=JSON.parse(localStorage.getItem(storage)||'[]');if(Array.isArray(ids))return ids.filter(Number.isInteger)}catch{}
   return []
  }
- const chosen=new Set(readPicks().filter(id=>byId.has(id)))
+ const resolvePick=id=>archive?id:(updatedIds.get(id)||id)
+ const chosen=new Set(readPicks().map(resolvePick).filter(id=>byId.has(id)))
  const star='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3 6.1 6.8 1-4.9 4.8 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.8 6.8-1Z"/></svg>'
  const opt=(k,t)=>'<option value="'+k+'">'+esc(t)+'</option>'
  const spec=(f,m)=>'<span class="s27-paper '+f+'" aria-hidden="true"></span>'+size[f]+'<span>·</span>'+media[m]
@@ -105,15 +93,9 @@ function seasonPage(){
   const ratio=a=>a.f==='h'?1.5:2/3
   const lines=[]
   let line=[],width=0
-  // Keep the three colour variants together in full-series views.
-  const fixed=new Map()
-  if(!archive&&[651,652,653].every(id=>result.some(a=>a.id===id))){
-   fixed.set(651,true);fixed.set(652,false);fixed.set(653,false)
-  }
   for(const a of result){
    const prev=line.at(-1)
-   const nextRow=fixed.has(a.id)?fixed.get(a.id):
-    prev&&((!archive&&major.includes(prev.k)&&prev.k!==a.k)||fixed.has(prev.id))||width>=aim-.65&&width+ratio(a)>aim+.45
+   const nextRow=prev&&major.includes(prev.k)&&prev.k!==a.k||width>=aim-.65&&width+ratio(a)>aim+.45
    if(line.length&&nextRow){
     lines.push(line);line=[];width=0
    }
@@ -122,13 +104,16 @@ function seasonPage(){
   if(line.length)lines.push(line)
   for(let i=1;i<lines.length;i++){
    const tail=lines[i],prev=lines[i-1]
-   if(tail.length===1&&prev.length>2&&tail[0].k===prev[0].k&&!fixed.has(tail[0].id)&&!fixed.has(prev[0].id)){
-    tail.unshift(prev.pop())
+   if(tail.length!==1||tail[0].k!==prev[0].k)continue
+   if(prev.length>2)tail.unshift(prev.pop())
+   else if(aim>=3.5&&prev.length===2){
+    prev.push(tail[0])
+    lines.splice(i--,1)
    }
   }
   return lines.map((line,i)=>{
    const total=line.reduce((t,a)=>t+ratio(a),0)
-   const cap=fixed.has(line[0].id)?1:Math.min(1,total/(aim*.82))
+   const cap=Math.min(1,total/(aim*.82))
    const columns=line.map(a=>ratio(a)+'fr').join(' ')
    return '<div class="s27-line" style="grid-template-columns:'+columns+';width:'+(cap*100)+'%">'+line.map(a=>`<article>
     ${cardLink(a)}
@@ -139,11 +124,11 @@ function seasonPage(){
  const cal=Object.entries(calendar).filter(([k])=>k==='catholic'||k in seriesNames||extra.includes(k)).map(([k,[date,n,url]])=>'<li><button data-occasion="'+(k==='catholic'?'easter':k)+'"><span>'+date+'</span><span>'+n+'</span></button><a href="'+esc(url)+'" aria-label="Источник · '+n+'" title="Источник" target="_blank" rel="noopener noreferrer">'+icon('out')+'</a></li>').join('')
  main.innerHTML=`<section class="s27${archive?' archive':''}" data-archive="${archive}">
  <div class="s27-headline">
-  <div><p class="eyebrow">${archive===5?'Предыдущие версии':archive?album.date+' · Первая версия':'Зима и весна 2027'}</p><h1>${archive===5?'<em>До</em> правок':archive?'<em>Архив</em> '+album.month:'<em>Эскизы</em> открыток'}</h1></div>
+  <div><p class="eyebrow">${archive?'Предыдущие версии':'Зима и весна 2027'}</p><h1>${archive?'<em>До</em> правок':'<em>Эскизы</em> открыток'}</h1></div>
   <div class="s27-links">
    ${archive?'<a href="'+backLink+'">'+icon('back')+' К новым эскизам</a>':''}
    <button id="s27-dates" ${archive?'hidden':''} aria-controls="s27-cal" aria-expanded="false">Календарь ${icon('down')}</button>
-   <a href="season-active.txt" download="Spoki — эскизы открыток.txt" ${archive?'hidden':''}>Тексты ${icon('down')}</a>
+   <a href="season-active.txt?v=review27c1" download="Spoki — эскизы открыток.txt" ${archive?'hidden':''}>Тексты ${icon('down')}</a>
    <button id="s27-zip">Все эскизы · ZIP ${icon('down')}</button>
   </div>
  </div>
@@ -166,7 +151,6 @@ function seasonPage(){
  const root=$('.s27'),grid=$('#s27-grid'),bar=$('.s27-controls'),dateBtn=$('#s27-dates'),calbox=$('#s27-cal'),modal=$('.s27-modal')
  const occ=$('#s27-occasion'),fmt=$('#s27-format'),med=$('#s27-medium'),query=$('#s27-search'),mine=$('#s27-mine'),download=$('#s27-export')
  if(!archive&&first.includes(args.occasion))args.occasion='feb'
- if(!archive&&['other','pancake'].includes(args.occasion)&&[84,184,551].includes(Number(args.card)))args.occasion='pancake'
  if(!archive&&!args.occasion&&otherDates.some(a=>a.id===Number(args.card)))args.occasion='other'
  occ.value=Object.hasOwn(occasions,args.occasion)?args.occasion:'all'
  fmt.value=Object.hasOwn(size,args.format)?args.format:''
@@ -174,7 +158,7 @@ function seasonPage(){
  query.value=args.q||''
  let only=false,noted=false,showing=0,shown=[]
  let direct=Number(args.card);delete args.card
- if(!archive&&direct>=1&&direct<=100)direct=data.find(a=>parseInt(a.number,10)===direct)?.id
+ if(!archive&&!byId.has(direct))direct=data.find(a=>parseInt(a.number,10)===direct)?.id
  const matchesNumber=(a,s)=>/^\d+$/.test(s)?parseInt(a.number,10)===Number(s):
   a.search.includes(s)||a.number.toLowerCase()===s.padStart(3,'0')
  function setCount(){
@@ -219,6 +203,7 @@ function seasonPage(){
     <h3 id="s27-title">${a.number} · ${esc(a.n)}</h3>
     <div class="s27-meta">${spec(a.f,a.m)}</div>
     <p>${esc(a.d)}</p>
+    ${a.number==='01б'?'<div class="s27-save"><a href="visor.pdf" target="_blank" rel="noopener">Как открывается забрало · PDF '+icon('out')+'</a></div>':''}
     <div class="s27-save">${toggle(a)}<a download="${a.number} — ${esc(a.n)}.webp" href="${artSrc(id)}">Скачать эскиз ${icon('down')}</a></div>
     ${sketchNotes.editor()}
    </div>
@@ -304,7 +289,7 @@ function seasonPage(){
   if(d.pick){
    const id=Number(d.pick)
    chosen.has(id)?chosen.delete(id):chosen.add(id)
-   try{localStorage.setItem(storage,JSON.stringify([...readPicks().filter(id=>!byId.has(id)),...chosen]))}catch{toast('Отбор сохранится до закрытия страницы')}
+   try{localStorage.setItem(storage,JSON.stringify([...readPicks().filter(id=>!byId.has(resolvePick(id))),...chosen]))}catch{toast('Отбор сохранится до закрытия страницы')}
    for(const mark of $$('[data-pick="'+id+'"]'))mark.setAttribute('aria-pressed',chosen.has(id))
    if(only&&!modal.open) refresh(false)
    else setCount()

@@ -188,3 +188,8 @@
 .s27-archive-link:hover{color:var(--red)}
 .s27.archive .s27-links a{color:var(--red)}
 .s27-archive-link+.s27-archive-link{margin-left:clamp(22px,3vw,56px)}
+.s27-cats{column-gap:clamp(14px,2.1vw,40px)}
+.s27-cats button{font-size:clamp(16px,1.28vw,21px)}
+.s27-archive-link{margin-right:clamp(14px,2vw,40px)}
+.s27-archive-link+.s27-archive-link{margin-left:0}
+@media(max-width:1170px){.s27-cats{column-gap:12px}.s27-cats button{gap:5px}.s27-cats button:last-child{margin-left:auto}}

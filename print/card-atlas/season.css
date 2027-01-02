@@ -54,10 +54,10 @@
  .s27-shot:hover{box-shadow:0 9px 20px -7px #352d2140}
  .s27-shot:hover img{transform:translateY(-4px)}
 }
-.s27-top{gap:10px;align-items:baseline;padding-top:6px}
+.s27-top{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;padding-top:3px}
 .s27-top>span{font-size:15px;color:var(--red);font-variant-numeric:tabular-nums}
-.s27-top h3{font:470 clamp(18px,1.55vw,29px)/1.18 var(--serif);letter-spacing:-.02em}
-.s27-top h3 button{display:block;max-width:100%;text-align:left;letter-spacing:inherit;hyphens:auto}
+.s27-top h3{grid-column:1/-1;min-width:0;font:470 clamp(17px,1.5vw,27px)/1.18 var(--serif);letter-spacing:-.02em}
+.s27-top h3 button{display:block;max-width:100%;text-align:left;letter-spacing:inherit;hyphens:none;text-wrap:balance}
 .s27-pick{justify-content:center;flex:none;margin-left:auto;margin-right:-8px;color:#736f66;width:38px;height:38px;align-self:flex-start;transform:translateY(2px)}
 .s27-pick .ic{width:21px;height:21px}
 .s27-pick[aria-pressed=true]{color:var(--red)}
@@ -108,9 +108,8 @@
 .note-bubble .ic{width:20px;height:20px}
 .note-bubble:hover,.note-tools button:hover{color:var(--red)}
 .note-bubble[data-filled=true] .ic,.note-tools [aria-pressed=true] .ic{color:var(--red);fill:currentColor}
-.s27-top .note-actions{transform:translateY(2px)}
+.s27-top .note-actions{grid-area:1 / 2}
 .s27-top .s27-pick{transform:none;width:34px}
-.s27-top h3{min-width:0;overflow-wrap:anywhere}
 .caption .note-actions{margin-top:-8px}
 .caption .note-actions .marker{margin-top:0;width:38px}
 .note-tools{font-size:15px;gap:20px;flex-wrap:wrap;row-gap:6px}
@@ -144,7 +143,6 @@
  .s27-details .card-note{margin-top:10px;padding-top:12px}
 }
 @media(max-width:1200px){
- .s27-top{gap:6px}
  .s27-top .note-actions button{width:30px}
  .s27-top .note-actions .ic{width:18px;height:18px}
 }
